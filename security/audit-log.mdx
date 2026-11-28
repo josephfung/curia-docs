@@ -26,6 +26,7 @@ Every event type that flows through the bus produces an audit log entry:
 | `agent.task` | Every time a message is dispatched to an agent for processing |
 | `tool.invoke` | Every tool call made by an agent, including which agent invoked it |
 | `tool.result` | The output of each tool call, after sanitization |
+| `skill.activated` | Every time a skill's instructions and tools are loaded into a turn — which skill, which agent, and what loaded it: the agent's own `skill-activate` call, or Curia ahead of the turn (task wake, conversation carry, scheduled job, Bullpen, onboarding, spot check) |
 | `agent.discuss` | Every inter-agent exchange in the Bullpen |
 | `agent.response` | Every response the coordinator produces |
 | `outbound.message` | Every message sent to an external recipient (response-path sends, originated by `agent.response` and translated by the dispatch layer) |

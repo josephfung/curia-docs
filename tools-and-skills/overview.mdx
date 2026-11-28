@@ -42,7 +42,7 @@ The smallest unit. Write a `tool.json` manifest (schema, `action_risk`, secrets)
 
 ### 2. A skill that bundles tools
 
-When several tools belong together — and especially when the agent needs *guidance* on how to use them — group them under one `SKILL.md`. The `SKILL.md` frontmatter lists the member tools; its body is instructions injected when the skill activates. Pin the skill and the agent gets the whole toolset plus the guidance in one move. This is how the built-in `email`, `calendar`, `contacts`, and `tasks` capabilities are shipped.
+When several tools belong together — and especially when the agent needs *guidance* on how to use them — group them under one `SKILL.md`. The `SKILL.md` frontmatter lists the member tools; its body is instructions the agent receives when the skill activates. Pin the skill and the agent sees its name and description on every turn, then gets the whole toolset plus the guidance in one move when it activates the skill. This is how the built-in `email`, `calendar`, `contacts`, and `tasks` capabilities are shipped.
 
 → [Building a tool or skill](/tools-and-skills/building#bundle-tools-into-a-skill)
 

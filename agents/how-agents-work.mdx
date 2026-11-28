@@ -107,8 +107,8 @@ error_budget:
 | Field | Description |
 |---|---|
 | `model.tier` | Capability tier: `fast`, `standard`, or `powerful` — mapped to a concrete model by the operator in config |
-| `pinned_skills` | Tools and skills always available to this agent in every task |
-| `allow_discovery` | When `true`, the agent can search the tool registry for capabilities not in its pinned list |
+| `pinned_skills` | Skills the agent lists and can activate, and tools loaded on every turn |
+| `allow_discovery` | When `true`, the agent can search the tool registry for skills not in its pinned list |
 | `pinned_context` | Shared documents and settings shown to the agent on every turn — see [Pinned context](#pinned-context) |
 | `schedule` | Cron expressions for recurring tasks the agent runs automatically |
 | `error_budget.max_turns` | Maximum LLM round-trips per task execution — hard cap |
@@ -142,13 +142,16 @@ These budgets are tracked cumulatively across bursts for long-running persistent
 
 ### Skill discovery
 
-When `allow_discovery: true` is set, the agent receives the built-in `tool-registry` tool in addition to its pinned skills. If the LLM determines it needs a capability not in its pinned list, it queries the registry:
+Skills load on demand. A pinned skill shows up in the agent's prompt as just a name and description; the agent calls `skill-activate` to load its instructions and member tools when a turn needs them. Curia also loads skills ahead of a turn when it knows they're needed, such as a woken task's skills or the skills already in use in the conversation. See [Discovery and activation](/tools-and-skills/how-tools-work#discovery-and-activation).
+
+When `allow_discovery: true` is set, the agent also receives the built-in `tool-registry` tool. If the LLM needs a capability that none of its listed skills cover, it queries the registry:
 
 ```text
 tool-registry({ query: "send SMS" })
+skill-activate({ skill: "messaging" })
 ```
 
-The registry returns matching skill names and descriptions. Curia then appends the full tool schemas to the agent's working tool list for that task, so discovered skills are immediately callable.
+The registry returns matching skill names and descriptions. Activating one appends its tool schemas to the agent's working tool list for that task, so the skill's tools are immediately callable.
 
 <Note>
 Tools tagged `sensitivity: elevated` — such as payment processing or bulk deletion — require human approval the first time an agent attempts to use them. Normal-sensitivity tools discovered via the registry are auto-approved.

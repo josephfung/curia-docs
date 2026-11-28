@@ -204,7 +204,7 @@ skills/
         handler.test.ts
 ```
 
-The `SKILL.md` frontmatter names the skill and lists its member tools; the Markdown body is free-form instructions injected into the agent's context when the skill activates (pinned skills are injected at bootstrap):
+The `SKILL.md` frontmatter names the skill and lists its member tools; the Markdown body is free-form instructions the agent receives when the skill activates. Pinning the skill lists its name and description; the body still loads only on activation, so write the `description` to say when the skill is needed:
 
 ```markdown
 ---
@@ -298,7 +298,7 @@ pinned_skills:
   - google-workspace      # an MCP server — the agent gets its whole projected tool set
 ```
 
-Pinning a **skill** gives the agent every member tool plus the `SKILL.md` instructions. Pinning a **tool** by name resolves to exactly that tool (never its bundle siblings). Alternatively, set `allow_discovery: true` on the agent and it can find and activate skills on demand via `tool-registry` + `skill-activate` — no pin required. See [How tools work → Discovery and activation](/tools-and-skills/how-tools-work#discovery-and-activation).
+Pinning a **skill** lists its name and description on every turn; the agent loads every member tool plus the `SKILL.md` instructions when it activates the skill with `skill-activate`. Pinning a **tool** by name loads exactly that tool on every turn (never its bundle siblings). Alternatively, set `allow_discovery: true` on the agent and it can find and activate unlisted skills via `tool-registry` + `skill-activate` — no pin required. See [How tools work → Discovery and activation](/tools-and-skills/how-tools-work#discovery-and-activation).
 
 <CardGroup cols={2}>
   <Card title="Importing a Claude skill" icon="download" href="/tools-and-skills/importing-a-skill">

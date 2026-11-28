@@ -130,7 +130,7 @@ Every calendar tool takes an optional `mailbox`: the connected mailbox a calenda
 
 ## Tasks
 
-Track deferred, multi-step, and waiting work in the unified [tasks backlog](/core-concepts/scheduling#tasks-and-the-backlog). These tools ship together in the **`tasks`** skill — pin that skill (`pinned_skills: [tasks]`) to give an agent the whole set and make it heartbeat-eligible, rather than pinning the tools individually. See [choosing built-in skills](/agents/building-custom-agents#choosing-built-in-skills).
+Track deferred, multi-step, and waiting work in the unified [tasks backlog](/core-concepts/scheduling#tasks-and-the-backlog). These tools ship together in the **`tasks`** skill — pin that skill (`pinned_skills: [tasks]`) to make an agent heartbeat-eligible and let it load the whole set when it activates the skill, rather than pinning the tools individually. See [choosing built-in skills](/agents/building-custom-agents#choosing-built-in-skills).
 
 | Tool | action_risk | Description |
 |---|---|---|
@@ -213,7 +213,7 @@ Google Workspace connects as an [MCP server](/tools-and-skills/building#connect-
 
 ## Reports and spot checks
 
-The **`reports`** skill feeds the principal's digest: what Curia did on its own, and spot checks of that work.
+These tools feed the principal's digest: what Curia did on its own, and spot checks of that work. `report-to-principal` is a standalone tool, so any agent can file an item. The rest ship as the **`digest`** skill, which the digest job and spot-check replies load.
 
 | Tool | action_risk | Description |
 |---|---|---|
@@ -234,8 +234,8 @@ The **`reports`** skill feeds the principal's digest: what Curia did on its own,
 | `behavioral-preferences-update` | low | Append or replace entries in `OfficeIdentity.behavioralPreferences` (used by the [setup-wizard](/agents/built-in-agents#setup-wizard) and any "remember that I…" turn) |
 | `config-store` | low | Read or write namespaced persistent configuration (company info, meeting links, travel preferences, loyalty programs, writing config, and more) |
 | `image-generate` | low | Generate an image |
-| `tool-registry` | none | Search all registered tools and skills by keyword (given to discovery-enabled agents) |
-| `skill-activate` | none | Pull a discovered skill into the working toolkit mid-turn — expands its member tools and injects its `SKILL.md` instructions (given to discovery-enabled agents) |
+| `tool-registry` | none | Search all registered tools and skills by keyword (given to agents with `allow_discovery: true`) |
+| `skill-activate` | none | Load one or more skills mid-turn: adds their member tools to the working toolkit and returns their `SKILL.md` instructions in the tool result (given to every agent that lists a skill, and to discovery-enabled agents) |
 | `setup-status` | none | Return the setup catalog with each task's live-derived status (`done` / `pending` / `deferred`); used by the setup-wizard agent to surface what still needs to be configured |
 | `setup-defer` | low | Persist or clear a deferral for a named setup task; deferred tasks are skipped by the setup-wizard until explicitly resumed |
 | `date-resolve` | none | Verify or resolve dates deterministically (day-of-week for a date, relative expressions like "next Monday"). LLMs are unreliable at date arithmetic, so agents call this instead of computing dates themselves. "Today", "tomorrow", and "yesterday" resolve in your timezone. A bare weekday is ambiguous, so Curia asks — "this Friday or next Friday?" — rather than guessing. Resolved dates carry the right zone label for that date (EST in winter, even when asked in summer) |

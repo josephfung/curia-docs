@@ -21,8 +21,9 @@ Curia ships with more than 140 built-in tools. The [built-in tools reference](/t
 
 - **Pin the narrowest set that does the job.** List only the tools the agent actually needs in `pinned_skills`. A calendar agent doesn't need `email-send`; an expense tracker doesn't need `calendar-delete-event`. Smaller tool sets keep the agent focused and shrink the blast radius if a prompt goes wrong.
 - **Mind `action_risk`.** Higher-risk tools (`medium`, `high`, `critical`) trigger the [approval workflow](/security/approval-workflow) whenever the current [autonomy score](/core-concepts/autonomy) is below their floor. Pinning a tool doesn't bypass that gate — it only makes the tool available.
-- **Pin explicitly, or allow discovery.** `pinned_skills` are always available. `allow_discovery: true` lets the agent search the registry for anything else at runtime; leave it off (the default) for agents that should only ever touch their declared skills.
-- **Use skill bundles instead of long lists.** A skill is a bundle of related tools you pin by name instead of naming each tool. Pin the `tasks` skill to get the full `task-*` backlog family (`task-create`, `task-list`, `task-update`, `task-complete`); pin the `documents` skill to get the `doc-*` document-workspace family (`doc-list`, `doc-read`, `doc-search`, `doc-write`) — giving the agent a task backlog and durable working memory.
+- **Tool-pin what's used on most turns, list the rest as skills.** A tool pin is loaded on every turn. A skill pin costs only its name and description until the agent activates it, so list skills the agent needs only some of the time. See [Discovery and activation](/tools-and-skills/how-tools-work#discovery-and-activation).
+- **Pin explicitly, or allow discovery.** An agent can activate any skill it lists. `allow_discovery: true` lets it search the registry for anything else at runtime; leave it off (the default) for agents that should only ever touch their declared skills.
+- **Use skill bundles instead of long lists.** A skill is a bundle of related tools you pin by name instead of naming each tool. Pin the `tasks` skill so the agent can load the full `task-*` backlog family (`task-create`, `task-list`, `task-update`, `task-complete`); pin the `documents` skill for the `doc-*` document-workspace family (`doc-list`, `doc-read`, `doc-search`, `doc-write`) — giving the agent a task backlog and durable working memory.
 
 ## Simple agent — YAML only
 
@@ -89,7 +90,7 @@ Restart Curia after adding the file — agents are loaded at startup.
   </Accordion>
 
   <Accordion title="pinned_skills and allow_discovery">
-    `pinned_skills` lists the tools and skills that are always available to this agent. `allow_discovery: true` lets the agent search the tool registry for capabilities beyond the pinned list:
+    `pinned_skills` lists tools loaded on every turn and skills the agent can activate when it needs them (a skill costs only its name and description until then). `allow_discovery: true` lets the agent search the tool registry for skills beyond the pinned list:
 
     ```yaml
     pinned_skills:
@@ -104,7 +105,7 @@ Restart Curia after adding the file — agents are loaded at startup.
   </Accordion>
 
   <Accordion title="tasks and documents skills — backlog and working memory">
-    Pin the `tasks` and `documents` skills to give an agent a backlog and durable working memory as bundles, rather than naming their eight tools by hand. The `tasks` skill bundles the `task-*` backlog tools (`task-create`, `task-list`, `task-update`, `task-complete`); the `documents` skill bundles the `doc-*` document-workspace tools (`doc-list`, `doc-read`, `doc-search`, `doc-write`). Pinning `tasks` also marks the agent heartbeat-eligible so its scheduled wake-ups fire.
+    Pin the `tasks` and `documents` skills to give an agent a backlog and durable working memory as bundles, rather than naming their eight tools by hand. The `tasks` skill bundles the `task-*` backlog tools (`task-create`, `task-list`, `task-update`, `task-complete`); the `documents` skill bundles the `doc-*` document-workspace tools (`doc-list`, `doc-read`, `doc-search`, `doc-write`). The tools and the skill's instructions load when the agent activates the skill. Pinning `tasks` also marks the agent heartbeat-eligible so its scheduled wake-ups fire.
 
     ```yaml
     pinned_skills:

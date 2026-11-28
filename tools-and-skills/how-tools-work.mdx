@@ -118,12 +118,26 @@ Enable and disable capabilities from the Settings registry in the console; chang
 
 ## Discovery and activation
 
-Agents don't have to know every tool up front. An agent with `allow_discovery: true` gets two admin tools:
+Skills load on demand. An agent's `pinned_skills` holds two kinds of pin:
 
-- **`tool-registry`** — search the registry by keyword. It returns matching skills (with member tools promoted to their owning skill) so the agent finds `tasks`, not a bare `task-create` with no instructions.
-- **`skill-activate`** — pull a discovered skill into the working toolkit mid-turn. Activation expands the skill's member tools into scope and injects its `SKILL.md` instructions. Activation never widens authority: a member tool the agent isn't allowed to call is skipped, not granted.
+- **Skill pins** put only the skill's name and description in the agent's prompt, under a `## Skills` list. The skill's `SKILL.md` instructions and member tools load when the skill is activated.
+- **Tool pins** name a single tool. That tool's definition is always loaded, so keep tool pins to what the agent needs on most turns.
 
-Tools an agent *always* needs are pinned instead (via `pinned_skills` in the agent YAML), so they're loaded eagerly at bootstrap without a discovery step. See [Building custom agents](/agents/building-custom-agents) for pinning.
+Two admin tools load more:
+
+- **`skill-activate`** loads one or more skills mid-turn (`skill-activate({ skills: ["tasks", "documents"] })`). It adds their member tools to the working toolkit and returns their `SKILL.md` instructions in the tool result. Every agent that lists at least one skill gets it. Without discovery, an agent can activate only the skills it lists.
+- **`tool-registry`** searches the registry by keyword. It returns matching skills (with member tools promoted to their owning skill), so the agent finds `tasks`, not a bare `task-create` with no instructions. Only agents with `allow_discovery: true` get it, and they can activate any skill it finds.
+
+Activation never widens authority: a member tool the agent isn't allowed to call is skipped, not granted. Activated instructions arrive after the conversation so far, never inside the system prompt, so the start of the prompt stays the same from turn to turn and the model provider can cache it.
+
+Curia also activates skills itself when it can tell in advance that a turn needs them, so the agent doesn't spend a round asking:
+
+- **Task wakes** reload every skill recorded on the task, up to 8.
+- **Conversation carry** keeps skills used in a conversation loaded on its later turns, up to 8, until they go unused for 24 hours (`conversationActiveSkills` in [configuration](/references/configuration)).
+- **Scheduled jobs** load the skills the job declares (a `skills` list in the agent YAML schedule entry or in `scheduler-create`) and the skills it used on earlier runs.
+- **Onboarding, Bullpen threads, and the digest's spot checks** load their own skills.
+
+Every activation, by the agent or by Curia, writes a `skill.activated` [audit event](/security/audit-log) that records which path loaded it. See [Building custom agents](/agents/building-custom-agents) for choosing pins.
 
 ## Output sanitization
 
