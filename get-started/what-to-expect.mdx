@@ -29,12 +29,12 @@ Estimates as of 2026-11-25. They haven't yet been checked against a timed run-th
 
 Gather these before you start. You don't need them all at once: each Setup page lists what it needs.
 
-- **A machine with Docker and Docker Compose.** A small server works: 2 vCPU and 4 GB of memory plus swap. See [System requirements](/get-started/system-requirements).
+- **A machine with Docker and Docker Compose.** A new install needs 4 vCPU and 8 GB of memory. See [System requirements](/get-started/system-requirements).
 - **A model provider account.** The installer asks which to use: Anthropic (an API key; the default), OpenRouter (an API key) or Amazon Bedrock (an AWS access key and region). With Bedrock, voice calls don't work yet. See [Model providers](/get-started/installation#model-providers).
 - **A domain, or another HTTPS route to the server.** Telnyx needs a public URL to deliver texts, and browsers only allow the microphone for voice calls over HTTPS (or on the server itself). The installer offers a local option, but use it only to try Curia out.
 - **A dedicated mailbox for Curia and a Nylas account.** Curia sends and receives email from its own address, through Nylas.
 - **A way for Curia to message the principal.** The Curia app needs no number. Otherwise, a number registered with Signal (you run `signal-cli` yourself), a Telnyx number for text messages, or a Slack app in the principal's workspace.
-- **Voice keys.** LiveKit comes bundled with Curia. You also need a Deepgram key (speech-to-text) and a Cartesia key (Curia's spoken voice).
+- **Voice.** LiveKit and local speech come with Curia. You don't need a speech key. Deepgram and Cartesia are optional if you want cloud speech instead.
 - **Access to the principal's email and calendar.** The principal signs in with Google for each of their mailboxes (work and personal, say), through the same Nylas application. Google accounts only, for now.
 - **A Google account for Curia**, plus a Google Cloud OAuth client, so Curia can create and share Google Docs. Curia delivers its first drafts to the principal this way, so this is required.
 - **Optional: a Tavily key.** Web search works without one, but is capped at a few dozen searches an hour. A free key raises the limit.
@@ -49,8 +49,8 @@ Prices for the third-party services Curia uses, checked on the vendors' sites on
 | Nylas | Curia's mailbox, and access to the principal's | Free: $0 for 5 accounts, described as "for proving it works" (production use isn't stated). Essentials: $15/month for 10 accounts. |
 | Signal | Messaging the principal | Free |
 | Telnyx | Messaging the principal by SMS (instead of Signal) | $0.004 per message part, plus carrier fees. Number and 10DLC registration fees vary. |
-| Deepgram | Speech-to-text for voice calls | $200 free credit. Nova-3 streaming: $0.0077/minute. |
-| Cartesia | Curia's spoken voice | Free: 20K credits (1 credit per character), which appears to lack a commercial licence. Pro: $5/month for 100K credits. |
+| Deepgram (optional) | Cloud speech-to-text, instead of the speech service on your server | $200 free credit. Nova-3 streaming: $0.0077/minute. |
+| Cartesia (optional) | Cloud speech, instead of the speech service on your server | Free: 20K credits (1 credit per character), which appears to lack a commercial licence. Pro: $5/month for 100K credits. |
 | OpenAI embeddings (optional) | Curia's memory, only if you choose `text-embedding-3-small` over the bundled model | $0.02 per 1M tokens |
 | Tavily | Web search. Works without a key; a key raises the limit. | Without a key: free, capped per hour. Free key: 1,000 credits/month, no card needed. |
 

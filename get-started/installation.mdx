@@ -96,7 +96,7 @@ A local install on `http://localhost:3000` is fine for a try-out on your own mac
 
     - **1 — Anthropic (recommended).** Paste your Anthropic API key. Curia uses Claude models, as set in `config/default.yaml`.
     - **2 — OpenRouter.** Paste your OpenRouter API key. Through OpenRouter, Curia can use Claude, GPT, Gemini and DeepSeek models.
-    - **3 — Amazon Bedrock.** Enter your access key ID, its secret, and the region (such as `us-east-1`). Curia uses Claude models hosted on Bedrock. Bedrock can't stream replies, which voice calls need, so the installer leaves voice off.
+    - **3 — Amazon Bedrock.** Enter your access key ID, its secret, and the region (such as `us-east-1`). Curia uses Claude models hosted on Bedrock. Bedrock can't stream replies, which voice calls need, so the installer leaves calls off. Local speech still starts, so voice notes are transcribed.
 
     Each key is checked for the right format, and you get three tries. Keys go straight into the encrypted vault, never into `.env`. Bedrock's region is not a secret and goes into `.env` as `AWS_REGION`.
 
@@ -165,7 +165,7 @@ A local install on `http://localhost:3000` is fine for a try-out on your own mac
   - **No secrets are regenerated.** Your database credentials and vault master key are kept, so existing encrypted secrets stay readable.
   - **Migrations are re-applied safely.** Already-applied migrations are skipped.
   - **The vault is checked, not re-seeded.** The installer confirms the required secrets are present and fails loudly if any are missing, rather than overwriting them.
-  - **Voice is left as it is.** LiveKit's settings in `.env` and its values in the vault are never changed. If voice is off, as on installs made before LiveKit came with Curia, the installer says so: see [Turn voice on for an existing install](/channels/voice-setup#turn-voice-on-for-an-existing-install).
+  - **Voice and local speech are left as they are.** LiveKit's settings in `.env` and its values in the vault are never changed, and the speech profile is not turned on. If either is off, the installer says so: see [Turn voice on for an existing install](/channels/voice-setup#turn-voice-on-for-an-existing-install) and [Turn local speech on](/channels/voice-setup#turn-local-speech-on-for-an-existing-install).
 
   Re-running is the normal way to upgrade or restart the stack.
 </Accordion>

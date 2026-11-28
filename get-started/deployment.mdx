@@ -117,7 +117,7 @@ Back up `pgdata` together with `.env`, and keep `.env` out of version control. `
 | Let's Encrypt | Caddy's HTTPS certificate | For the HTTPS install |
 | Deepgram, Cartesia | Cloud speech, instead of the local speech container | Optional |
 
-The installer also downloads the speech models from Hugging Face once, at install time.
+The installer does not download the speech models. The speech service downloads them on first start, and the Setup page shows the progress. A cloud-only install downloads none.
 
 ## Running it
 

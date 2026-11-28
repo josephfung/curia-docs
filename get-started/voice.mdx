@@ -1,7 +1,7 @@
 ---
 title: "Voice"
 sidebarTitle: "Voice"
-description: "The Setup page's Voice step: choose how your principal talks to Curia, add the Deepgram and Cartesia keys, and choose the voice Curia speaks in."
+description: "The Setup page's Voice step: choose how your principal talks to Curia. Speech runs on your server. Cloud speech is optional."
 ---
 
 ## What this is for
@@ -12,23 +12,23 @@ This page covers the **Voice** step on the [Setup page](/get-started/check-your-
 
 ## What you'll need
 
-- **A Deepgram account** for speech-to-text (turning speech into words).
-- **A Cartesia account** for text-to-speech (Curia's spoken voice).
+- **Local speech,** which comes with a new install. The models download on first start, and this step shows the progress. You don't need a speech account.
 - **LiveKit,** the server that carries call audio. It comes with Curia: the installer starts it with keys of its own and saves its address and keys for Curia, so the Setup page doesn't ask for them. An install made before LiveKit came with Curia needs the extra step below.
 - **HTTPS for the console** on any host other than `localhost`. Browsers only allow the microphone on a secure page.
 - **For a server install:** two ports open to the internet for call audio (`7881/tcp` and `7882/udp`). Call signaling goes over HTTPS: the installer's own HTTPS option routes it for you, and behind your own proxy you forward it yourself. See [How people reach it](/get-started/deployment#how-people-reach-it).
 - **For Signal calls only:** the Signal channel, and server-side pieces the standard install doesn't include. See [Signal calls](/channels/voice-setup#signal-calls).
+- **Optional: cloud speech.** Choose **Use cloud speech** if you want Deepgram for speech-to-text and Cartesia for the spoken voice. Each asks for its own key.
 
-**Time:** about 20 minutes, mostly for the Deepgram and Cartesia accounts and choosing a voice.
+**Time:** a few minutes on a new install. The model download continues in the background. Cloud speech takes longer, mostly for the two accounts.
 
 **Cost** (checked 2026-11-01):
 
-- LiveKit runs on your own server, with no separate fee.
-- Deepgram: $200 of free credit, then Nova-3 streaming at $0.0077 per minute.
-- Cartesia: a free tier of 20,000 credits (one credit per character spoken), which appears not to include a commercial licence. Pro is $5/month for 100,000 credits.
+- LiveKit and local speech run on your own server, with no separate speech fee.
+- Deepgram, if you choose it: $200 of free credit, then Nova-3 streaming at $0.0077 per minute.
+- Cartesia, if you choose it: a free tier of 20,000 credits (one credit per character spoken), which appears not to include a commercial licence. Pro is $5/month for 100,000 credits.
 
 <Warning>
-  Call audio and transcripts leave your server. They go to Deepgram, Cartesia and your LLM provider. Read their data terms before you turn voice on.
+  With local speech, call audio stays on your server. The language model still receives the transcript. With cloud speech, audio and transcripts also go to Deepgram and Cartesia. Read their data terms before you choose that.
 </Warning>
 
 ## Steps
@@ -44,28 +44,20 @@ This page covers the **Voice** step on the [Setup page](/get-started/check-your-
     The step marks the choice that matches your Messaging route.
   </Step>
 
-  <Step title="Get a Deepgram API key">
-    Sign up at [deepgram.com](https://deepgram.com) and create an API key.
+  <Step title="Leave speech on this server">
+    **On this server** is already selected when the speech service is present. Alba is already the voice. You don't have to pick one. A change is under **Behaviour → Personality**, and it applies to the next call.
+
+    While the models download, the step shows the progress and keeps checking. You can continue the other steps.
+
+    If the speech service isn't part of this install, the step says so. Cloud speech is then the only choice. To add the service, see [Turn local speech on](/channels/voice-setup#turn-local-speech-on-for-an-existing-install).
   </Step>
 
-  <Step title="Get a Cartesia API key and choose Curia's voice">
-    Sign up at [cartesia.ai](https://cartesia.ai) and create an API key.
+  <Step title="Or choose cloud speech">
+    Pick **Use cloud speech**. The step then asks for a Deepgram key and a Cartesia key, separately.
 
-    Then choose the voice your principal will hear. Browse and preview voices at [play.cartesia.ai](https://play.cartesia.ai), and copy the **voice ID** (a UUID) of the one you want. It's worth choosing with your principal in mind: they'll hear this voice on every call.
+    Sign up at [deepgram.com](https://deepgram.com) and at [cartesia.ai](https://cartesia.ai), create an API key at each, and save them. Switching between on this server and cloud speech starts after a restart.
 
-    The voice ID is required. Voice stays off until it's set.
-  </Step>
-
-  <Step title="Enter them in the Voice step">
-    Fill in the three fields and click **Save** (or press Enter). Each shows **Saved** once it's in the [vault](/get-started/secrets-vault):
-
-    | Field | What to enter |
-    |---|---|
-    | Deepgram API key | From Deepgram |
-    | Cartesia API key | From Cartesia |
-    | Curia's voice | The Cartesia voice ID |
-
-    LiveKit's address and keys are already in from the install, so once these three are saved the voice channel turns on by itself and starts at **Apply & restart**. To change the keys or the voice after Setup, use **Settings → Channels → Voice**, then restart.
+    The spoken voice is still under **Behaviour → Personality**, not a voice ID pasted on this step.
   </Step>
 
   <Step title="If the step asks for LiveKit's keys: turn voice on for this install">
@@ -78,8 +70,8 @@ This page covers the **Voice** step on the [Setup page](/get-started/check-your-
     Signal calls also need `SIGNAL_VOICE_CALLS_ENABLED=true` and `SIGNAL_PULSE_SOCKET_PATH` in the server's `.env`, plus a newer signal-cli, a call tunnel and PulseAudio. The step's status line names what's missing. See [Signal calls](/channels/voice-setup#signal-calls).
   </Step>
 
-  <Step title="Apply and restart">
-    Click **Save and continue**. Voice starts at the next **Apply & restart**, which you can leave until you've finished the other steps. The **Voice** step then reads **Done.**
+  <Step title="Continue">
+    Click **Save and continue**. On a fresh install, voice starts while the models are still downloading and picks them up when they are ready. Switching to cloud speech starts after a restart. The **Voice** step reads **Done.** once LiveKit answers and the speech you selected is healthy.
   </Step>
 </Steps>
 
@@ -91,12 +83,14 @@ The **Voice** step asks LiveKit itself whether it answers, using the saved keys.
 |---|---|
 | **LiveKit isn't running. On the server, run: docker compose up -d livekit** | Run that command in the install directory. |
 | **LiveKit rejected the saved keys. They must match LIVEKIT_KEYS in the install's .env.** | The key and secret under **Settings → Channels → Voice** differ from the pair in `.env`. Make them the same, then restart. |
-| **Curia can't reach LiveKit at** *address* | `channels.voice.livekit_management_url` in Curia's config points somewhere LiveKit isn't. See [Run LiveKit on a server](/channels/voice-setup#run-livekit-on-a-server). |
 | **LiveKit's keys aren't saved.** | See the LiveKit step above. |
+| **Speech models are downloading (40%).** | Wait. The step keeps checking. The number is the download's progress. |
+| **The speech service isn't reachable.** | The speech profile isn't running. See [Turn local speech on](/channels/voice-setup#turn-local-speech-on-for-an-existing-install). |
+| **Add the Deepgram API key.** or **Add the Cartesia API key.** | You chose cloud speech and that key isn't saved yet. |
 
 Then:
 
-1. Open `/api/health` on your Curia address. `checks.voice` should read `ok`. It reads `fail` if Curia can't reach LiveKit, and `skipped` if voice didn't start.
+1. Open `/api/health` on your Curia address. `checks.voice` should read `ok`. It reads `fail` if Curia can't reach LiveKit, and `skipped` if voice didn't start. `checks.speech` reads `ok` when local speech is ready, `fail` while the models download, and `skipped` when you use cloud speech.
 2. Open the console **Chat**. A **Voice** button (with a phone icon) appears once voice is running. If it's missing, see [The Voice button doesn't appear](/channels/voice-setup#troubleshooting).
 3. Click **Voice**, allow the microphone, and say something. Curia greets you first, then answers out loud. Hang up from the call bar. The transcript appears in the chat history. If the console shows **Curia couldn't join the call**, see [Troubleshooting](/channels/voice-setup#troubleshooting).
 
