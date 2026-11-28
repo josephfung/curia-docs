@@ -18,7 +18,10 @@ schedule:
 
   - cron: "0 */4 * * *"
     task: "Check inbox for new receipts"
+    skills: [email]       # optional: skills to load when the job fires
 ```
+
+`skills` lists [skills](/tools-and-skills/how-tools-work#discovery-and-activation) Curia loads before the job's first step, so the agent doesn't spend a round activating them. Curia also remembers which skills a job activated on its earlier runs and loads those too.
 
 Cron expressions run in Curia's configured timezone (set via `TIMEZONE` in `.env`). If you need a specific job to run in a different timezone, the scheduler-create tool accepts an optional `timezone` parameter.
 
@@ -124,6 +127,7 @@ The `scheduler-create` tool accepts these inputs:
   agent_id?: string;      // Which agent to run the task (default: coordinator)
   intent_anchor?: string; // Makes this a persistent, multi-burst task
   timezone?: string;      // IANA timezone override (e.g., "America/Vancouver")
+  skills?: string[];      // Skills to load when the job fires
   error_budget?: {        // Resumable-task limits only
     resumable?: boolean;
     max_stalls?: number;

@@ -71,6 +71,17 @@ dispatch:
     laneWaitTimeoutMs: 1200000   # 20 min; after this a waiting message runs anyway
 ```
 
+## Conversation skill carry
+
+Skills an agent activates or uses in a conversation stay loaded on that conversation's later turns, so it doesn't spend a round activating them again. See [Discovery and activation](/tools-and-skills/how-tools-work#discovery-and-activation).
+
+```yaml
+# config/local.yaml
+conversationActiveSkills:
+  idleTtlHours: 24   # a skill drops out after this long unused; 0 turns carry off
+  cap: 8             # most skills carried, most recently used first
+```
+
 ## Working memory summarization
 
 When a conversation grows long, Curia automatically condenses older turns into a summary to prevent silent context-window overflow. You can tune when summarization triggers and how much recent context is preserved.
@@ -557,7 +568,7 @@ tasks:
   staleWaitThresholdHours: 48    # a waiting/blocked task with no pending wake is "stale" after this long
 ```
 
-Whether an agent participates in the task system (the `task-*` tools, the executor-discipline prompt block, and heartbeat eligibility) is set per agent by pinning the `tasks` skill in `agents/<name>.yaml`'s `pinned_skills` — not in this file. The coordinator and ceo-inbox ship with it pinned.
+Whether an agent participates in the task system (the `task-*` tools, the executor-discipline prompt block, and heartbeat eligibility) is set per agent by pinning the `tasks` skill in `agents/<name>.yaml`'s `pinned_skills` — not in this file. The tools and the discipline block load when the agent activates the skill. The coordinator and ceo-inbox ship with it pinned.
 
 ## Autonomy engine
 

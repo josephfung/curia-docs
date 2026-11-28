@@ -12,7 +12,7 @@ An imported skill contributes **instructions and reference material** — not ne
 
 | Payload | Behavior |
 |---|---|
-| `SKILL.md` (name + description + body) | Discovered and activatable. The body is injected on activation (or at bootstrap if pinned). |
+| `SKILL.md` (name + description + body) | Discovered and activatable. When pinned, the name and description are listed on every turn; the body arrives in the `skill-activate` result. |
 | `references/*.md`, `assets/*` | Listed at activation. **Text files** load on demand via `skill-activate({ skill, reference })`; **binary assets** stay listed but are never injected into context. |
 | `scripts/` | **Warned at import, never run.** The instructions and assets still load; the scripts do not execute. |
 
@@ -52,7 +52,7 @@ Importing a skill uses the same install channel as any custom capability: drop f
   </Step>
   <Step title="Give a relevant agent access">
     - **Discoverable (typical):** set `allow_discovery: true` on the agent (e.g. the coordinator). It receives `tool-registry` + `skill-activate` and can find the skill when a task calls for it.
-    - **Pinned (optional):** add the skill name to the agent's `pinned_skills` for always-on instructions.
+    - **Pinned (optional):** add the skill name to the agent's `pinned_skills` so its description is listed on every turn. The body still loads only when the agent activates the skill.
   </Step>
 </Steps>
 
