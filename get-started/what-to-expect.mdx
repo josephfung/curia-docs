@@ -29,12 +29,12 @@ Estimates as of 2026-11-25. They haven't yet been checked against a timed run-th
 
 Gather these before you start. You don't need them all at once: each Setup page lists what it needs.
 
-- **A machine with Docker and Docker Compose.** A new install needs 4 vCPU and 8 GB of memory. See [System requirements](/get-started/system-requirements).
+- **A machine with Docker and Docker Compose.** A new install needs 4 vCPU and 8 GB of memory. A smaller host can install with `--allow-small-host` and use cloud speech. See [System requirements](/get-started/system-requirements).
 - **A model provider account.** The installer asks which to use: Anthropic (an API key; the default), OpenRouter (an API key) or Amazon Bedrock (an AWS access key and region). With Bedrock, voice calls don't work yet. See [Model providers](/get-started/installation#model-providers).
 - **A domain, or another HTTPS route to the server.** Telnyx needs a public URL to deliver texts, and browsers only allow the microphone for voice calls over HTTPS (or on the server itself). The installer offers a local option, but use it only to try Curia out.
 - **A dedicated mailbox for Curia and a Nylas account.** Curia sends and receives email from its own address, through Nylas.
 - **A way for Curia to message the principal.** The Curia app needs no number. Otherwise, a number registered with Signal (you run `signal-cli` yourself), a Telnyx number for text messages, or a Slack app in the principal's workspace.
-- **Voice.** LiveKit and local speech come with Curia. You don't need a speech key. Deepgram and Cartesia are optional if you want cloud speech instead.
+- **Voice.** LiveKit and local speech come with Curia. You don't need a speech key. Deepgram and Cartesia are optional if you want cloud speech instead. Cloud speech needs a key for each and a Cartesia voice ID.
 - **Access to the principal's email and calendar.** The principal signs in with Google for each of their mailboxes (work and personal, say), through the same Nylas application. Google accounts only, for now.
 - **A Google account for Curia**, plus a Google Cloud OAuth client, so Curia can create and share Google Docs. Curia delivers its first drafts to the principal this way, so this is required.
 - **Optional: a Tavily key.** Web search works without one, but is capped at a few dozen searches an hour. A free key raises the limit.

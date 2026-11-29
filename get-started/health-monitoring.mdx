@@ -34,12 +34,13 @@ The response includes a top-level `status` field and a `checks` object with per-
     "signal_voice": "skipped",
     "scheduler":    "ok",
     "principal_mailbox_triage": "ok",
-    "knowledge_graph": "ok"
+    "knowledge_graph": "ok",
+    "speech":       "ok"
   }
 }
 ```
 
-`"skipped"` means a service is not configured — it is excluded from the overall status. An optional `details` object can sit beside `checks` with the reason behind a check; today only `knowledge_graph` uses it. See the [API reference](/references/http-api-health) for the full response schema.
+`"skipped"` means a service is not configured — it is excluded from the overall status. An optional `details` object can sit beside `checks` with more about a check; `knowledge_graph` and `speech` use it. See the [API reference](/references/http-api-health) for the full response schema.
 
 ### The three status values
 
@@ -69,9 +70,10 @@ The key distinction: both `ok` and `degraded` return `200`. A `degraded` instanc
 | `scheduler` | The scheduler ticked within its watchdog window | Never |
 | `principal_mailbox_triage` | The inbox triage heartbeat: recent ticks, unread checks, mailboxes that stopped making progress, and a suspended drain | The CEO Inbox agent isn't running |
 | `knowledge_graph` | Whether Curia's memory (the knowledge graph) is on. `fail` when it's off; `details.knowledge_graph` says why. See [Knowledge graph reasons](/references/http-api-health#knowledge-graph-reasons) | Setup mode, before the setup form is saved |
+| `speech` | The local speech service. `fail` while its models download, after they fail to load, or when it's unreachable; `details.speech` shows the download's progress. A fresh install reads `degraded` until the download finishes | Speech isn't set to local (cloud speech, or none chosen) and the speech container isn't running. If it is running, `ok` |
 
 <Note>
-  **Three voice-adjacent checks, on purpose.** `signal` is Signal *messaging*, `voice` is *console* calls, and `signal_voice` is Signal *calls*. They fail independently — Signal texts can be perfectly healthy while call audio is dead — so a green one tells you nothing about the others.
+  **Three voice-adjacent checks, on purpose.** `signal` is Signal *messaging*, `voice` is *console* calls, and `signal_voice` is Signal *calls*. They fail independently — Signal texts can be perfectly healthy while call audio is dead — so a green one tells you nothing about the others. `speech` sits beside them: it covers the transcription and spoken voice that calls and voice notes use when speech runs on your server.
 </Note>
 
 <Warning>

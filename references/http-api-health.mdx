@@ -1,7 +1,7 @@
 ---
 title: "GET /api/health — instance health check endpoint"
 sidebarTitle: "GET /api/health"
-description: "Returns the live status of your Curia instance across every service it depends on — database, bus, channels, browser, MCP servers, and the scheduler. No authentication required. Returns 503 only when a critical service (database or bus) is unreachable."
+description: "Returns the live status of your Curia instance across every service it depends on — database, bus, channels, browser, MCP servers, local speech, and the scheduler. No authentication required. Returns 503 only when a critical service (database or bus) is unreachable."
 ---
 
 `GET /api/health` reports whether your Curia instance is healthy. It probes every dependency in real time — database, message bus, each configured channel, browser automation, MCP servers, and the task scheduler — and returns a single `status` field that summarises the result. No authentication is required, so you can point any uptime monitor or load balancer probe directly at this endpoint.
@@ -107,6 +107,10 @@ Both `ok` and `degraded` return `200`. Your uptime monitor should watch for `503
     <ResponseField name="checks.knowledge_graph" type="string" required>
       Whether Curia's memory (the knowledge graph) is on. `"fail"` when it is off, for any reason; `details.knowledge_graph` says why. `"skipped"` in setup mode, before the setup form is saved. Not a live probe: it is decided at boot and updated by the daily embeddings canary.
     </ResponseField>
+
+    <ResponseField name="checks.speech" type="string" required>
+      The local speech service, probed with `GET /health` (3-second budget). When speech-to-text or text-to-speech is set to local, `"fail"` while the models download, after they fail to load, or when the service is unreachable; `details.speech` carries the progress. With cloud speech, `"skipped"`, or `"ok"` if the speech container is still running. A fresh install reads `degraded` overall until the models finish downloading.
+    </ResponseField>
   </Expandable>
 </ResponseField>
 
@@ -116,6 +120,20 @@ Both `ok` and `degraded` return `200`. Your uptime monitor should watch for `503
   <Expandable title="details fields">
     <ResponseField name="details.knowledge_graph" type="string">
       Why the knowledge graph is off, or a warning while it's on. See [Knowledge graph reasons](#knowledge-graph-reasons).
+    </ResponseField>
+
+    <ResponseField name="details.speech" type="object">
+      What the local speech service reports, whenever it answers or should have. Fields:
+
+      - `ready` (boolean, always present): the models are loaded and the service can transcribe and speak.
+      - `phase` (string): `"starting"`, `"downloading"`, `"ready"` or `"error"`. `"error"` also when the service is unreachable or its models failed to load.
+      - `progress` (number, 0 to 1): how far the model download has got. Absent once the service only reports readiness.
+      - `file` (string): the file being downloaded.
+      - `message` (string): a short description, such as `"speech service unreachable"`.
+
+      ```json
+      "speech": { "ready": false, "phase": "downloading", "progress": 0.4, "file": "…", "message": "…" }
+      ```
     </ResponseField>
   </Expandable>
 </ResponseField>
@@ -140,7 +158,8 @@ Both `ok` and `degraded` return `200`. Your uptime monitor should watch for `503
     "signal_voice":   "skipped",
     "scheduler":      "ok",
     "principal_mailbox_triage": "ok",
-    "knowledge_graph": "ok"
+    "knowledge_graph": "ok",
+    "speech":         "ok"
   }
 }
 ```
@@ -169,7 +188,8 @@ The example below is a real failure shape worth recognising: `signal` and `voice
     "signal_voice":   "fail",
     "scheduler":      "ok",
     "principal_mailbox_triage": "ok",
-    "knowledge_graph": "ok"
+    "knowledge_graph": "ok",
+    "speech":         "ok"
   }
 }
 ```
@@ -196,7 +216,8 @@ A critical service (database or bus) is unreachable. Curia cannot process agent 
     "signal_voice":   "skipped",
     "scheduler":      "fail",
     "principal_mailbox_triage": "skipped",
-    "knowledge_graph": "ok"
+    "knowledge_graph": "ok",
+    "speech":         "ok"
   }
 }
 ```
@@ -216,7 +237,7 @@ A critical service (database or bus) is unreachable. Curia cannot process agent 
 
 **Critical (down on failure, 503):** `db`, `bus`
 
-**Non-critical (degraded on failure, 200):** `email`, `signal`, `browser`, `mcp.*`, `nylas_calendar`, `slack`, `sms`, `voice`, `signal_voice`, `scheduler`, `principal_mailbox_triage`, `knowledge_graph`
+**Non-critical (degraded on failure, 200):** `email`, `signal`, `browser`, `mcp.*`, `nylas_calendar`, `slack`, `sms`, `voice`, `signal_voice`, `scheduler`, `principal_mailbox_triage`, `knowledge_graph`, `speech`
 
 The rationale: a crashed Signal socket or a stale scheduler should raise a warning, not page as a full outage when email and the database are healthy.
 

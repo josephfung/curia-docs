@@ -35,7 +35,7 @@ An install that was set up before the Setup page existed never sees it.
 | 2 | **Curia's name** | Yes | Curia's name, title and email signature | [Below](#curias-name) |
 | 3 | **Email** | Yes | The Nylas API key, then Curia's own mailbox | [Curia's own email](/get-started/curia-email) |
 | 4 | **Messaging** | Yes | How Curia messages the principal: the Curia app, Signal, text message or Slack, with that route's keys and the principal's number or ID on it | [Reach your principal](/get-started/reach-your-principal) |
-| 5 | **Voice** | Yes | How the principal talks to Curia: the Curia app or a Signal call. Speech runs on this server. Cloud speech is optional. The voice is under Behaviour → Personality | [Voice](/get-started/voice) |
+| 5 | **Voice** | Yes | How the principal talks to Curia: the Curia app or a Signal call. Speech runs on this server and speaks as Alba by default; change the voice here or under Behaviour → Personality. Cloud speech is optional: a Deepgram key, a Cartesia key and a Cartesia voice ID | [Voice](/get-started/voice) |
 | 6 | **Email & calendar** | Yes | The Nylas sign-in checks, so the principal can connect their Google accounts | [Your principal's email and calendar](/get-started/principal-email-calendar) |
 | 7 | **Google Workspace** | Yes | Curia's Google address and an OAuth client ID and secret, then **Sign in as Curia** | [Google Docs](/get-started/google-docs) |
 | 8 | **Apply & restart** | | Nothing: one restart turns on everything you saved. The channel steps pass only after it | [Below](#apply-and-restart) |
@@ -204,7 +204,8 @@ The marks on the Setup page are live checks: a channel's step reads **Done.** on
         "voice": "ok",
         "signal_voice": "skipped",
         "scheduler": "ok",
-        "principal_mailbox_triage": "ok"
+        "principal_mailbox_triage": "ok",
+        "speech": "ok"
       }
     }
     ```
@@ -213,7 +214,7 @@ The marks on the Setup page are live checks: a channel's step reads **Done.** on
 
     - `status` is `ok`. `degraded` means one of the checks reads `fail`. `down` (HTTP 503) means the database or the internal message bus is unreachable.
     - `db`, `bus` and `scheduler` are `ok`.
-    - `email` and `voice` are `ok`, and so is the field for the messaging route you chose: `signal`, `sms` or `slack`.
+    - `email`, `voice` and `speech` are `ok`, and so is the field for the messaging route you chose: `signal`, `sms` or `slack`. On a new install, `speech` reads `fail` until the speech models finish downloading.
 
     `skipped` means that service isn't configured. That's fine for a route you didn't choose. See [Health monitoring](/get-started/health-monitoring) for what each check probes.
   </Step>

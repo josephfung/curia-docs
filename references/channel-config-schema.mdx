@@ -38,9 +38,11 @@ Each channel declares its credential fields in the catalog. Every field is store
 | `signal` | `channel.signal.socket_path`, `channel.signal.phone_number` |
 | `slack` | `channel.slack.bot_token`, `channel.slack.app_token` |
 | `sms` | `channel.sms.api_key`, `channel.sms.from_number`, `channel.sms.webhook_public_key` (vault-only — no env fallback) |
-| `voice` | `channel.voice.livekit_url`, `channel.voice.livekit_api_key`, `channel.voice.livekit_api_secret`, `channel.voice.deepgram_api_key`, `channel.voice.cartesia_api_key`, `channel.voice.cartesia_voice_id` (vault-only — no env fallback) |
+| `voice` | `channel.voice.livekit_url`, `channel.voice.livekit_api_key`, `channel.voice.livekit_api_secret`, `channel.voice.stt_provider` (`local` or `deepgram`), `channel.voice.tts_provider` (`local` or `cartesia`), `channel.voice.tts_voice` (the spoken voice), `channel.voice.deepgram_api_key`, `channel.voice.cartesia_api_key`, and `channel.voice.cartesia_voice_id` (older installs' Cartesia voice, read when `tts_voice` holds no Cartesia voice ID). Vault-only — no env fallback |
 
 A field marked required must resolve before the channel can be enabled — the registry blocks enabling a channel whose required credentials are missing, the same way [`install.requires_secrets`](/references/tool-manifest-schema#install) gates tools.
+
+Voice's required keys depend on the speech providers. The three LiveKit keys are always required. Speech-to-text needs `deepgram_api_key` unless `stt_provider` is `local`. Text-to-speech needs `cartesia_api_key` and a spoken voice (`tts_voice` or `cartesia_voice_id`) unless `tts_provider` is `local`. With no provider saved, a side with its cloud key already saved uses that cloud provider, and a side with neither still needs the cloud key, so LiveKit alone doesn't enable voice.
 
 ## Channel trust and policy (`config/channel-trust.yaml`)
 
