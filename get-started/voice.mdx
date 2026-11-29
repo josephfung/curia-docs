@@ -89,8 +89,8 @@ The **Voice** step asks LiveKit itself whether it answers, using the saved keys.
 | **LiveKit rejected the saved keys. They must match LIVEKIT_KEYS in the install's .env.** | The key and secret under **Settings → Channels → Voice** differ from the pair in `.env`. Make them the same, then restart. |
 | **LiveKit's keys aren't saved.** | See the LiveKit step above. |
 | **Speech models are downloading (40%).** | Wait. The step keeps checking. The number is the download's progress. |
-| **The speech service isn't reachable.** | The `speech` container is down, or its models failed to load. On the server, run `docker compose logs speech` in the install directory. If the install has no speech service, see [Turn local speech on](/channels/voice-setup#turn-local-speech-on-for-an-existing-install). |
-| **The speech service isn't part of this install. Add the speech profile, or choose cloud speech.** | See [Turn local speech on](/channels/voice-setup#turn-local-speech-on-for-an-existing-install), or choose **Use cloud speech**. |
+| **The speech service isn't reachable. Start it with the speech profile, or choose cloud speech.** | Curia can't reach the `speech` container: it is stopped, or this install doesn't have it. If it should be running, run `docker compose logs speech` in the install directory on the server. To add it, see [Turn local speech on](/channels/voice-setup#turn-local-speech-on-for-an-existing-install), or choose **Use cloud speech**. |
+| **The speech service isn't reachable.** | The `speech` container answers, but its models failed to load. On the server, run `docker compose logs speech` in the install directory. |
 | **Add the Deepgram API key.** or **Add the Cartesia API key.** | You chose cloud speech and that key isn't saved yet. |
 | **Choose Curia's spoken voice.** | You chose cloud speech and no Cartesia voice ID is saved. Enter one in **Curia's voice**. |
 
