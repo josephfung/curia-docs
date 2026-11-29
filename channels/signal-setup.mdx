@@ -111,12 +111,14 @@ If they send a follow-up while Curia is still working on their last message ("ac
 
 ## Voice notes
 
-Your principal can send Curia a Signal voice note and it's transcribed into an ordinary message. There's no separate setup beyond speech-to-text credentials (the same Deepgram key the [Voice channel](/channels/voice-setup) uses).
+Your principal can send Curia a Signal voice note and it's transcribed into an ordinary message. A new install does this on the server. If you chose cloud speech, it uses the same Deepgram key as the [Voice channel](/channels/voice-setup).
 
 - Audio attachments are downloaded through signal-cli and transcribed, then handled exactly like a typed message. The transcript is tagged so you can tell it came from audio.
 - In a 1:1 conversation, transcription only runs for **senders Curia already knows**.
-- Downloads are capped at **5 MB**. Longer recordings aren't transcribed.
-- With no speech-to-text credentials configured, audio-only messages are ignored. Text keeps working.
+- Downloads are capped at **5 MB**. Longer recordings aren't transcribed. With local speech, a recording longer than 10 minutes is refused.
+- While the speech models are still downloading, or if they failed to load, a voice note isn't transcribed. The sender is asked to send it as text, and the reason is recorded with the message for you.
+- Transcription doesn't need text-to-speech. It works even when Curia has no spoken voice set up.
+- With no speech-to-text available (none selected, or Deepgram chosen without its key), audio-only messages are ignored. Text keeps working.
 
 ## Voice calls
 

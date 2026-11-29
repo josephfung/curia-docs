@@ -47,7 +47,7 @@ intentDrift:
 | `HTTP_PORT` / `POSTGRES_PORT` | No | Host ports for the app and Postgres. Defaults `3000` / `5432`. |
 | `POSTGRES_BIND` | No | Host address Postgres is published on. Default `127.0.0.1` (this server only). Set `0.0.0.0` (IPv4) or `::` (IPv4 and IPv6) only to opt in to remote access. |
 | `HTTP_BIND` | No | Host address port 3000 is published on. Empty publishes on every interface. The installer sets `127.0.0.1` for the local and HTTPS topologies. |
-| `COMPOSE_PROFILES` | No | Compose profiles to start. The installer sets `voice`, which starts LiveKit. |
+| `COMPOSE_PROFILES` | No | Compose profiles to start. The installer sets `voice,speech`: `voice` starts LiveKit and `speech` starts the local speech service. A Bedrock install gets only `speech`, and a small host installed with `--allow-small-host` leaves out `speech`. A `COMPOSE_PROFILES` set in your shell wins over `.env`, and the installer then doesn't write it. |
 | `LIVEKIT_KEYS` / `LIVEKIT_COMMAND` | No | LiveKit's key pair (`"<key>: <secret>"`) and command line. The installer generates both; the vault holds the same pair for Curia. See [LiveKit](/channels/voice-setup#livekit). |
 | `LIVEKIT_HTTP_BIND` | No | Host address LiveKit signaling (7880) is published on. Default `127.0.0.1`. Open it only when browsers reach 7880 directly, and never with `--dev` credentials. |
 | `NYLAS_POLL_INTERVAL_MS` | No | Email poll interval in ms (default `30000`). Non-secret. |

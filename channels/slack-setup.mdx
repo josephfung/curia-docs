@@ -168,9 +168,11 @@ The same mechanism works on Signal; adapters normalize the reaction and never ma
 
 ## Voice notes
 
-Send Curia an audio file or voice message in Slack and it transcribes it into an ordinary message, using the same speech-to-text credentials as the [Voice channel](/channels/voice-setup). The transcript is tagged so you can tell it came from audio. Non-audio file shares are ignored, and downloads are capped at **5 MB** — an oversized recording is aborted mid-stream rather than pulled into memory.
+Send Curia an audio file or voice message in Slack and it transcribes it into an ordinary message, using the same speech as the [Voice channel](/channels/voice-setup). A new install does this on the server. The transcript is tagged so you can tell it came from audio. Non-audio file shares are ignored, and downloads are capped at **5 MB** — an oversized recording is aborted mid-stream rather than pulled into memory. With local speech, a recording longer than 10 minutes is refused.
 
-With no speech-to-text credentials configured, audio messages are ignored and text keeps working.
+While the speech models are still downloading, or if they failed to load, a voice message isn't transcribed. The sender is asked to send it as text, and the reason is recorded with the message for you. Transcription doesn't need text-to-speech: it works even when Curia has no spoken voice set up.
+
+With no speech-to-text available (none selected, or Deepgram chosen without its key), audio messages are ignored and text keeps working.
 
 ## Troubleshooting
 

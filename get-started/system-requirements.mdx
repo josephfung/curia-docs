@@ -6,24 +6,26 @@ description: "The machine to run Curia on: CPU, memory, disk, operating system a
 Curia is a long-running service. It triages mail on a schedule, wakes tasks, and answers your principal at any hour, so run it on a machine that stays on: a small cloud server (VPS), a server in your own environment, or an always-on machine in your office. A laptop is fine for a try-out, but Curia stops working whenever the lid closes.
 
 <Note>
-  These figures apply to **Curia v0.45**. Curia's footprint changes as features land, and this page is revised with each release that moves it. Check it again before you upgrade.
+  These figures apply to **Curia v0.46**. Curia's footprint changes as features land, and this page is revised with each release that moves it. Check it again before you upgrade.
 </Note>
 
 ## At a glance
 
 | | Minimum | Recommended |
 |---|---|---|
-| **CPU** | 2 vCPU | 2 vCPU |
-| **Memory** | 4 GB RAM | 4 GB RAM plus 2–4 GB of swap |
+| **CPU** | 4 vCPU | 4 vCPU |
+| **Memory** | 8 GB RAM | 8 GB RAM plus 2–4 GB of swap |
 | **Disk** | 10 GB free for Docker | 20 GB or more |
 | **Architecture** | x86-64 (`linux/amd64`) or ARM64 (`linux/arm64`) | Either |
 | **Operating system** | Linux with Docker Engine and the Compose plugin | A current Ubuntu or Debian LTS |
 
-A 2 GB server is too small. Curia's containers alone use about 1.5 GB of memory at rest on a stock install, before any conversation, browser page or connected channel adds to it.
+A 4 GB server is too small once local speech is on. The speech service holds about 2.6 GB of models in memory, and that is what sets the 8 GB minimum.
+
+A fresh install reads Docker's memory allowance, not the host's RAM. On Docker Desktop that is the VM's limit. Under 8 GB, the installer stops before it writes any file. An 8 GB machine reports about 7.6 GiB, and that still passes. Upgrades aren't checked. To install on a smaller host anyway, run the installer with `--allow-small-host`, or set `CURIA_ALLOW_SMALL_HOST=1`. Local speech is then off, so voice needs a Deepgram key, a Cartesia key and a Cartesia voice ID. On a host with enough memory, the flag changes nothing. If the installer can't read Docker's memory, it warns and leaves local speech on.
 
 ## What runs on the machine
 
-A stock install, as `install.sh` starts it, runs four containers:
+A stock install, as `install.sh` starts it, runs five containers:
 
 | Container | What it does |
 |---|---|
@@ -31,14 +33,15 @@ A stock install, as `install.sh` starts it, runs four containers:
 | `postgres` | Postgres 16 with pgvector: memory, contacts, tasks and the audit log. |
 | `browser` | Chrome for the `web-browser` tool, sandboxed in its own container without Curia's secrets. See [Web browser](/integrations/web-browser). |
 | `livekit` | LiveKit, which carries call audio. See [Voice](/get-started/voice). |
+| `speech` | Local speech: it transcribes and speaks on this host. A fresh install starts it. The models download on first start. |
 
-The default HTTPS install adds `caddy`, which holds the certificate. Installs made before LiveKit came with Curia run it only once [voice is turned on](/channels/voice-setup#turn-voice-on-for-an-existing-install).
+A sixth, `speech-models`, is a one-shot: it downloads the speech models into a volume, then exits. The default HTTPS install adds `caddy`, which holds the certificate. Installs made before LiveKit came with Curia run it only once [voice is turned on](/channels/voice-setup#turn-voice-on-for-an-existing-install).
 
 The language models don't run on this machine. Curia calls the provider you configure (Anthropic by default) over the internet, so the server needs no GPU. If you run a local model or your own embedding server instead, that server has its own requirements on top of these.
 
 ## Memory
 
-4 GB of RAM is the working minimum. At rest, a stock install leaves about 1.9 GB of a 4 GB server free. That free memory is the budget everything else draws on:
+8 GB of RAM is the working minimum, because local speech holds about 2.6 GB. A measurement of an earlier install, without that service, left about 1.9 GB of a 4 GB server free. That free memory is the budget everything else draws on:
 
 - **Conversations and tasks**: each running turn holds its context in memory.
 - **The browser**: every open page costs memory, and some sites cost a lot.
@@ -49,7 +52,7 @@ Add 2–4 GB of swap so a busy moment slows Curia down instead of stopping a con
 
 ## Disk
 
-The images take about 6–7 GB under Docker's default image store. An upgrade keeps the old and new Curia images side by side until you prune, which adds about 4 GB for a while, so leave room for two copies:
+The images take about 6–7 GB under Docker's default image store, and the speech image adds about 1.9 GB. The speech models download into a volume on first start. An upgrade keeps the old and new Curia images side by side until you prune, which adds about 4 GB for a while, so leave room for two copies:
 
 ```bash
 docker image prune
@@ -72,6 +75,6 @@ Running Curia from source for development needs **Node 26** or later and **pnpm*
 
 ## How these figures were measured
 
-The memory and disk figures come from a stock install at rest on a 2 vCPU, 4 GB RAM x86 cloud server with 4 GB of swap. Each container sat under 0.3% CPU at rest, and voice added about 55 MB of memory at rest.
+The earlier memory and disk figures come from a stock install at rest on a 2 vCPU, 4 GB RAM x86 cloud server with 4 GB of swap, before local speech. Each container sat under 0.3% CPU at rest, and voice added about 55 MB of memory at rest. The 8 GB minimum comes from the speech service's memory, not from a new measurement of the whole stack.
 
-The measurement did not cover conversations with the language model, open browser pages, Google Docs, connected channels, months of data, load during a live call, or servers smaller than 2 vCPU and 4 GB. If you run Curia on something different, [open an issue](https://github.com/josephfung/curia/issues) with what you see: those reports are how this page gets better.
+The measurement did not cover conversations with the language model, open browser pages, Google Docs, connected channels, months of data, or load during a live call. If you run Curia on something different, [open an issue](https://github.com/josephfung/curia/issues) with what you see: those reports are how this page gets better.

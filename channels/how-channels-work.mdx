@@ -37,7 +37,7 @@ Channels are how messages get in and out of Curia. Whether you send a Signal mes
 
     Signal supports text messages, attachments, and reactions. Conversation IDs are derived from Signal group or 1:1 conversation identifiers, so Curia maintains persistent context within each thread.
 
-    **Voice notes** sent by a known sender are transcribed into ordinary messages (5 MB cap), using the same speech-to-text credentials as the Voice channel. Curia can also **answer Signal voice calls** for a live spoken conversation — off by default, and covered under [Signal calls](/channels/voice-setup#signal-calls).
+    **Voice notes** sent by a known sender are transcribed into ordinary messages (5 MB cap), using the same speech-to-text as the Voice channel: on this server by default, or Deepgram if you chose cloud speech. Curia can also **answer Signal voice calls** for a live spoken conversation — off by default, and covered under [Signal calls](/channels/voice-setup#signal-calls).
 
     **Required secrets (vault):** `channel.signal.socket_path` (the signal-cli socket, as seen inside the Curia container), `channel.signal.phone_number` (Curia's own number). See the [Signal setup guide](/channels/signal-setup).
 
@@ -62,11 +62,11 @@ Channels are how messages get in and out of Curia. Whether you send a Signal mes
     **Trust level:** Medium — the Telnyx office DID is not end-to-end encrypted and carrier From headers are spoofable. Trust rides the **sender**: a mobile number linked to a contact carries that person's tier.
   </Tab>
   <Tab title="Voice">
-    Voice is a live, two-way spoken conversation. Curia streams your speech to text (Deepgram), thinks and runs tools exactly as it does in chat, and speaks its reply back (Cartesia). You can interrupt it mid-sentence (barge-in) and it stops to listen. Curia greets you first when a call connects, and hands genuinely long work off to the async coordinator rather than leaving dead air on the line.
+    Voice is a live, two-way spoken conversation. Curia turns your speech into text on this server, thinks and runs tools exactly as it does in chat, and speaks its reply back. Deepgram and Cartesia are optional. You can interrupt it mid-sentence (barge-in) and it stops to listen. Curia greets you first when a call connects, and hands genuinely long work off to the async coordinator rather than leaving dead air on the line.
 
     Two transports share that pipeline: **web console** calls over WebRTC via a self-hosted LiveKit server, and **Signal calls** placed to Curia's Signal number (off by default). Final transcripts are written to working memory, so a call appears in your chat history afterward. See the [Voice setup guide](/channels/voice-setup) to connect it.
 
-    **Required secrets (vault):** `channel.voice.livekit_url`, `channel.voice.livekit_api_key`, `channel.voice.livekit_api_secret`, `channel.voice.deepgram_api_key`, `channel.voice.cartesia_api_key`, `channel.voice.cartesia_voice_id`
+    **Required secrets (vault):** `channel.voice.livekit_url`, `channel.voice.livekit_api_key`, `channel.voice.livekit_api_secret`. The installer saves these and selects local speech (`channel.voice.stt_provider` and `channel.voice.tts_provider` set to `local`), which needs nothing else. Cloud speech also needs `channel.voice.deepgram_api_key`, `channel.voice.cartesia_api_key` and a Cartesia voice ID in `channel.voice.tts_voice`.
 
     **Trust level:** High for console calls — the caller is the principal in their own authenticated session, the same authority as the CLI. A **Signal** call is different: the caller is whoever dialled, resolved against their Signal identity, and a stranger is answered at `unknown` trust rather than inheriting the channel's.
   </Tab>
