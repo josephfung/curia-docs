@@ -1,137 +1,43 @@
 ---
-title: "Curia: governance-first AI executive assistant"
+title: "How Curia works"
 sidebarTitle: "Introduction"
-description: "What Curia is, how it works, and why it was built differently — governance by architecture, persistent memory, and an autonomy engine you control."
+description: "The parts of Curia, for readers who want to understand, configure or extend it."
 ---
 
-Curia is a multi-agent AI platform that runs on your own server and handles the operational work that consumes an executive's time. It reads your email, manages your calendar, tracks expenses, conducts research, and responds on your behalf across email, Signal, SMS, Slack and voice — all with your voice and your boundaries. Because it runs on your infrastructure, your data never leaves your control.
+Curia is a private AI executive assistant that runs on your own server. Behind one assistant, a coordinator hands work to specialist agents (calendar, contacts, inbox, research, meeting debriefs), which use tools, a shared memory and schedules. It talks to the principal on several channels and records everything it does.
 
 <Note>
-  Curia is currently in pre-alpha. Core functionality is implemented and working; some advanced features are in progress. Check the [GitHub repository](https://github.com/josephfung/curia) for current status before deploying to production.
+  Curia is in pre-alpha. Check the [GitHub repository](https://github.com/josephfung/curia) for current status before relying on it in production.
 </Note>
 
-## What Curia does
+## The parts
 
-<CardGroup cols={2}>
-  <Card title="Email & calendar" icon="envelope">
-    Reads your inbox, extracts action items and receipts, drafts replies, and manages your calendar with context about attendees and past interactions.
-  </Card>
-  <Card title="Research" icon="magnifying-glass">
-    Runs multi-session research tasks that build on previous findings, with full web search capability across days-long investigations.
-  </Card>
-  <Card title="Expense tracking" icon="receipt">
-    Extracts amounts, vendors, categories, and dates from receipts and bank notifications — categorized and summarized automatically.
-  </Card>
-  <Card title="Knowledge graph" icon="diagram-project">
-    Maintains a persistent graph of people, organizations, decisions, and events with temporal awareness and semantic search.
-  </Card>
-  <Card title="Messaging and voice" icon="message">
-    Reach Curia by email, Signal, SMS, Slack or a live voice call — the same agents and the same context on every channel.
-  </Card>
-  <Card title="Scheduled tasks" icon="clock">
-    Works while you sleep: recurring jobs via cron, long-running tasks that survive restarts, and dynamically created reminders.
-  </Card>
-</CardGroup>
-
-## Governance first
-
-Most agent frameworks treat security as a configuration option and audit trails as an afterthought. Curia was built differently — governance is the reason it exists, not a feature added later.
-
-### Hard layer separation
-
-Five architectural layers communicate through a central message bus. Each layer declares its role at startup, and the bus enforces strict publish and subscribe rules at registration time. A channel adapter that tries to invoke a tool or write to memory gets an error — not a warning. The boundary is architectural, not policy.
-
-This means a compromised email adapter can only do what email adapters are allowed to do: pass inbound messages. It cannot invoke tools, access secrets, or modify agent state.
-
-### Append-only audit trail
-
-Every event that flows through the bus — every message received, every tool invoked, every inter-agent discussion — is written to an append-only log in Postgres before it is delivered to subscribers. Nothing is updated or deleted. Every event carries a `parent_event_id`, so you can trace the full causal chain: "This expense was categorized because this email was received, which triggered this agent, which invoked this tool."
-
-### Secrets never reach the LLM
-
-Agents access credentials through a scoped interface that validates each request against the tool's declared manifest. The LLM sees "email-list connected to inbox" — never the actual password or API key. The same goes for your website passwords and saved cards: the browser fills them in without the model seeing them, and a card is filled only after you approve that purchase. Every credential access is audit-logged. See [Secrets vault](/get-started/secrets-vault).
-
-### Tool output sanitization
-
-All tool results are sanitized before being fed back to the LLM: XML and HTML tags stripped, outputs truncated to a configurable limit, secret-like patterns redacted. Error messages are wrapped in structured tags to prevent prompt injection. Nothing from the outside world reaches the LLM unfiltered.
-
-## Persistent memory
-
-<CardGroup cols={2}>
-  <Card title="Knowledge graph" icon="share-nodes">
-    People, organizations, projects, and decisions stored as nodes and edges in Postgres with full relationship traversal. Queries like "what decisions did we make about Project X that involved Person Y?" return real answers.
-  </Card>
-  <Card title="Temporal awareness" icon="hourglass-half">
-    Facts carry decay classes. Permanent facts never expire. Slow-decay facts (employer, residence) fade over months. Fast-decay facts (current project focus) lose confidence after weeks. Stale information is automatically deprioritized, not trusted forever.
-  </Card>
-  <Card title="Semantic search" icon="wand-magic-sparkles">
-    Entity descriptions and facts are embedded via pgvector, enabling queries like "find everything related to our fundraising strategy" even when the word "fundraising" doesn't appear in any node labels.
-  </Card>
-  <Card title="The Bullpen" icon="comments">
-    Agents coordinate with each other in structured, auditable discussion threads. Every exchange is logged, visible to you, and interruptible — like overhearing your staff collaborate at their desks.
-  </Card>
-</CardGroup>
-
-## Autonomy engine
-
-Curia operates at a configurable autonomy level — a single score from 0 to 100 that determines how independently it acts across all channels and tools. The score's band decides when Curia asks you first, and behaviour adjusts the moment you change the score — no restart required.
-
-| Band | Score | What it means |
+| Part | What it does | Read more |
 |---|---|---|
-| **Full** | 90–100 | Acts independently. Still asks first about money or legal matters. |
-| **Spot-check** | 80–89 | Proceeds on routine tasks. Asks first before committing you to something, or about money or legal matters. |
-| **Approval required** | 70–79 | Does the work, but asks first before speaking or committing on your behalf. |
-| **Draft only** | 60–69 | Prepares drafts and plans but does not send or act without explicit instruction. |
-| **Restricted** | < 60 | Advisory only. Takes no independent action. |
+| **Agents** | A coordinator talks to the principal and delegates to specialists. Each agent is a YAML file with a model tier, a prompt and its tools. | [Built-in agents](/agents/built-in-agents) |
+| **Tools and skills** | Everything an agent can do: email, calendar, documents, web research, tasks. Skills load when a turn needs them. | [Tools & skills](/tools-and-skills/overview) |
+| **Memory** | A knowledge graph of people, organizations, decisions and facts in Postgres, with semantic search. Facts lose confidence as they age. | [Memory](/core-concepts/memory) |
+| **Schedules and tasks** | Recurring jobs, one-off reminders and a task backlog that survive restarts, so work keeps moving between conversations. | [Scheduling](/core-concepts/scheduling) |
+| **Channels** | Email, Signal, SMS, Slack, voice, the web console and the Curia app. Every channel shares the same agents and context. | [How channels work](/channels/how-channels-work) |
+| **Autonomy** | One score from 0 to 100 decides what Curia does alone and what it asks about first. The default is 75. | [Autonomy](/core-concepts/autonomy) |
+| **Models** | Agents ask for a tier (`fast`, `standard`, `powerful`). You map tiers to models from Anthropic, OpenRouter or Amazon Bedrock. | [Model routing](/references/configuration#model-routing) |
 
-The default score on first deployment is **75 (Approval required)**. You control it with a natural-language command: *"Set your autonomy score to 85."*
+## Built to be trusted
 
-## Multi-channel
+- **Layer separation.** Channels, agents, tools and memory talk only through a message bus that enforces who may do what. A channel adapter can pass messages, and nothing else.
+- **Append-only audit log.** Every message, tool call and agent exchange is written to Postgres before delivery, linked to the event that caused it.
+- **Secrets stay out of the model.** Tools reach credentials through a scoped vault. The model never sees a password, key or card number.
+- **Sanitized tool output.** Results are stripped, truncated and redacted before the model sees them.
 
-Talk to your agents wherever you are. Every channel is a thin adapter that normalizes messages in and out — they all share the same security model and cannot do anything beyond passing messages.
-
-| Channel | How it works |
-|---|---|
-| **Email** | Via the Nylas API. Curia sends and replies from its own mailbox and, with delegated access, triages your inbox and drafts replies for you. |
-| **Signal** | Via signal-cli. End-to-end encrypted messaging with your agents. |
-| **SMS** | Text messages through Telnyx. |
-| **Slack** | Messages in your Slack workspace. |
-| **Voice** | Live spoken calls from the web console, through a self-hosted LiveKit server. Speech runs on your server. Deepgram and Cartesia are optional. |
-| **Web console** | Chat with Curia in the browser over `/api/chat` (REST + SSE), authenticated by your console session. The same console installs on a phone as an app, with notifications. See [Phone app](/channels/phone-app). |
-| **CLI** | Interactive terminal for local development and testing. |
-
-## Multi-provider LLM support
-
-Each agent declares a capability tier (`fast`, `standard`, `powerful`) rather than a specific model. The operator maps tiers to concrete models in a single config file — upgrading all agents of a tier is a one-line change, not a per-agent edit. A centralized **model registry** tracks pricing, context windows, and capabilities for all supported models.
-
-| Provider | Models | Use case |
-|---|---|---|
-| **Anthropic** | Claude Opus, Sonnet, Haiku | The installer's default. The default tiers use Claude models. |
-| **OpenRouter** | Models from many vendors, such as Claude, DeepSeek, Gemini and GPT | One API key for many models. Choose it at install, and pick a model for each tier from a list. |
-| **AWS Bedrock** | Claude on Bedrock | Claude through your AWS account. Choose it at install. Voice calls don't work with it yet. |
-
-The installer asks which provider to use (see [Model providers](/get-started/installation#model-providers)). You can mix providers later by remapping tiers.
-
-Each tier maps to a single model. If your primary provider is unavailable, change the tier mapping to a different model or provider — no agent files need to change. See [Model routing](/references/configuration#model-routing).
-
-## How Curia differs from typical agent frameworks
-
-| | Typical agent framework | Curia |
-|---|---|---|
-| **Security model** | "Trust the agent" | Hard-enforced layer separation — channel adapters physically cannot invoke tools |
-| **Audit trail** | Console logs | Append-only Postgres with causal tracing across every event |
-| **Memory** | Conversation history (lost on restart) | Knowledge graph + entity memory + temporal awareness (survives restarts, ages gracefully) |
-| **Error handling** | Retry and hope | Error budgets, state continuity, pattern detection — agents resume, not restart |
-| **Agent communication** | Agents work in isolation | The Bullpen — structured, auditable, threaded inter-agent discussions |
-| **Multi-channel** | Single chat interface | Email, Signal, SMS, Slack, voice, web console — same agent, any channel |
+See [Privacy & security](/security/overview) for the details.
 
 ## Next steps
 
 <CardGroup cols={2}>
   <Card title="What to expect" icon="rocket" href="/get-started/what-to-expect">
-    The two phases of getting started, who does what, how long each takes and what you'll need.
+    Who does what to get Curia running, and what you'll need.
   </Card>
-  <Card title="Configure your instance" icon="sliders" href="/get-started/configuration">
-    Configuration layers, environment variables and the encrypted vault.
+  <Card title="Architecture" icon="sitemap" href="/core-concepts/architecture">
+    The layers, the bus and how a message flows through them.
   </Card>
 </CardGroup>

@@ -1,108 +1,60 @@
 ---
 title: "What to expect"
-description: "Who does what to get Curia running, how long it takes, what it costs, and what you'll need before you start."
+description: "Who does what to get Curia running, how long it takes, what it costs, and what to have ready."
 ---
 
-Curia works for one executive, the **principal**. Getting it running takes two phases, and they can be done by different people. This page covers who does each phase, how long it takes, what it costs, what you'll need, and how you'll know you're done.
-
-## Two phases, two people
+Curia works for one executive, the **principal**. Getting started has two parts, which can be done by different people:
 
 | | Setup | Onboarding |
 |---|---|---|
-| **Who** | The **operator**: whoever installs and runs Curia. That might be an EA, IT, a technical friend, or the principal. | The **principal**: the executive Curia works for. |
-| **What** | Install Curia, then connect its email, messaging, voice and Google access. | Get to know Curia: tell it how to work, then start using it. |
-| **Where** | The installer, then the console's Setup page, with the setup guide chat beside it. | Conversations with Curia by message, email or voice. |
+| **Who** | The **operator**: whoever installs and runs Curia (an EA, IT, a technical friend, or the principal) | The **principal** |
+| **What** | Install Curia and connect its accounts | A first conversation, a review of what Curia learned, then check-ins |
+| **Time** | About 5 minutes to install, then 1–2 hours of connecting (rough estimate) | About 30 minutes, then short sessions |
 
-The Setup pages are written to the operator. They say whose mailbox or phone number each value belongs to: Curia's own, or the principal's.
-
-**Setting Curia up for yourself?** Then you're both the operator and the principal. Do Setup first, then start using Curia as the principal. Where a page says "tell your principal", you can skip that step.
-
-## How long it takes
-
-Estimates as of 2026-11-25. They haven't yet been checked against a timed run-through, so treat them as rough.
-
-- **Install: about 5 minutes.** One script, run on a machine with Docker.
-- **Connect Curia: about 1–2 hours.** Work through it at your own pace. It can stretch over a few days if you're waiting on an account, a phone number or someone else's sign-off.
-- **Onboarding: about half an hour of your principal's time** for the first conversation, then a review session once Curia has read their mailbox, and short check-ins after that.
+Setting Curia up for yourself? You're both. Do Setup, then skip any step that says "tell your principal".
 
 ## What you'll need
 
-Gather these before you start. You don't need them all at once: each Setup page lists what it needs.
+Each Setup page lists exactly what it needs, so you don't need everything at once.
 
-- **A machine with Docker and Docker Compose.** A new install needs 4 vCPU and 8 GB of memory. A smaller host can install with `--allow-small-host` and use cloud speech. See [System requirements](/get-started/system-requirements).
-- **A model provider account.** The installer asks which to use: Anthropic (an API key; the default), OpenRouter (an API key) or Amazon Bedrock (an AWS access key and region). With Bedrock, voice calls don't work yet. See [Model providers](/get-started/installation#model-providers).
-- **A domain, or another HTTPS route to the server.** Telnyx needs a public URL to deliver texts, and browsers only allow the microphone for voice calls over HTTPS (or on the server itself). The installer offers a local option, but use it only to try Curia out.
-- **A dedicated mailbox for Curia and a Nylas account.** Curia sends and receives email from its own address, through Nylas.
-- **A way for Curia to message the principal.** The Curia app needs no number. Otherwise, a number registered with Signal (you run `signal-cli` yourself), a Telnyx number for text messages, or a Slack app in the principal's workspace.
-- **Voice.** LiveKit and local speech come with Curia. You don't need a speech key. Deepgram and Cartesia are optional if you want cloud speech instead. Cloud speech needs a key for each and a Cartesia voice ID.
-- **Access to the principal's email and calendar.** The principal signs in with Google for each of their mailboxes (work and personal, say), through the same Nylas application. Google accounts only, for now.
-- **A Google account for Curia**, plus a Google Cloud OAuth client, so Curia can create and share Google Docs. Curia delivers its first drafts to the principal this way, so this is required.
-- **Optional: a Tavily key.** Web search works without one, but is capped at a few dozen searches an hour. A free key raises the limit.
+- **A machine with Docker**, 4 vCPU and 8 GB of memory, that stays on. See [System requirements](/get-started/system-requirements).
+- **A model provider:** an Anthropic or OpenRouter API key, or Amazon Bedrock credentials (no voice calls on Bedrock yet). See [Model providers](/get-started/installation#model-providers).
+- **A domain** or another HTTPS route to the server. The local-only option is for trying Curia out.
+- **A mailbox for Curia and a Nylas account.** Curia sends and receives from its own address.
+- **A way to message the principal:** the Curia app (no number needed), Signal, text message (Telnyx) or Slack.
+- **The principal's Google account(s)** for their email and calendar. Google only, for now.
+- **A Google account for Curia** and a Google Cloud OAuth client, so it can share Google Docs. Required: Curia delivers its first drafts this way.
+
+Voice runs on your server and needs no key. Web search works without a key; a free Tavily key raises the hourly limit.
 
 ## What it costs
 
-Prices for the third-party services Curia uses, checked on the vendors' sites on 2026-11-01. They change, so check before you sign up.
+Curia is open source. You pay for the services it uses. Prices checked 2026-11-01; check before you sign up.
 
-| Service | What it's for | Price (checked 2026-11-01) |
+| Service | For | Price |
 |---|---|---|
-| Anthropic, OpenRouter or Amazon Bedrock | The language model | Pay as you go. Depends on how much Curia does, and on the models you choose. |
-| Nylas | Curia's mailbox, and access to the principal's | Free: $0 for 5 accounts, described as "for proving it works" (production use isn't stated). Essentials: $15/month for 10 accounts. |
-| Signal | Messaging the principal | Free |
-| Telnyx | Messaging the principal by SMS (instead of Signal) | $0.004 per message part, plus carrier fees. Number and 10DLC registration fees vary. |
-| Deepgram (optional) | Cloud speech-to-text, instead of the speech service on your server | $200 free credit. Nova-3 streaming: $0.0077/minute. |
-| Cartesia (optional) | Cloud speech, instead of the speech service on your server | Free: 20K credits (1 credit per character), which appears to lack a commercial licence. Pro: $5/month for 100K credits. |
-| OpenAI embeddings (optional) | Curia's memory, only if you choose `text-embedding-3-small` over the bundled model | $0.02 per 1M tokens |
-| Tavily | Web search. Works without a key; a key raises the limit. | Without a key: free, capped per hour. Free key: 1,000 credits/month, no card needed. |
+| Anthropic, OpenRouter or Bedrock | The language model | Pay as you go, by usage and model |
+| Nylas | Curia's mailbox and the principal's | Free for 5 accounts ("for proving it works"); Essentials $15/month |
+| Signal | Messaging | Free |
+| Telnyx (optional) | Text messages | $0.004 per message part, plus carrier and registration fees |
+| Deepgram, Cartesia (optional) | Cloud speech instead of local | Deepgram $0.0077/min after $200 credit; Cartesia Pro $5/month |
+| OpenAI embeddings (optional) | Memory, instead of the bundled model | $0.02 per 1M tokens |
+| Tavily (optional) | More web searches | Free key: 1,000 credits/month |
 
-LiveKit runs on your own server, so it adds no fee. Curia's memory runs on an embedding model bundled in the image, which adds no fee either.
+Local speech, LiveKit and the bundled embedding model run on your server at no fee.
 
-## The Setup steps
+## The steps
 
-After install, the console opens on the Setup page, which lists every step in order. Each page below says what it's for, what you'll need, the steps, how to check it works, and what your principal will notice.
+After install, the console opens on the **Setup** page, which lists each step and links back here.
 
 <Steps>
   <Step title="Install Curia">
-    Run the installer and open the console. [Install Curia](/get-started/installation)
+    [Install Curia](/get-started/installation), then open [the Setup page](/get-started/check-your-setup).
   </Step>
-  <Step title="The Setup page">
-    Who Curia is for, Curia's name, Apply & restart, Start onboarding, the optional extras and the setup guide. [The Setup page](/get-started/check-your-setup)
+  <Step title="Connect Curia">
+    [Email](/get-started/curia-email), [messaging](/get-started/reach-your-principal), [voice](/get-started/voice), [the principal's email and calendar](/get-started/principal-email-calendar) and [Google Docs](/get-started/google-docs).
   </Step>
-  <Step title="Email">
-    Give Curia its own mailbox through Nylas. [Curia's own email](/get-started/curia-email)
-  </Step>
-  <Step title="Messaging">
-    Choose the Curia app, Signal, text message or Slack, and add the principal's number or ID. [Reach your principal](/get-started/reach-your-principal)
-  </Step>
-  <Step title="Voice">
-    Turn on voice calls and choose Curia's voice. [Voice](/get-started/voice)
-  </Step>
-  <Step title="Email & calendar">
-    Get Google sign-in ready for the principal's mailboxes and calendars. [Your principal's email and calendar](/get-started/principal-email-calendar)
-  </Step>
-  <Step title="Google Workspace">
-    Sign Curia's own Google account in, so it can create and share Google Docs. [Google Docs](/get-started/google-docs)
-  </Step>
-  <Step title="Optional extras">
-    Raise the web search limit, and set a working style and capabilities. [Tavily web search](/integrations/tavily), [Search and memory](/get-started/search-and-memory)
+  <Step title="Start onboarding">
+    When the required steps pass, click **Start onboarding**. Curia invites your principal. Send them [the Onboarding page](/get-started/onboarding).
   </Step>
 </Steps>
-
-## What your principal experiences
-
-1. **Setup.** After install, the console opens on the Setup page. It asks who Curia is for: yourself, or someone else. If it's someone else, you add your own name and email as the operator, then the principal's details. The rest of Setup is about Curia's accounts and keys. Your principal sees none of it.
-2. **Start onboarding.** When the required steps pass, **Start onboarding** ends Setup. Curia does some homework on your principal's public professional profile, then invites them: with an invitation link you send them for the Curia app, or a hello on Signal, text message or Slack.
-3. **The first conversation.** About half an hour, by chat or voice, whenever suits them. Curia asks how they like to work: how it should sound, how independent it should be, when to interrupt them. It applies each choice as they make it. It also asks them to connect their email and calendar, and tells them exactly what it will do in their inbox before it does anything there. See [Your first conversation with Curia](/onboarding/first-conversation).
-4. **The review.** Once their mailbox is connected, Curia reads about 90 days of it once and drafts three short documents: its working rules, where their time goes, and how they write. Nothing in them takes effect until your principal confirms it. See [Reviewing what Curia learned](/onboarding/reviewing-what-curia-learned).
-5. **Check-ins, then a rhythm.** Curia books each next session with them, one at a time, then proposes a regular rhythm, such as a weekly session. See [Check-ins and your weekly session](/onboarding/check-ins-and-weekly-session).
-
-From the first conversation on, the principal messages Curia in the Curia app, on Signal, by text message or on Slack, emails it, or talks to it. Voice calls happen in console chat or the phone app. See [Use Curia on your phone](/channels/phone-app).
-
-The Onboarding tab has a page for each part, written to your principal. You can send them [Your first conversation with Curia](/onboarding/first-conversation) when you start onboarding.
-
-## How you'll know you're done
-
-Setup is done when every required step on the Setup page passes and you click **Start onboarding**. [The Setup page](/get-started/check-your-setup) also walks you through end-to-end checks, and explains how to hand Curia over to your principal.
-
-<Card title="The Setup page" icon="list-check" href="/get-started/check-your-setup">
-  Every step, the checks, and handing over to your principal.
-</Card>

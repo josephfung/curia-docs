@@ -56,9 +56,8 @@
             ]
           },
           {
-            "group": "Setup",
+            "group": "Set up Curia",
             "pages": [
-              "get-started/system-requirements",
               "get-started/installation",
               "get-started/check-your-setup",
               "get-started/curia-email",
@@ -66,44 +65,26 @@
               "get-started/voice",
               "get-started/principal-email-calendar",
               "get-started/google-docs",
-              "get-started/search-and-memory"
-            ]
-          },
-          {
-            "group": "Running Curia",
-            "pages": [
-              "get-started/secrets-vault",
-              "get-started/deployment",
-              "get-started/configuration",
-              "get-started/health-monitoring",
-              "get-started/playbooks"
+              "get-started/onboarding"
             ]
           },
           {
             "group": "Examples",
             "pages": [
-              "examples/overview",
               "examples/daily-morning-briefing"
             ]
           },
           {
-            "group": "Contributing",
+            "group": "Running Curia",
             "pages": [
+              "get-started/system-requirements",
+              "get-started/deployment",
+              "get-started/secrets-vault",
+              "get-started/configuration",
+              "get-started/health-monitoring",
+              "get-started/search-and-memory",
+              "get-started/playbooks",
               "get-started/development"
-            ]
-          }
-        ]
-      },
-      {
-        "tab": "Onboarding",
-        "groups": [
-          {
-            "group": "For your principal",
-            "pages": [
-              "onboarding/first-conversation",
-              "onboarding/connecting-your-email",
-              "onboarding/reviewing-what-curia-learned",
-              "onboarding/check-ins-and-weekly-session"
             ]
           }
         ]
@@ -132,36 +113,7 @@
         ]
       },
       {
-        "tab": "Agents",
-        "groups": [
-          {
-            "group": "Agents",
-            "pages": [
-              "agents/multi-agent-architecture",
-              "agents/how-agents-work",
-              "agents/built-in-agents",
-              "agents/building-custom-agents"
-            ]
-          }
-        ]
-      },
-      {
-        "tab": "Tools & Skills",
-        "groups": [
-          {
-            "group": "Tools & Skills",
-            "pages": [
-              "tools-and-skills/overview",
-              "tools-and-skills/how-tools-work",
-              "tools-and-skills/built-in-tools",
-              "tools-and-skills/building",
-              "tools-and-skills/importing-a-skill"
-            ]
-          }
-        ]
-      },
-      {
-        "tab": "Channels",
+        "tab": "Connections",
         "groups": [
           {
             "group": "Channels",
@@ -174,17 +126,11 @@
               "channels/voice-setup",
               "channels/phone-app",
               "channels/cli",
-              "channels/http",
-              "channels/building-custom-channels"
+              "channels/http"
             ]
-          }
-        ]
-      },
-      {
-        "tab": "Integrations",
-        "groups": [
+          },
           {
-            "group": "Integrations",
+            "group": "Services",
             "pages": [
               "integrations/tavily",
               "integrations/web-browser",
@@ -195,10 +141,40 @@
         ]
       },
       {
-        "tab": "Security",
+        "tab": "Extending Curia",
         "groups": [
           {
-            "group": "Security",
+            "group": "Agents",
+            "pages": [
+              "agents/multi-agent-architecture",
+              "agents/how-agents-work",
+              "agents/built-in-agents",
+              "agents/building-custom-agents"
+            ]
+          },
+          {
+            "group": "Tools & skills",
+            "pages": [
+              "tools-and-skills/overview",
+              "tools-and-skills/how-tools-work",
+              "tools-and-skills/built-in-tools",
+              "tools-and-skills/building",
+              "tools-and-skills/importing-a-skill"
+            ]
+          },
+          {
+            "group": "Channels",
+            "pages": [
+              "channels/building-custom-channels"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Privacy & Security",
+        "groups": [
+          {
+            "group": "Privacy & security",
             "pages": [
               "security/overview",
               "security/autonomy-engine",
@@ -269,6 +245,26 @@
     {
       "source": "/references/skill-manifest-schema",
       "destination": "/references/tool-manifest-schema"
+    },
+    {
+      "source": "/onboarding/first-conversation",
+      "destination": "/get-started/onboarding"
+    },
+    {
+      "source": "/onboarding/connecting-your-email",
+      "destination": "/get-started/onboarding#connecting-your-email-and-calendar"
+    },
+    {
+      "source": "/onboarding/reviewing-what-curia-learned",
+      "destination": "/get-started/onboarding#reviewing-what-curia-learned"
+    },
+    {
+      "source": "/onboarding/check-ins-and-weekly-session",
+      "destination": "/get-started/onboarding#check-ins-and-your-weekly-session"
+    },
+    {
+      "source": "/examples/overview",
+      "destination": "/examples/daily-morning-briefing"
     }
   ]
 }
