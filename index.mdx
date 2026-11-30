@@ -1,66 +1,61 @@
 ---
-title: "Curia: Governance-First AI Executive Assistant"
+title: "Welcome to Curia"
 sidebarTitle: "Welcome"
-description: "Self-hosted AI executive assistant — manages email, calendar, contacts, and scheduling with a full audit trail, persistent memory, and configurable autonomy."
+description: "Curia is a private, open-source AI executive assistant. These docs cover how to set it up, connect it, and work with it."
 ---
 
-Curia is an AI executive office for one executive, the **principal**. A team of specialized agents reads email, manages the calendar, keeps track of people and decisions, does research, and replies on the principal's behalf by email, Signal, SMS, Slack, voice, and the web console and its phone app. Curia runs on your own server, keeps a persistent knowledge graph of the principal's world, and records every action in an audit trail.
+## What Curia is
 
-<Card title="Start here: what to expect" icon="map" href="/get-started/what-to-expect">
-  Getting started has two phases: **Setup**, done by whoever runs Curia, and **Onboarding**, for the executive. See who does what, how long it takes, and what you'll need.
-</Card>
+Curia is an AI executive assistant for one executive, the **principal**. It handles their inbox and calendar, keeps track of people and commitments, does research, and keeps delegated work moving. It works through email, the Curia app, Signal, text message, Slack and voice.
 
-<CardGroup cols={2}>
-  <Card title="Install Curia" icon="rocket" href="/get-started/installation">
-    The first Setup step: one script and Docker.
-  </Card>
-  <Card title="Core Concepts" icon="lightbulb" href="/core-concepts/introduction">
-    Understand agents, skills, memory, channels, and the autonomy engine.
-  </Card>
-  <Card title="The Setup page" icon="list-check" href="/get-started/check-your-setup">
-    Every Setup step, from who Curia is for to Start onboarding.
-  </Card>
-  <Card title="API Reference" icon="code" href="/references/http-api">
-    Integrate with Curia over HTTP.
-  </Card>
-</CardGroup>
+It comes knowing the job: built-in agents and routines decide when to act, what to prepare, and when to bring the principal in. With permission, it learns their priorities, relationships and writing voice from their correspondence. How much it does on its own is the principal's choice.
 
-## What Curia does
+Each Curia is a dedicated instance, run on a server you choose. Its data is stored in your own database. Only the model provider, and any cloud services you connect, receive what Curia sends them.
 
-Curia handles the operational work that consumes an executive's time, in the principal's voice and within the principal's boundaries.
-
-<CardGroup cols={2}>
-  <Card title="Email & Calendar" icon="envelope" href="/get-started/principal-email-calendar">
-    Reads the inbox, extracts action items, drafts replies, and manages the calendar on the principal's behalf.
-  </Card>
-  <Card title="Research" icon="magnifying-glass" href="/agents/how-agents-work">
-    Multi-session research tasks that build on previous findings, with web search and page fetching.
-  </Card>
-  <Card title="Knowledge Graph" icon="diagram-project" href="/core-concepts/memory">
-    Persistent memory of people, decisions, and relationships — with temporal awareness and semantic search.
-  </Card>
-  <Card title="Autonomy Engine" icon="gauge" href="/core-concepts/autonomy">
-    A single score (0–100) controls how independently Curia acts.
-  </Card>
-</CardGroup>
-
-## Why Curia
+## Get started
 
 <Steps>
-  <Step title="Your data stays on your server">
-    Curia is single-tenant and self-hosted. Emails, contacts, and the knowledge graph are stored on your infrastructure. The model and speech providers you configure process the content they're sent.
+  <Step title="See what you'll need">
+    Who does what, how long it takes, what it costs, and the accounts to have ready. [What to expect](/get-started/what-to-expect)
   </Step>
-  <Step title="Every action is auditable">
-    An append-only audit log traces every event — every message received, tool invoked, and decision made — with full causal chains.
+  <Step title="Install Curia">
+    One script on a machine with Docker. [Install Curia](/get-started/installation)
   </Step>
-  <Step title="Governance by architecture">
-    Security boundaries are enforced at the framework level, not by policy. A compromised email adapter cannot invoke tools or write to memory — it is architecturally prevented.
+  <Step title="Connect its accounts">
+    The console's Setup page walks you through email, messaging, voice, the principal's email and calendar, and Google Docs. [The Setup page](/get-started/check-your-setup)
   </Step>
-  <Step title="Memory that lasts">
-    Curia remembers across restarts. The knowledge graph stores people, decisions, and facts with confidence scores that age gracefully over time.
+  <Step title="Onboard the principal">
+    A half-hour first conversation, then a review of what Curia learned. [Onboarding](/get-started/onboarding)
   </Step>
 </Steps>
 
+## What you can hand over
+
+| Area | Examples | Read more |
+|---|---|---|
+| Inbox and calendar | Triage, draft replies, arrange meetings, resolve conflicts | [Replies from your mailbox](/core-concepts/inbox-sending), [Calendar Specialist](/agents/built-in-agents#calendar-specialist) |
+| Meetings and relationships | Briefings on people, follow-ups after meetings, remembering shared history | [Meeting Debrief](/agents/built-in-agents#meeting-debrief), [Memory](/core-concepts/memory) |
+| Projects and commitments | To-dos, reminders, multi-step work that runs over days | [Tasks and the backlog](/core-concepts/scheduling#tasks-and-the-backlog) |
+| Research and writing | Briefs from web research, scheduled monitoring, Google Docs | [Research Analyst](/agents/built-in-agents#research-analyst), [Google Docs](/get-started/google-docs) |
+| Recurring routines | A morning briefing, weekly reviews | [Morning briefing](/examples/daily-morning-briefing) |
+
+## Learn more
+
+<CardGroup cols={2}>
+  <Card title="How Curia works" icon="lightbulb" href="/core-concepts/introduction">
+    Agents, tools, memory, schedules, channels and autonomy.
+  </Card>
+  <Card title="Connections" icon="plug" href="/channels/how-channels-work">
+    The channels Curia talks on and the services it uses.
+  </Card>
+  <Card title="Privacy & security" icon="lock" href="/security/overview">
+    Where data lives, what providers receive, approvals and the audit log.
+  </Card>
+  <Card title="Extending Curia" icon="code-branch" href="/agents/building-custom-agents">
+    Build your own agents, tools and channels. Curia is [open source](https://github.com/josephfung/curia).
+  </Card>
+</CardGroup>
+
 <Note>
-  Curia is currently in pre-alpha. Core functionality is implemented and working; some advanced features are in progress. See the [GitHub repository](https://github.com/josephfung/curia) for current status.
+  Curia is in pre-alpha. Core functionality works; some features are still in progress. See the [GitHub repository](https://github.com/josephfung/curia) for current status.
 </Note>

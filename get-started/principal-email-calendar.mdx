@@ -1,153 +1,106 @@
 ---
 title: "Your principal's email and calendar"
 sidebarTitle: "Your principal's email and calendar"
-description: "The Setup page's Email & calendar step, and connecting your principal's accounts: give Curia delegated access to your principal's Google mailboxes and calendars, such as a personal Gmail and a work Google Workspace account, so it can triage their inboxes, draft replies and manage their schedule."
+description: "The Setup page's Email & calendar step: give Curia delegated access to your principal's Google mailboxes and calendars."
 ---
 
 ## What this is for
 
-Much of an assistant's work happens in the executive's own inbox and calendar. Delegated access lets Curia work there as your principal: triage their unread mail, draft replies for them to send, and read and update their calendar. Without it, Curia has no calendar at all, and its inbox triage is off.
+Delegated access lets Curia work as your principal in their own inbox and calendar: triage unread mail, draft replies, and read and update their calendar. Without it, Curia has no calendar and inbox triage is off. Your principal can connect **more than one account**, such as a personal Gmail and a work Google Workspace account. Only **Google** accounts are supported today.
 
-Your principal can connect **more than one account**, for example a personal Gmail and a work Google Workspace account. Curia then triages both inboxes, drafts and sends from the right account, puts meetings on the right calendar, and checks availability across every calendar.
+These are your **principal's** mailboxes. Don't add them in the **Email** step: that list is for mailboxes Curia owns ([Curia's own email](/get-started/curia-email)).
 
-These are your **principal's** mailboxes, not Curia's. Curia's own address is set up in the **Email** step: [Curia's own email](/get-started/curia-email). Don't add the principal's mailboxes there: email accounts in that list are mailboxes Curia owns and answers from.
-
-On the [Setup page](/get-started/check-your-setup), the **Email & calendar** step gets Google sign-in ready for your principal's accounts: the Nylas region, Curia's sign-in callback and, for a production Nylas application, the Google connector. That's all the step needs to pass. Connecting a mailbox isn't required to finish Setup: you can connect your principal's accounts with them during Setup, or Curia sends them a sign-in link in their first conversation. Once a mailbox is connected, Curia reads about 90 days of it once and drafts three documents for your principal to review: see [Reviewing what Curia learned](/onboarding/reviewing-what-curia-learned).
-
-Only **Google** accounts (Gmail or Google Workspace) are supported for the principal today. The inbox tools use Gmail's search syntax and labels.
+The **Email & calendar** step on the [Setup page](/get-started/check-your-setup) passes once Google sign-in is ready. Connecting a mailbox isn't required to finish Setup: do it with your principal now, or Curia sends them a sign-in link in their first conversation. After connecting, Curia reads about 90 days of mail once and drafts three documents for review: see [Reviewing what Curia learned](/get-started/onboarding#reviewing-what-curia-learned).
 
 ## What you'll need
 
-- **Mailbox sign-in set up,** as in [Curia's own email](/get-started/curia-email): the Nylas API key, region, callback and Google connector, and the **Nylas** section reading **Ready**. Saving the key the first time needs one restart (**Apply & restart**) before it reads **Ready**; connecting mailboxes after that needs none. This step uses the same Nylas application and Google client, so there is no new Google Cloud work.
-- **Your principal, or their Google sign-in,** for each account. Connecting a mailbox means signing in to that Google account, so do it with them, or send them the link.
+- **Mailbox sign-in set up,** as in [Curia's own email](/get-started/curia-email): Nylas API key, region, callback and Google connector, with the **Nylas** section reading **Ready**. Saving the key the first time needs one **Apply & restart**. This step reuses the same Nylas application and Google client.
+- **Your principal, or their Google sign-in,** for each account.
 
-**Time:** about 5 minutes per account, plus finding a moment with your principal.
+**Time:** about 5 minutes per account.
 
-**Cost** (checked 2026-11-01): each principal mailbox is one more connected account on your Nylas plan. Nylas Free covers up to 5 accounts (Nylas describes it as "for proving it works" and doesn't say whether it covers production use). Essentials is $15/month for up to 10.
+**Cost** (checked 2026-11-01): each mailbox is one connected account on your Nylas plan. Nylas Free covers up to 5 (described as "for proving it works", with no word on production use). Essentials is $15/month for up to 10.
 
 ## Steps
 
 <Steps>
   <Step title="Get Google sign-in ready">
-    On the Setup page, open the **Email & calendar** step. It shows the same **Nylas API key** field as the **Email** step (one key, so it reads **Saved** if you entered it there), then the **Nylas** section. On its first check the section detects your Nylas region and registers Curia's sign-in callback by itself. A sandbox application then reads **Ready**. A production application also needs its Google connector: see [Curia's own email](/get-started/curia-email), steps 5 to 7.
+    Open the **Email & calendar** step. The **Nylas API key** field is shared with the **Email** step, so it may already read **Saved**. On its first check the **Nylas** section detects your region and registers Curia's sign-in callback. A sandbox application then reads **Ready**; a production application also needs its Google connector (see [Curia's own email](/get-started/curia-email), steps 5 to 7).
 
-    If the section reads **Restart Curia to finish setting up sign-in.**, use **Apply & restart**, then come back. The step reads **Done.** once sign-in is ready. After Setup, the same section is at the top of **Settings → Behaviour → Email & Calendar**.
+    If it reads **Restart Curia to finish setting up sign-in.**, use **Apply & restart**. The step reads **Done.** once sign-in is ready. After Setup, this section is at the top of **Settings → Behaviour → Email & Calendar**.
   </Step>
 
   <Step title="Check the Google side is ready for this account">
-    Two things from [Curia's own email](/get-started/curia-email) matter here:
-
-    - If your principal's account is on **Google Workspace** and the Google app is **External**, ask their admin to mark the OAuth client ID **Trusted** first (the admin step in Curia's own email, step 8). Otherwise a blocked sign-in just tells them to ask their admin, which wastes a moment.
-    - Your principal will see Google's **unverified app** screen. This is expected: see [Why an unverified app is OK](/get-started/curia-email#why-an-unverified-app-is-ok). Tell them to open **Advanced** and choose to continue to the app. [Connecting your email](/onboarding/connecting-your-email) is a short page you can send them that explains it.
+    - **Google Workspace account with an External app:** ask their admin to mark the OAuth client ID **Trusted** first (Curia's own email, step 8). Otherwise sign-in is blocked.
+    - Your principal will see Google's **unverified app** screen; they open **Advanced** and continue. See [Why an unverified app is OK](/get-started/curia-email#why-an-unverified-app-is-ok). You can send them [Connecting your email and calendar](/get-started/onboarding#connecting-your-email-and-calendar).
   </Step>
 
   <Step title="Connect each of your principal's Google accounts">
-    Once sign-in is ready, the **Email & calendar** step shows a **Connect with Google** button. Use it with your principal beside you, or leave it for them to do in their first conversation.
+    Manage mailboxes under **Settings → Behaviour → Email & Calendar** (open during Setup too). Curia's own accounts stay under **Settings → Channels → Email**.
 
-    To see and manage the list of mailboxes, use **Settings → Behaviour → Email & Calendar**. It's open during Setup too. This page is only for your principal's own mail and calendars; Curia's own email accounts stay under **Settings → Channels → Email**.
+    Click **Connect with Google** and sign in as your **principal's** account. Google asks for mail and calendar access, sometimes on two screens. **Leave every box ticked on both**, or the sign-in ends with **Permissions missing** and nothing is connected.
 
-    If the page shows **Finish setting up the email channel first**, the Nylas API key isn't saved yet. Paste it in the Setup page's **Email** step (or, after Setup, under **Settings → Channels → Email**) and come back. Until then, the page lists any mailboxes already connected but can't add or change them. If the **Connect with Google** button is greyed out, the line under it says what's missing.
+    The page then says **Connected**. Curia adds the mailbox with a short id and label, adds the address to your principal's contact record, and connects its calendar. No restart. Signing in as an already-listed address reconnects it. Each mailbox also has **Reconnect with Google**, which only accepts that mailbox's account.
 
-    Click **Connect with Google** and sign in as your **principal's** Google account. Google asks for access to mail and calendar, sometimes on two separate screens. **Leave every box ticked on both.** If any is unticked, the sign-in finishes with **Permissions missing** and nothing is connected.
+    If the page shows **Finish setting up the email channel first**, save the Nylas API key in the **Email** step (or **Settings → Channels → Email**). If **Connect with Google** is greyed out, the line under it says why.
 
-    When it's done, the page says **Connected**. Curia reads the address from the sign-in itself, adds the mailbox to the list with a short id and a label, adds the address to your principal's contact record, and connects its calendar. Signing in as an address that's already in the list reconnects that mailbox instead. There's no address, id or grant ID to type, and **no restart**. Each mailbox in the list also has its own **Reconnect with Google** button, which only accepts that mailbox's account.
+    Other ways to add an account:
 
-    You can also add the account in other ways:
+    - **Your principal asks Curia** to connect or reconnect their Gmail, or a new address ("connect my new work email") from a signed-in conversation such as console chat. The link lasts 60 minutes, works once, and only for the account it was made for.
+    - **Paste a grant ID** under **Paste a grant ID instead**: a **Mailbox id** (short and permanent, such as `work`; lowercase letters, digits and hyphens; never reused), a **Label** and the **Grant ID** from the Nylas dashboard. Click **Test**, then **Add mailbox**.
 
-    - **Let your principal connect it.** Your principal can ask Curia to connect or reconnect their Gmail, and Curia replies with a sign-in link for one of their verified email addresses. They can also ask to connect a new address of theirs, for example "connect my new work email", as long as they ask from a signed-in conversation (the console chat, not an email or text from outside). Signing in adds that address to their contact record. A link lasts 60 minutes and works once, and must be used with the account it was made for.
-    - **Paste a grant ID.** Under **Paste a grant ID instead**, enter a **Mailbox id** (a short permanent name such as `work`; lowercase letters, digits and hyphens; it can't be changed or reused), a **Label** and the **Grant ID** from the Nylas dashboard. Click **Test** to check the address first, then **Add mailbox**. This is the older route and still works.
+    Curia refuses a grant that isn't Google, is already connected, or belongs to one of Curia's own accounts. Grants are stored in the vault as `principal.mailbox.<id>.nylas_grant_id`.
 
-    Curia refuses a grant that isn't a Google account, that's already connected, or that belongs to one of Curia's own email accounts. The grant is stored in the vault as `principal.mailbox.<id>.nylas_grant_id`.
+    With several accounts, click **Make default** on the one to list first. It doesn't choose the sending account; Curia picks that per message.
 
-    Repeat for each account. If you add more than one, click **Make default** on the one Curia should list first. Being the default doesn't decide where mail is sent from: Curia picks the account from the message, draft or meeting it's working on. You can rename a mailbox's label any time.
-
-    Adding a mailbox also connects its calendar, so Curia can read and book on it straight away. Mailbox changes apply at once, with no restart.
-
-    **If an account's access stops working** (a changed password, or access revoked in Google), click **Connect with Google** again for that account. It refreshes the existing mailbox rather than adding a second one. Curia's outage email to your principal includes a reconnect link that lasts 7 days, so they can do it from their phone. Pasting a new grant ID under **Edit** also still works.
+    **If access stops working** (changed password, revoked access), click **Connect with Google** for that account again; it refreshes the existing mailbox. Curia's outage email gives your principal a reconnect link that lasts 7 days. Pasting a new grant ID under **Edit** also works.
   </Step>
 
   <Step title="Turn on the calendar specialist">
-    The `calendar` agent is off on a new install. On the console's **Agents** page (open during Setup too), install and enable `calendar`.
+    The `calendar` agent is off on a new install. On the **Agents** page, install and enable `calendar`.
   </Step>
 
   <Step title="Let your principal choose Email triage">
-    Inbox triage is the **Email triage** capability: the `ceo-inbox` agent, the `ceo-inbox` tools, and the learning tools that let Curia learn from what your principal actually sends. It's off on a new install. Because it acts on your principal's own inbox, the Setup page leaves it for them to choose: its switch there is locked.
+    **Email triage** (the `ceo-inbox` agent, its tools, and the learning tools) is off on a new install, and its Setup switch is locked.
 
-    **Start onboarding** switches it on for you, but holds it: Curia doesn't touch your principal's inbox until it has told them what it will do, in their first conversation, and they've chosen how. Meanwhile its switch under **Settings → Behaviour → Capabilities** reads **Held until** your principal hears what to expect. Switching it on there releases the hold straight away, so leave it unless your principal has agreed. See [Capabilities](/get-started/check-your-setup#capabilities).
-
-    If you choose **Not right now** instead, Email triage stays off until you turn it on there, or start onboarding.
+    **Start onboarding** switches it on but holds it until Curia has explained it to your principal and they've chosen how. Its switch under **Settings → Behaviour → Capabilities** reads **Held until** meanwhile. Switching it on there releases the hold, so don't unless your principal has agreed. With **Not right now**, it stays off. See [Capabilities](/get-started/check-your-setup#capabilities).
   </Step>
 
   <Step title="Restart Curia">
-    Curia reads agent and capability changes only when it starts. During Setup, use **Apply & restart**. After Setup, restart from the console's **Settings → System → About** page, or run:
+    Agent and capability changes apply at start. Use **Apply & restart** during Setup; afterwards, **Settings → System → About**, or:
 
     ```bash
     docker compose restart curia
     ```
 
-    Adding or removing a mailbox doesn't need a restart.
+    Mailbox changes don't need a restart.
   </Step>
 </Steps>
 
 <Note>
-  **Upgrading from a single mailbox?** There's nothing to do. On its first start after the upgrade, Curia moves the existing principal mailbox into the list as the default, named after its address's domain (for example `gmail`). Rename it in the console if you like. Older vault keys for the mailbox and the Nylas key move to their new names at the same time. If email or the mailboxes then report the Nylas API key missing, save it again under **Settings → Channels → Email**.
+  **Upgrading from a single mailbox?** Nothing to do. On first start Curia moves the existing mailbox into the list as the default, named after its domain (such as `gmail`), and renames older vault keys. If the Nylas API key then reports missing, save it again under **Settings → Channels → Email**.
 </Note>
 
 ## Check it works
 
-1. On **Settings → Behaviour → Email & Calendar**, each mailbox should be listed with the right address.
-2. Open `/api/health` on your Curia address. `nylas_calendar` should read `ok`; it fails if any mailbox's calendars can't be reached. Once the inbox specialist is running, `principal_mailbox_triage` should read `ok` too.
-3. Each mailbox also has its own daily check, named `principal_mailbox:<id>`. It runs with the daily canary and is logged as a `Health canary result` line with `"canary":"principal_mailbox:<id>"`. If a mailbox's access stops working, Curia alerts your principal once, with a reconnect link. Reconnect it from that link or with **Connect with Google**, or remove the mailbox if the account is gone.
-4. In the console chat, ask "What's on my calendar tomorrow?" and check the answer against the real calendars.
-
-Console chat counts as your principal, so keep test questions to reading, not changing.
+1. **Settings → Behaviour → Email & Calendar** lists each mailbox with the right address.
+2. In `/api/health`, `nylas_calendar` reads `ok` (it fails if any mailbox's calendars are unreachable). Once triage runs, `principal_mailbox_triage` reads `ok`.
+3. Each mailbox has a daily check, `principal_mailbox:<id>`, logged as a `Health canary result` line with `"canary":"principal_mailbox:<id>"`. On failure Curia alerts your principal once with a reconnect link.
+4. In console chat, ask "What's on my calendar tomorrow?" and compare with the real calendars. Console chat counts as your principal, so only ask read-only questions.
 
 ## What your principal will notice
 
-**In their inboxes**, every hour from 6am to 11pm by default:
-
-- Curia works through unread mail. Messages it has dealt with are marked read. Noise, handled mail and mail it drafted a reply to are also archived, unless your principal asks to keep it in the inbox ("leave my work email in the inbox"). That choice is per mailbox and is also offered during onboarding.
-- Replies appear as **drafts** in the Drafts folder of the account the message arrived in, for them to review and send. Curia sends a draft when they ask, and can send routine replies itself if they allow it. See [Replies from your mailbox](/core-concepts/inbox-sending).
-- Some messages get labels, such as `⏳ In Progress` while Curia waits on something, or `⚠️ Stuck` when it needs them.
-- Anything urgent reaches them on another channel, such as Signal.
-- A message sent to both of their addresses is handled once, not twice.
-
-Your principal can give each inbox its own schedule just by asking, for example "check my work email every 30 minutes on weekdays, and my personal email once a day at 6pm". A schedule can run every so many minutes (in steps of 15) or hours, or once a day, within a time window and on weekdays only. A newly added mailbox starts with mail that arrives after it was connected, so an old backlog isn't worked through unless they ask ("go through the last week of my work email").
-
-Behind the schedule, Curia looks every 15 minutes for a mailbox that's due and has unread mail, and only then starts work. Two limits keep a flood of mail in check:
-
-- **Backlog alarm.** If a mailbox has more than 100 messages waiting, Curia tells your principal once.
-- **Daily ceiling.** Curia triages at most about 600 messages a day across all mailboxes. If it reaches that, it tells your principal and stops until the next day.
-
-If triage stops working, the `principal_mailbox_triage` check in `/api/health` reads `fail`.
-
-**When Curia writes new mail or books a meeting**, it chooses the account from who it's for, the topic, past mail and your principal's standing preferences (such as "meetings always go on my work calendar"). It mentions the account only when the choice was a judgement call, and asks when it can't tell. A draft in the wrong account can be moved by asking ("move that to my personal account").
-
-**On their calendars:**
-
-- Curia answers scheduling questions from all of their calendars together. A meeting that's on two of their calendars is listed once. Your principal can tell Curia which events don't count as busy, for example "the cleaner's visits on my personal calendar don't block me".
-- If a calendar doesn't answer, or has been removed, Curia never treats that time as free. It says which calendar it couldn't check.
-- While it negotiates a time, it may place tentative events titled `HOLD (TBC): …`. It clears stale holds every night.
-- It can accept invitations, answering from the account the invitation arrived in, and create events as them, including repeating ones such as a weekly one-on-one. At the default autonomy level (75), creating an event waits for their approval first.
-
-**When your principal hands Curia a meeting to set up:**
-
-- **Forwarding is enough.** When your principal forwards a request to Curia, Curia treats it as "please handle this" and tells them what it did, rather than asking first.
-- **CC'd requests get times.** When your principal copies Curia on a thread to set up a meeting, Curia offers specific times from their calendar.
-- **Booking links are used.** If the other person shared a booking page (Calendly and similar), Curia books through it instead of proposing times.
-- **People they know are treated as known.** A first email from someone your principal has written to before (found in their Sent mail) is handled as a known contact, not a stranger, as long as the mail passes sender checks. You can also list your principal's company domains so colleagues count as known; see [Automatic elevation](/core-concepts/contacts-trust#automatic-elevation).
-- **"Move things around."** When your principal asks Curia to make room, it moves their own blocks first, then small internal meetings, and never external or personal events. At an autonomy score of 80 or more it moves them and says what moved. Below 80 it asks first.
-
-Changes appear as made by their own account, because Curia acts as them.
+- **Inbox triage**, hourly from 6am to 11pm by default: unread mail is marked read and routine mail archived (per mailbox, they can ask to keep it in the inbox). Replies wait as **drafts** in the account the message arrived in; see [Replies from your mailbox](/core-concepts/inbox-sending). Labels such as `⏳ In Progress` and `⚠️ Stuck` show what's waiting, and urgent items reach them on another channel. They can set per-inbox schedules by asking (steps of 15 minutes, hours, or daily, within a window and weekdays). New mailboxes start with mail arriving after connection unless they ask for a backlog.
+- **Calendar and meetings:** Curia checks all calendars together, never treats an unreachable calendar as free, places `HOLD (TBC): …` events while negotiating, and creates events as them (at the default autonomy level, 75, after approval). It acts on forwarded requests, offers times when CC'd, uses booking links, and when asked to make room moves their own blocks and small internal meetings first (asking first below autonomy 80). It picks the account for new mail and meetings from context and asks when unsure. People they've emailed before count as known; see [Automatic elevation](/core-concepts/contacts-trust#automatic-elevation).
+- **Several mailboxes:** a message sent to two of their addresses is handled once, and an event on two calendars is listed once. Invitations are answered from the account they arrived on, and changes show as made by that account. They can ask Curia to move a draft to the other account, or to treat certain events as not busy.
+- **Triage limits:** Curia checks every 15 minutes for a mailbox that's due and has unread mail. It tells your principal once if a mailbox has more than 100 messages waiting, and stops for the day after about 600 messages across all mailboxes. If triage fails, `principal_mailbox_triage` in `/api/health` reads `fail`.
 
 ## Removing a mailbox
 
-If your principal leaves a job or stops using an account, click **Remove** next to it in the console. The confirmation screen asks:
+Click **Remove** next to it. The confirmation asks:
 
-- **Is this address still yours?** Choose **No** if it now belongs to an old employer. Curia then stops treating mail from that address as your principal's.
-- **A new primary email**, if the removed address was the one Curia uses to reach your principal. Curia won't keep sending its notices to an address they no longer read.
-- **What to do with inbox rules** that applied only to that mailbox: delete them, or move them to another mailbox.
+- **Is this address still yours?** Choose **No** if it now belongs to an old employer, so Curia stops treating its mail as your principal's.
+- **A new primary email**, if Curia used this address to reach your principal.
+- **What to do with inbox rules** for that mailbox: delete or move them.
 
-The confirmation screen also lists the calendars that go through that mailbox: removing it disconnects them. A removed mailbox's id is never reused, so nothing from the old account attaches to a new one, even one labelled the same. Its calendars are shown as removed rather than failing.
-
-To switch jobs, add the new account, make it the default, then remove the old one.
+It also lists the calendars that will disconnect. A removed id is never reused. To switch jobs, add the new account, make it the default, then remove the old one.

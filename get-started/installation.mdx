@@ -1,54 +1,42 @@
 ---
 title: "Install Curia"
 sidebarTitle: "Install Curia"
-description: "Run Curia from the published container image on a host with its own domain and HTTPS. One script, no source checkout."
+description: "Run Curia from the published container image on a host with its own domain and HTTPS, using one script."
 ---
 
-## What this is for
-
-This page gets Curia running on a server you control. `install.sh` pulls the published container image, generates your secrets, starts the database and app in Docker and runs migrations. Nothing is built from source, so you don't need Node, pnpm or a checkout of the code.
-
-When you're done, Curia is running and you can sign in to its console. It can't reach anyone yet: you connect its email, a way to message your principal and its voice on the next pages.
+`install.sh` pulls the published image, generates your secrets, starts the database and app in Docker and runs migrations. You don't need Node, pnpm, openssl or a source checkout. When it finishes, you can sign in to the console; you connect email, messaging and voice on the next pages.
 
 <Note>
-  Want to change Curia's code, not just run it? [Build from source](/get-started/development) instead.
+  Want to change Curia's code? [Build from source](/get-started/development) instead.
 </Note>
 
 ## What you'll need
 
-- **A host with Docker and the Compose plugin.** Docker 20.10 or later: [Docker Desktop](https://www.docker.com/products/docker-desktop/) or the standalone CLI. Check the [system requirements](/get-started/system-requirements) for the machine to run Curia on.
-- **curl**, to download the installer.
-- **Credentials for one model provider:** Anthropic (the default), OpenRouter or Amazon Bedrock. The installer asks which to use. See [Model providers](#model-providers).
-- **A domain pointing at the host,** with ports 80 and 443 open. Create a DNS A record for it before you start. If you already run HTTPS on the host (nginx, Traefik, Cloudflare Tunnel or similar), Curia can sit behind it instead.
-- **Two more ports for calls,** `7881/tcp` and `7882/udp`, open on the host. Voice comes with every install, and call audio can't go through a proxy. See [Ports to open](/get-started/deployment#ports-to-open).
+- **A host with Docker 20.10+ and the Compose plugin** ([Docker Desktop](https://www.docker.com/products/docker-desktop/) or the CLI). See [System requirements](/get-started/system-requirements).
+- **curl.**
+- **Credentials for one model provider.** See [Model providers](#model-providers).
+- **A domain with a DNS A record pointing at the host,** and ports 80 and 443 open. If you already run HTTPS on the host (nginx, Traefik, Cloudflare Tunnel or similar), Curia can sit behind it.
+- **Ports `7881/tcp` and `7882/udp` open** for call audio, which can't go through a proxy. See [Ports to open](/get-started/deployment#ports-to-open).
 
-You don't need Node, pnpm or openssl on the host. Migrations, secret generation and vault seeding all run inside the image.
+You don't need an embedding key: memory runs on a model bundled in the image. See [Embedding models](/integrations/embeddings-endpoint) to use another. (On v0.45.0, memory needs an OpenAI key or your own embedding server; see [Search and memory](/get-started/search-and-memory).)
 
-You don't need an embedding key either. Curia's memory runs on an embedding model bundled in the image, so the knowledge graph works from the first boot. See [Embedding models](/integrations/embeddings-endpoint) to use a different one. (The bundled model is newer than v0.45.0; on that release, memory needs an OpenAI key or your own embedding server, as [Search and memory](/get-started/search-and-memory) explains.)
-
-**Time:** a few minutes once the host and DNS record are ready. Connecting everything else takes an hour or two, at your own pace. See [What to expect](/get-started/what-to-expect).
+**Time:** a few minutes once the host and DNS are ready; connecting everything else takes an hour or two. See [What to expect](/get-started/what-to-expect).
 
 ### Model providers
 
-Curia's agents run on a language model provider that you pay directly. The installer asks which one to use and prompts for its credentials:
+You pay the provider directly. The installer asks which one to use:
 
-- **Anthropic** (the default): an API key starting `sk-ant-`, from [console.anthropic.com](https://console.anthropic.com).
-- **OpenRouter**: an API key starting `sk-or-`, from [openrouter.ai/settings/keys](https://openrouter.ai/settings/keys). One key reaches Claude, GPT, Gemini and DeepSeek models.
-- **Amazon Bedrock**: an IAM access key (ID and secret) whose user may call `bedrock:InvokeModel`, with access to Anthropic's Claude models turned on in the [Bedrock console](https://console.aws.amazon.com/bedrock/), and the region you turned it on in. Voice calls don't work with Bedrock yet.
+| Provider | What you need |
+|---|---|
+| **Anthropic** (default) | An API key starting `sk-ant-`, from [console.anthropic.com](https://console.anthropic.com) |
+| **OpenRouter** | An API key starting `sk-or-`, from [openrouter.ai/settings/keys](https://openrouter.ai/settings/keys). Reaches Claude, GPT, Gemini and DeepSeek models |
+| **Amazon Bedrock** | An IAM access key ID and secret allowed to call `bedrock:InvokeModel`, Claude model access turned on in the [Bedrock console](https://console.aws.amazon.com/bedrock/), and that region. Voice calls don't work with Bedrock yet |
 
-Not sure? Use Anthropic. For OpenRouter or Bedrock, the installer also asks which models to use; see the step [below](#steps).
-
-(Choosing a provider is newer than v0.45.0. On that release the installer asks for an Anthropic key only.)
+Not sure? Use Anthropic. (On v0.45.0, the installer asks for an Anthropic key only.)
 
 ### Why HTTPS by default
 
-Run Curia on its own domain with HTTPS unless you're only trying it out:
-
-- Browsers only allow microphone access on HTTPS (or on `localhost`), so voice calls from the console need it.
-- SMS needs a public HTTPS address for the Telnyx webhook.
-- The [phone app](/channels/phone-app) installs on a home screen and sends notifications only from an HTTPS address.
-
-A local install on `http://localhost:3000` is fine for a try-out on your own machine. It has no phone app, so onboarding then needs Signal or SMS. It isn't a setup you can hand to a principal.
+Microphone access in the browser, the Telnyx SMS webhook and the [phone app](/channels/phone-app) all need HTTPS. A local `http://localhost:3000` install is fine for a try-out, but it has no phone app (so onboarding needs Signal or SMS) and isn't a setup you can hand to a principal.
 
 ## Steps
 
@@ -59,16 +47,16 @@ A local install on `http://localhost:3000` is fine for a try-out on your own mac
     ```
 
     <Warning>
-      Download the script first, then run it. Don't pipe curl into bash (`curl … | bash`): the installer asks questions and needs a real terminal. It also gives you a chance to read the script first.
+      Don't pipe curl into bash (`curl … | bash`). The installer asks questions and needs a real terminal.
     </Warning>
 
     <Note>
-      By default the installer uses the **latest release**, for both the config files and the container image. Set `CURIA_VERSION` to choose a different one; it pins the config and the image together:
+      The installer uses the **latest release** for both config files and the image. `CURIA_VERSION` pins both:
 
-      - `CURIA_VERSION=v0.40.1 bash install.sh` pins a specific release.
+      - `CURIA_VERSION=v0.40.1 bash install.sh` pins a release.
       - `CURIA_VERSION=edge bash install.sh` tracks the newest `main` build (for testing).
 
-      The Postgres image is versioned separately, by its major version (`CURIA_POSTGRES_TAG=pg16`). On a re-run of an existing install, `CURIA_VERSION` doesn't change the image tag: edit `CURIA_IMAGE_TAG` in `.env` and run `docker compose pull` to upgrade.
+      Postgres is pinned separately (`CURIA_POSTGRES_TAG=pg16`). On a re-run, `CURIA_VERSION` doesn't change the image: edit `CURIA_IMAGE_TAG` in `.env` and run `docker compose pull`.
     </Note>
   </Step>
 
@@ -77,55 +65,53 @@ A local install on `http://localhost:3000` is fine for a try-out on your own mac
     bash install.sh
     ```
 
-    The installer:
+    The installer checks for Docker, Compose and curl, and on a fresh install checks that Docker has 8 GB of memory for local speech (see [System requirements](/get-started/system-requirements)). It then:
 
-    - checks that Docker, the Compose plugin and curl are available;
-    - on a fresh install, checks that Docker has 8 GB of memory for local speech, before it writes any file (see [System requirements](/get-started/system-requirements));
-    - fetches the compose files, the `.env` template, the Caddyfile, the browser container's seccomp profile (`docker/seccomp-chrome.json`) and LiveKit's configs (`docker/livekit.yaml` and `docker/livekit.local.yaml`) next to the script;
-    - generates the database password and the vault master key (`SECRET_ENCRYPTION_KEY`) and writes them to `.env`;
-    - asks which model provider to use and for its credentials, and for OpenRouter or Bedrock which models to use (next step);
-    - asks how you'll reach Curia (the step after);
-    - generates a key and secret for LiveKit, the server that carries call audio, and turns it on in `.env`;
-    - turns on the `speech` profile in `.env` and selects local speech;
-    - pulls the images, starts Postgres, runs migrations and seeds the encrypted vault, including LiveKit's address and keys;
-    - starts Curia, its [browser container](/integrations/web-browser), LiveKit and the speech service, which downloads its models on first start, and waits for Curia to report healthy.
+    - fetches the compose files, `.env` template, Caddyfile, `docker/seccomp-chrome.json`, `docker/livekit.yaml` and `docker/livekit.local.yaml`;
+    - generates the database password and vault master key (`SECRET_ENCRYPTION_KEY`) into `.env`;
+    - asks for your model provider and how you'll reach Curia (next two steps);
+    - generates LiveKit's key and secret and turns on the `speech` profile with local speech;
+    - pulls images, starts Postgres, runs migrations and seeds the [encrypted vault](/get-started/secrets-vault);
+    - starts Curia, its [browser container](/integrations/web-browser), LiveKit and the speech service (which downloads its models on first start), and waits for Curia to report healthy.
 
-    Secrets go into the [encrypted vault](/get-started/secrets-vault). Only the four bootstrap values needed to reach and unlock it stay in `.env`, plus LiveKit's own key pair, which LiveKit reads from there. You never enter LiveKit's settings yourself: see [Voice](/get-started/voice).
+    Only the four bootstrap values and LiveKit's key pair stay in `.env`; all other secrets go in the vault. You never enter LiveKit settings yourself: see [Voice](/get-started/voice).
   </Step>
 
   <Step title="Choose a model provider">
-    The installer asks **Which model provider should Curia use?** If you're not sure, choose **1**, the default (press Enter):
+    At **Which model provider should Curia use?**, press Enter for **1** if unsure:
 
-    - **1 — Anthropic (recommended).** Paste your Anthropic API key. Curia uses Claude models, as set in `config/default.yaml`.
-    - **2 — OpenRouter.** Paste your OpenRouter API key. Through OpenRouter, Curia can use Claude, GPT, Gemini and DeepSeek models.
-    - **3 — Amazon Bedrock.** Enter your access key ID, its secret, and the region (such as `us-east-1`). Curia uses Claude models hosted on Bedrock. Bedrock can't stream replies, which voice calls need, so the installer leaves calls off. Local speech still starts, so voice notes are transcribed, unless you installed on a small host with `--allow-small-host`.
+    - **1 — Anthropic (recommended).** Paste your API key. Models come from `config/default.yaml`.
+    - **2 — OpenRouter.** Paste your API key.
+    - **3 — Amazon Bedrock.** Enter the access key ID, secret and region (such as `us-east-1`). Bedrock can't stream replies, so calls stay off. Local speech still starts and transcribes voice notes, unless you used `--allow-small-host`.
 
-    Each key is checked for the right format, and you get three tries. Keys go straight into the encrypted vault, never into `.env`. Bedrock's region is not a secret and goes into `.env` as `AWS_REGION`.
+    You get three tries per key. Keys go into the vault; Bedrock's region goes into `.env` as `AWS_REGION`.
 
-    For OpenRouter or Bedrock, the installer then shows its recommended model for each job and asks **Use these?** Press Enter to accept them, or answer `n` to pick each one from a short list with prices:
+    For OpenRouter or Bedrock, the installer shows a recommended model for each tier and asks **Use these?** Press Enter, or answer `n` to pick from a list with prices:
 
-    - **fast tier:** short tasks such as classifying messages, extracting facts and, with OpenRouter, voice calls;
-    - **standard tier:** most conversations and specialist work;
-    - **powerful tier:** the hardest tasks;
-    - **judges:** the checks that review outbound messages before they're sent.
+    | Tier | Used for |
+    |---|---|
+    | **fast** | Short tasks such as classifying and extracting facts; voice calls on OpenRouter |
+    | **standard** | Most conversations and specialist work |
+    | **powerful** | The hardest tasks |
+    | **judges** | Checks on outbound messages before they're sent |
 
-    Bedrock offers each Claude model with global routing, and, for a region in the US or the EU, kept inside that geography.
+    Bedrock offers each Claude model with global routing and, for US or EU regions, in-geography routing.
 
-    The installer writes your choices to `config/local.yaml` in the install directory, which Curia reads at startup. To change models later, edit that file and run `docker compose restart curia`. See [LLM routing](/references/configuration#model-routing) for what else differs between providers, such as prompt caching.
+    Choices go into `config/local.yaml`. To change them later, edit it and run `docker compose restart curia`. See [LLM routing](/references/configuration#model-routing).
   </Step>
 
   <Step title="Choose how you'll reach Curia">
-    The installer asks **How will people reach Curia?** and offers three options. If you're not sure, choose **1**, the default (press Enter):
+    At **How will people reach Curia?**, press Enter for **1** if unsure:
 
-    - **1 — My domain, with HTTPS set up for me (recommended).** Curia gets its own certificate from Let's Encrypt, through a bundled Caddy proxy. Enter your domain when asked. It needs the domain pointing at the server and ports 80 and 443 open. If something on the server already uses port 80 or 443, the installer warns you and suggests option 2.
-    - **2 — My domain, behind HTTPS I already run.** For servers that already have nginx, Traefik, Cloudflare Tunnel or similar in front. Curia listens on port 3000 behind it. The installer asks for the public address your proxy serves Curia on, such as `https://curia.example.com`; press Enter to keep `localhost` for testing. An `http://` address works, with a warning, but the phone app needs `https`. Your proxy then needs two forwarding rules: see [How people reach it](/get-started/deployment#how-people-reach-it).
-    - **3 — Just this computer, to try it out.** `http://localhost:3000`. No phone app, so onboarding then needs Signal or SMS.
+    - **1 — My domain, with HTTPS set up for me (recommended).** A bundled Caddy proxy gets a Let's Encrypt certificate. Enter your domain. If port 80 or 443 is already in use, the installer warns you and suggests option 2.
+    - **2 — My domain, behind HTTPS I already run.** Curia listens on port 3000. Enter the public address your proxy serves, such as `https://curia.example.com` (Enter keeps `localhost`). `http://` works with a warning, but the phone app needs `https`. Add the two forwarding rules in [How people reach it](/get-started/deployment#how-people-reach-it).
+    - **3 — Just this computer, to try it out.** `http://localhost:3000`, no phone app.
 
-    Re-running the installer won't ask this again. For what each option sets up, or to change it later, see [Deployment](/get-started/deployment#how-people-reach-it).
+    Re-runs don't ask again. To change it later, see [Deployment](/get-started/deployment#how-people-reach-it).
   </Step>
 
   <Step title="Save your bootstrap secret">
-    When the installer finishes, it prints the address of the Setup page and a **bootstrap secret**:
+    The installer ends with the Setup page address and a **bootstrap secret**:
 
     ```
     ╔══════════════════════════════════════════════════════════════════════╗
@@ -143,71 +129,56 @@ A local install on `http://localhost:3000` is fine for a try-out on your own mac
     Open these ports for calls: 7881/tcp, 7882/udp
     ```
 
-    Save the bootstrap secret in a password manager now. It's how you sign in, and the installer won't show it again.
-
-    On option 3 the address is `http://localhost:3000/setup`, and there are no ports to open. On option 2 with a public address, the installer also prints what your proxy must forward.
+    Save the secret in a password manager now; it isn't shown again. On option 3 the address is `http://localhost:3000/setup` with no ports to open. On option 2, it also prints what your proxy must forward.
   </Step>
 
   <Step title="Sign in and open the Setup page">
-    Open the address from the summary and paste the bootstrap secret into the **Access key** field.
-
-    The console opens on the **Setup page** at `/setup`. It walks you through every step, from who Curia is for to **Start onboarding**, and takes every key on the step itself. The setup guide, Curia's own chat, opens beside it the first time, to answer questions as you go.
-
-    See [The Setup page](/get-started/check-your-setup) for the steps and what each needs.
+    Open the address and paste the bootstrap secret into **Access key**. The console opens on the **Setup page** (`/setup`), with the setup guide chat beside it. See [The Setup page](/get-started/check-your-setup).
 
     <Note>
-      Curia's memory, which the setup guide uses, works out of the box on the bundled embedding model. To build memory from conversations, turn on fact extraction later: see [Search and memory](/get-started/search-and-memory).
+      Memory works out of the box. To build memory from conversations, turn on fact extraction later: see [Search and memory](/get-started/search-and-memory).
     </Note>
   </Step>
 </Steps>
 
 <Accordion title="Running the installer again">
-  `install.sh` is safe to re-run. After a fresh install completes, it writes a `SETUP_COMPLETE` marker to `.env`, and every later run takes an **upgrade/restart** path:
+  `install.sh` is safe to re-run and is the normal way to upgrade or restart. After a fresh install it writes `SETUP_COMPLETE` to `.env`, and later runs take the **upgrade/restart** path:
 
-  - **No secrets are regenerated.** Your database credentials and vault master key are kept, so existing encrypted secrets stay readable.
-  - **Migrations are re-applied safely.** Already-applied migrations are skipped.
-  - **The vault is checked, not re-seeded.** The installer confirms the required secrets are present and fails loudly if any are missing, rather than overwriting them.
-  - **Voice and local speech are left as they are.** LiveKit's settings in `.env` and its values in the vault are never changed, and the speech profile is not turned on. If either is off, the installer says so: see [Turn voice on for an existing install](/channels/voice-setup#turn-voice-on-for-an-existing-install) and [Turn local speech on](/channels/voice-setup#turn-local-speech-on-for-an-existing-install).
-
-  Re-running is the normal way to upgrade or restart the stack.
+  - No secrets are regenerated, so the vault stays readable.
+  - Already-applied migrations are skipped.
+  - The vault is checked, not re-seeded; the installer fails loudly if a required secret is missing.
+  - Voice and local speech are left as they are. If either is off, see [Turn voice on for an existing install](/channels/voice-setup#turn-voice-on-for-an-existing-install) and [Turn local speech on](/channels/voice-setup#turn-local-speech-on-for-an-existing-install).
 </Accordion>
 
 ## Check it works
 
 - The installer ends with **Curia is running.**
-- You can sign in at your domain over HTTPS, and the browser shows a valid certificate.
-- The health endpoint answers. From any machine:
+- You can sign in at your domain with a valid HTTPS certificate, and the console shows the Setup page.
+- The health endpoint answers:
 
   ```bash
   curl https://curia.example.com/api/health
   ```
 
-  `"status"` should be `"ok"`, and `"knowledge_graph"` should read `"ok"` (Curia's memory is on). Channel checks such as `email`, `signal` and `sms` read `"skipped"` until you connect them. That's expected. See [Health monitoring](/get-started/health-monitoring) for every field.
-- You're signed in and the console shows the Setup page.
+  `"status"` and `"knowledge_graph"` read `"ok"`. Channel checks (`email`, `signal`, `sms`) read `"skipped"` until you connect them. See [Health monitoring](/get-started/health-monitoring).
 
 ## What your principal will notice
 
-Nothing yet. Curia has no email, messaging or voice connected, so it can't contact anyone. Your principal first hears from Curia once you've connected a channel to reach them.
+Nothing yet. Curia can't contact anyone until you connect a channel.
 
 ## Troubleshooting
 
 <AccordionGroup>
   <Accordion title="Re-running the installer on an existing install">
-    This is expected and safe. Once the first install completes, `install.sh` finds the `SETUP_COMPLETE` marker in `.env` and switches to upgrade/restart mode: it never regenerates secrets, re-applies migrations safely, and checks (rather than re-seeds) the vault. If the vault check fails because required secrets are missing, run a fresh install from a clean directory.
+    Expected and safe: see **Running the installer again** above. If the vault check fails because required secrets are missing, run a fresh install from a clean directory.
   </Accordion>
 
   <Accordion title="Postgres connection refused">
-    Confirm the container is running:
-
-    ```bash
-    docker compose ps
-    ```
-
-    The database password is generated during install and passed to the container through `.env`, so the credentials match by default. If you've edited `.env` by hand, check that `DATABASE_URL` still matches `DB_USER` and `DB_PASSWORD`.
+    Check the container is running with `docker compose ps`. If you edited `.env` by hand, check that `DATABASE_URL` still matches `DB_USER` and `DB_PASSWORD`.
   </Accordion>
 
   <Accordion title="Let's Encrypt certificate isn't issued (HTTPS option)">
-    Caddy requests a certificate on first start. It needs a DNS A record for your domain pointing at the host, ports 80 and 443 reachable from the internet and free for Caddy, and the right `DOMAIN` value in `.env`. If the installer warned that something already uses port 80 or 443, another web server is in the way: stop it, or put Curia behind it as in [How people reach it](/get-started/deployment#how-people-reach-it). Check the proxy logs for the result:
+    Caddy needs the DNS A record pointing at the host, ports 80 and 443 reachable and free, and the right `DOMAIN` in `.env`. If the installer warned about port 80 or 443, stop the other web server or put Curia behind it ([How people reach it](/get-started/deployment#how-people-reach-it)). Check the logs:
 
     ```bash
     docker compose logs caddy
@@ -217,13 +188,7 @@ Nothing yet. Curia has no email, messaging or voice connected, so it can't conta
 
 ## Updating Curia
 
-Curia applies pending database migrations automatically on every startup and skips ones already applied. Updating is pulling the new images and restarting. There's no manual SQL step.
-
-Some releases also need a change to your `docker-compose.yml` or `.env`, which an update never makes for you. Read the [upgrade notes](/references/releases#upgrade-notes) before you update from an earlier release.
-
-<Warning>
-  Back up your database before updating. A fresh dump makes an interrupted migration much easier to recover from.
-</Warning>
+Curia applies pending migrations on every startup, so updating is pulling new images and restarting. Some releases also need a change to `docker-compose.yml` or `.env`, which an update never makes: read the [upgrade notes](/references/releases#upgrade-notes) first.
 
 <Steps>
   <Step title="Back up the database">
@@ -231,7 +196,7 @@ Some releases also need a change to your `docker-compose.yml` or `.env`, which a
     docker compose exec -T postgres pg_dump -U curia -Fc curia > curia-backup-$(date +%Y%m%d).dump
     ```
 
-    This writes a compressed dump you can restore with `pg_restore`. Keep it until you've confirmed the update is healthy.
+    Keep the dump until the update is healthy.
   </Step>
 
   <Step title="Pull and restart">
@@ -240,25 +205,21 @@ Some releases also need a change to your `docker-compose.yml` or `.env`, which a
     docker compose up -d
     ```
 
-    On startup Curia runs any pending migrations before serving traffic. Watch the logs (`docker compose logs -f curia`) until `/api/health` reports `"ok"`.
+    Watch `docker compose logs -f curia` until `/api/health` reports `"ok"`.
   </Step>
 
   <Step title="Roll back if needed">
-    If an update misbehaves, restore the backup. Stop Curia so nothing is writing, restore (`--clean --if-exists` drops and recreates objects), then start the stack again:
+    Stop Curia, restore the dump (replace `YYYYMMDD`), and start again:
 
     ```bash
     docker compose stop curia
     docker compose exec -T postgres pg_restore -U curia -d curia --clean --if-exists < curia-backup-YYYYMMDD.dump
     docker compose up -d
     ```
-
-    Replace `YYYYMMDD` with your dump's date.
   </Step>
 </Steps>
 
 ## Next: connect Curia
-
-Curia is running, but it can't reach anyone yet. Work through the steps on the Setup page:
 
 <CardGroup cols={2}>
   <Card title="The Setup page" icon="list-check" href="/get-started/check-your-setup">
@@ -268,7 +229,7 @@ Curia is running, but it can't reach anyone yet. Work through the steps on the S
     Give Curia a mailbox of its own.
   </Card>
   <Card title="Reach your principal" icon="comment" href="/get-started/reach-your-principal">
-    Choose the Curia app, Signal, text message or Slack, and add your principal's number or ID.
+    The Curia app, Signal, text message or Slack.
   </Card>
   <Card title="Voice" icon="microphone" href="/get-started/voice">
     Let your principal talk to Curia.

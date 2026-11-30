@@ -1,114 +1,97 @@
 ---
 title: "Voice"
 sidebarTitle: "Voice"
-description: "The Setup page's Voice step: choose how your principal talks to Curia. Speech runs on your server. Cloud speech is optional."
+description: "The Setup page's Voice step: choose how your principal talks to Curia, with speech on your server or in the cloud."
 ---
 
 ## What this is for
 
-Voice lets your principal talk to Curia out loud, in a live two-way call, instead of typing. Curia listens, works the same way it does in chat, and answers in a spoken voice that you choose here.
-
-This page covers the **Voice** step on the [Setup page](/get-started/check-your-setup). Voice is a required step, so your principal can choose a call or chat for any session. For ports, settings and troubleshooting, see the [Voice reference](/channels/voice-setup).
+Voice lets your principal talk to Curia in a live call instead of typing. This page covers the required **Voice** step on the [Setup page](/get-started/check-your-setup). For ports, settings and troubleshooting, see the [Voice reference](/channels/voice-setup).
 
 ## What you'll need
 
-- **Local speech,** which comes with a new install. It needs Docker to have 8 GB of memory. The models download on first start, and this step shows the progress. You don't need a speech account. On a smaller host the installer stops unless you run it with `--allow-small-host`, which installs with local speech off, so voice then needs cloud speech. See [System requirements](/get-started/system-requirements).
-- **LiveKit,** the server that carries call audio. It comes with Curia: the installer starts it with keys of its own and saves its address and keys for Curia, so the Setup page doesn't ask for them. An install made before LiveKit came with Curia needs the extra step below.
-- **HTTPS for the console** on any host other than `localhost`. Browsers only allow the microphone on a secure page.
-- **For a server install:** two ports open to the internet for call audio (`7881/tcp` and `7882/udp`). Call signaling goes over HTTPS: the installer's own HTTPS option routes it for you, and behind your own proxy you forward it yourself. See [How people reach it](/get-started/deployment#how-people-reach-it).
-- **For Signal calls only:** the Signal channel, and server-side pieces the standard install doesn't include. See [Signal calls](/channels/voice-setup#signal-calls).
-- **Optional: cloud speech.** Choose **Use cloud speech** if you want Deepgram for speech-to-text and Cartesia for the spoken voice. Each asks for its own key. Cartesia also needs a voice ID, a UUID you copy from [play.cartesia.ai](https://play.cartesia.ai).
+- **Docker with 8 GB of memory** for local speech, included in new installs. Smaller hosts need `--allow-small-host`, which turns local speech off, so you'd need cloud speech. See [System requirements](/get-started/system-requirements).
+- **LiveKit**, which the installer starts and configures. Older installs need the extra step below.
+- **HTTPS for the console** on any host but `localhost`, for microphone access.
+- **On a server:** ports `7881/tcp` and `7882/udp` open; signaling goes over HTTPS (forward it yourself behind your own proxy). See [How people reach it](/get-started/deployment#how-people-reach-it).
+- **Optional:** cloud speech accounts (Deepgram and Cartesia), or the Signal channel for [Signal calls](/channels/voice-setup#signal-calls).
 
-**Time:** a few minutes on a new install. The model download continues in the background. Cloud speech takes longer, mostly for the two accounts.
+**Time:** a few minutes, plus account sign-ups for cloud speech.
 
-**Cost** (checked 2026-11-01):
-
-- LiveKit and local speech run on your own server, with no separate speech fee.
-- Deepgram, if you choose it: $200 of free credit, then Nova-3 streaming at $0.0077 per minute.
-- Cartesia, if you choose it: a free tier of 20,000 credits (one credit per character spoken), which appears not to include a commercial licence. Pro is $5/month for 100,000 credits.
+**Cost** (checked 2026-11-01): LiveKit and local speech have no separate fee. Deepgram gives $200 of free credit, then Nova-3 streaming is $0.0077 per minute. Cartesia's free tier is 20,000 credits (one per character spoken) and appears not to include a commercial licence; Pro is $5/month for 100,000 credits.
 
 <Warning>
-  With local speech, call audio stays on your server. The language model still receives the transcript. With cloud speech, audio and transcripts also go to Deepgram and Cartesia. Read their data terms before you choose that.
+  With local speech, call audio stays on your server; the language model still receives the transcript. With cloud speech, audio and transcripts also go to Deepgram and Cartesia. Read their data terms first.
 </Warning>
 
 ## Steps
 
 <Steps>
   <Step title="Choose how your principal will call">
-    On the Setup page, open the **Voice** step and pick one. The choice saves as soon as you pick it.
+    In the **Voice** step, pick one. It saves at once.
 
-    - **In the Curia app:** your principal taps to call from the phone app or the console chat, in a web browser or in the [phone app](/channels/phone-app).
-    - **Signal call:** your principal calls Curia's Signal number. Experimental: see [Signal calls](/channels/voice-setup#signal-calls).
-    - **Phone:** a dedicated phone line. Shown as coming soon; it can't be picked yet.
+    - **In the Curia app:** your principal calls from the console chat or the [phone app](/channels/phone-app).
+    - **Signal call:** your principal calls Curia's Signal number. Experimental.
+    - **Phone:** shown as coming soon; can't be picked yet.
 
     The step marks the choice that matches your Messaging route.
   </Step>
 
   <Step title="Leave speech on this server">
-    Under **Where speech runs**, the choice follows what's saved. A new install saves speech on this server, so **On this server** is already selected. If nothing is selected, choose **On this server**. Choosing it also turns the voice channel on, which starts at **Apply & restart**.
+    Under **Where speech runs**, keep **On this server** (choose it if nothing is selected; it turns voice on at **Apply & restart**). The default voice is **Alba**; to try others, select one and click **Hear this voice**. The same picker is under **Behaviour → Personality**. You can continue other steps while models download.
 
-    The step then shows the voice cards, with **Alba** selected. You don't have to pick another. To try one, select it and click **Hear this voice**. A change saves at once and applies to the next call. The same picker is under **Behaviour → Personality**.
-
-    While the models download, the step shows the progress and keeps checking. You can continue the other steps.
-
-    If the speech service isn't part of this install, **On this server** can't be chosen and the step says so. Cloud speech is then the only choice. To add the service, see [Turn local speech on](/channels/voice-setup#turn-local-speech-on-for-an-existing-install).
+    If **On this server** can't be chosen, the install lacks the speech service: use cloud speech, or see [Turn local speech on](/channels/voice-setup#turn-local-speech-on-for-an-existing-install).
   </Step>
 
   <Step title="Or choose cloud speech">
-    Pick **Use cloud speech**. The step then asks for three things:
+    Pick **Use cloud speech** and fill in:
 
-    - **Deepgram API key,** for speech to text.
-    - **Cartesia API key,** for text to speech.
-    - **Curia's voice:** a Cartesia voice ID, a UUID you copy from [play.cartesia.ai](https://play.cartesia.ai). A name from the on-server voices, such as `alba`, isn't accepted.
+    - **Deepgram API key** (speech to text), from [deepgram.com](https://deepgram.com).
+    - **Cartesia API key** (text to speech), from [cartesia.ai](https://cartesia.ai).
+    - **Curia's voice:** a Cartesia voice ID (a UUID) from [play.cartesia.ai](https://play.cartesia.ai). On-server names such as `alba` aren't accepted.
 
-    Sign up at [deepgram.com](https://deepgram.com) and at [cartesia.ai](https://cartesia.ai), create an API key at each, and save them. Switching between on this server and cloud speech takes effect after a restart.
+    Switching between local and cloud speech takes effect after a restart.
   </Step>
 
   <Step title="If the step asks for LiveKit's keys: turn voice on for this install">
-    If the step says **Voice also needs LiveKit's keys, which come with Curia's install; this install doesn't have them yet**, the install was most likely made before LiveKit came with Curia, and re-running the installer won't add it. Follow [Turn voice on for an existing install](/channels/voice-setup#turn-voice-on-for-an-existing-install), then go back to the **Voice** step and click **Save and continue**.
+    If the step says **Voice also needs LiveKit's keys, which come with Curia's install; this install doesn't have them yet**, re-running the installer won't fix it. Follow [Turn voice on for an existing install](/channels/voice-setup#turn-voice-on-for-an-existing-install), then return and click **Save and continue**.
   </Step>
 
   <Step title="For a Signal call: add Signal too">
-    A Signal call needs the Signal channel. If your Messaging route is Signal, it's already set up. Otherwise the **Voice** step asks for **Curia's Signal number**, the **Signal server socket** and **your principal's Signal number**, as in [Reach your principal](/get-started/reach-your-principal).
+    If your Messaging route isn't Signal, the step asks for **Curia's Signal number**, the **Signal server socket** and **your principal's Signal number**, as in [Reach your principal](/get-started/reach-your-principal).
 
-    Signal calls also need `SIGNAL_VOICE_CALLS_ENABLED=true` and `SIGNAL_PULSE_SOCKET_PATH` in the server's `.env`, plus a newer signal-cli, a call tunnel and PulseAudio. The step's status line names what's missing. See [Signal calls](/channels/voice-setup#signal-calls).
+    The server's `.env` also needs `SIGNAL_VOICE_CALLS_ENABLED=true` and `SIGNAL_PULSE_SOCKET_PATH`, plus a newer signal-cli, a call tunnel and PulseAudio. The status line names what's missing. See [Signal calls](/channels/voice-setup#signal-calls).
   </Step>
 
   <Step title="Continue">
-    Click **Save and continue**. Voice starts at the next **Apply & restart**, even while the models are still downloading, and picks them up when they are ready. The **Voice** step reads **Done.** once the voice channel is running, LiveKit answers, and the speech you chose is ready.
+    Click **Save and continue**. Voice starts at the next **Apply & restart**, even mid-download. The step reads **Done.** once the voice channel runs, LiveKit answers, and your chosen speech is ready.
   </Step>
 </Steps>
 
 ## Check it works
 
-The **Voice** step asks LiveKit itself whether it answers, using the saved keys. Until it does, the step's status line says what's wrong:
+Until LiveKit answers with the saved keys, the step's status line says what's wrong:
 
 | Status line | What to do |
 |---|---|
-| **LiveKit isn't running. On the server, run: docker compose up -d livekit** | Run that command in the install directory. |
-| **LiveKit rejected the saved keys. They must match LIVEKIT_KEYS in the install's .env.** | The key and secret under **Settings → Channels → Voice** differ from the pair in `.env`. Make them the same, then restart. |
+| **LiveKit isn't running. On the server, run: docker compose up -d livekit** | Run it in the install directory. |
+| **LiveKit rejected the saved keys. They must match LIVEKIT_KEYS in the install's .env.** | Make the key and secret under **Settings → Channels → Voice** match `.env`, then restart. |
 | **LiveKit's keys aren't saved.** | See the LiveKit step above. |
-| **Speech models are downloading (40%).** | Wait. The step keeps checking. The number is the download's progress. |
-| **The speech service isn't reachable. Start it with the speech profile, or choose cloud speech.** | Curia can't reach the `speech` container: it is stopped, or this install doesn't have it. If it should be running, run `docker compose logs speech` in the install directory on the server. To add it, see [Turn local speech on](/channels/voice-setup#turn-local-speech-on-for-an-existing-install), or choose **Use cloud speech**. |
-| **The speech service isn't reachable.** | The `speech` container answers, but its models failed to load. On the server, run `docker compose logs speech` in the install directory. |
-| **Add the Deepgram API key.** or **Add the Cartesia API key.** | You chose cloud speech and that key isn't saved yet. |
-| **Choose Curia's spoken voice.** | You chose cloud speech and no Cartesia voice ID is saved. Enter one in **Curia's voice**. |
+| **Speech models are downloading (40%).** | Wait; the number is download progress. |
+| **The speech service isn't reachable. Start it with the speech profile, or choose cloud speech.** | The `speech` container is stopped or missing. Check `docker compose logs speech`, see [Turn local speech on](/channels/voice-setup#turn-local-speech-on-for-an-existing-install), or choose **Use cloud speech**. |
+| **The speech service isn't reachable.** | The models failed to load. Check `docker compose logs speech` in the install directory. |
+| **Add the Deepgram API key.** or **Add the Cartesia API key.** | Save the missing cloud key. |
+| **Choose Curia's spoken voice.** | Enter a Cartesia voice ID in **Curia's voice**. |
 
 Then:
 
-1. Open `/api/health` on your Curia address. `checks.voice` should read `ok`. It reads `fail` if Curia can't reach LiveKit, and `skipped` if voice didn't start. `checks.speech` reads `ok` when local speech is ready, and `fail` while the models download, after they fail to load, or when the speech service is unreachable. A `fail` makes the overall `status` read `degraded`, and `details.speech` shows the download's progress. With cloud speech, `checks.speech` reads `skipped`, or `ok` if the speech container is still running.
-2. Open the console **Chat**. A **Voice** button (with a phone icon) appears once voice is running. If it's missing, see [The Voice button doesn't appear](/channels/voice-setup#troubleshooting).
-3. Click **Voice**, allow the microphone, and say something. Curia greets you first, then answers out loud. Hang up from the call bar. The transcript appears in the chat history. If the console shows **Curia couldn't join the call**, see [Troubleshooting](/channels/voice-setup#troubleshooting).
+1. In `/api/health`, `checks.voice` reads `ok` (`fail`: can't reach LiveKit; `skipped`: voice didn't start). `checks.speech` reads `ok` once local speech is ready, `fail` while downloading or if unreachable (making `status` read `degraded`; `details.speech` shows progress), and `skipped` with cloud speech.
+2. In console **Chat** (after Start onboarding), click the **Voice** button, allow the microphone, and speak. Curia greets you and answers aloud. If the button is missing or you see **Curia couldn't join the call**, see [Troubleshooting](/channels/voice-setup#troubleshooting).
 
-The **Voice** step reading **Done.** means the voice channel is running. The test call is the real check. Console chat opens after Start onboarding.
+The test call is the real check. Console chat treats you as your principal, so keep test calls short and neutral: an instruction counts as their approval.
 
 ## What your principal will notice
 
-- A **Voice** button in the console chat. They click it, allow the microphone, and talk.
-- Curia speaks in the voice you chose. It greets them first, waits a moment when they pause mid-sentence, and stops talking as soon as they interrupt.
-- For longer jobs, Curia says it will get back to them rather than leaving silence on the line.
-- Each call's transcript is saved to the chat history, so they can scroll back to it.
-- They can have Curia prepare an agenda for their next call, or ask it to take notes on any call. Afterwards Curia writes minutes and sends one follow-up. See [Agendas, notes and minutes](/channels/voice-setup#agendas-notes-and-minutes).
-- In the phone app, locking the phone or switching apps pauses the call instead of dropping it.
-
-Whoever uses the console chat is treated as your principal, so a test call you make is a conversation as them, and an instruction on the call counts as their approval. Keep test calls short and neutral.
+- A **Voice** button in chat and the phone app, where locking the phone pauses the call rather than dropping it.
+- Curia stops when interrupted, says it will get back to them on longer jobs, and saves transcripts to chat history.
+- It can prepare agendas, take notes and send minutes: see [Agendas, notes and minutes](/channels/voice-setup#agendas-notes-and-minutes).
