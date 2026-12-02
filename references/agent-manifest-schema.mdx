@@ -100,7 +100,6 @@ The prompt injected at the start of every task. Supports runtime variable interp
 | Variable | Value |
 |---|---|
 | `${office_identity_block}` | Agent persona (name, title, signature) from office identity config |
-| `${executive_voice_block}` | CEO's writing voice profile |
 | `${agent_contact_id}` | The agent's own contact UUID |
 | `${principal_contact_id}` | The principal's contact UUID (the CEO / operator the deployment serves). Resolved once at bootstrap. Pass it to `entity-context` to discover the principal's verified email addresses, Signal number, calendar IDs, and timezone — do not hardcode addresses or call `contact-lookup`-by-role for the principal. |
 | `${available_specialists}` | List of specialist agents available for delegation |
