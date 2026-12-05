@@ -83,7 +83,6 @@
               "get-started/configuration",
               "get-started/health-monitoring",
               "get-started/search-and-memory",
-              "get-started/playbooks",
               "get-started/development"
             ]
           }
@@ -206,6 +205,10 @@
     ]
   },
   "redirects": [
+    {
+      "source": "/get-started/playbooks",
+      "destination": "/get-started/check-your-setup"
+    },
     {
       "source": "/core-concepts/deployment",
       "destination": "/get-started/deployment"
