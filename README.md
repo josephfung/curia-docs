@@ -29,7 +29,7 @@ curia-docs/
 ├── index.mdx               # Landing page
 │
 ├── core-concepts/          # What Curia is and how it works
-├── get-started/            # Installation, configuration, deployment, playbooks
+├── get-started/            # Installation, configuration, deployment
 ├── agents/                 # How agents work, built-in agents, building custom ones
 ├── skills/                 # How skills work, built-in skills, building custom ones
 ├── channels/               # Email, Signal, CLI, HTTP — setup and custom channels
