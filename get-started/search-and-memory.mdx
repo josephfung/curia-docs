@@ -28,7 +28,7 @@ Two capabilities this page covers:
 - Tavily: free without a key (capped per hour). A free key adds 1,000 credits a month, no card needed.
 
 <Note>
-  The bundled embedding model is newer than the latest release (v0.45.0, 2026-11-17), and reaches the default `latest` image with a later release. On v0.45.0, memory needs an embedding source: your own [embedding server](/integrations/embeddings-endpoint), or an OpenAI key stored in the vault as `openai_api_key`:
+  The bundled embedding model ships from v0.46.0. On v0.45.0 and earlier, memory needs an embedding source: your own [embedding server](/integrations/embeddings-endpoint), or an OpenAI key stored in the vault as `openai_api_key`:
 
   ```bash
   docker compose run --rm -e SEED_VAULT_ONLY=openai_api_key -e OPENAI_API_KEY=sk-... \

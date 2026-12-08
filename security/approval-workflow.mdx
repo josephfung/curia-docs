@@ -26,9 +26,11 @@ The request also shows the pending action's **recipient** and the **message or c
 
 ## How requests reach you
 
-Each request is delivered **once**, on one channel: the one your standing preferences name for urgent items. With no preference set, Curia picks from the channels you've connected, in this order: Signal, SMS, the phone app (while a device is paired), Slack, then email. If that channel fails, Curia tries the next one. After that, the request is mentioned only in your next digest, so a busy day doesn't turn into a stream of pings.
+Each request is delivered **once**, on one channel: the one your standing preferences name for urgent items. With no preference set, Curia picks from the channels you've connected, in this order: Signal, the phone app (while a device is paired), Slack, then email. SMS never carries approvals: a text can't prove it's you, so a texted "approve 3" couldn't approve anything. If that channel fails, Curia tries the next one. After that, the request is mentioned only in your next digest, so a busy day doesn't turn into a stream of pings.
 
 If a request hasn't been delivered within 15 minutes, Curia sends it anyway, by email or the next channel available.
+
+**Requests that came on an unverified channel.** When a message from your number or address arrives by SMS, or by email that fails the sender checks, Curia treats it as possibly not from you. A consequential request then files an approval that goes only to Signal, Slack or the Curia app, never email, so you confirm it on a channel that proves it's you. At most three such approvals go out an hour; the rest wait in your digest. Asking the same thing again joins the pending approval rather than filing a new one.
 
 ## Acting on pending requests
 

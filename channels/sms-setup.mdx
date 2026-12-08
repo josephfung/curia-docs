@@ -18,7 +18,7 @@ Two phone numbers are involved. Keep them apart:
 Inbound texts arrive as a signed webhook from Telnyx; outbound sends go through Curia's outbound gateway to the Telnyx Messages API. Conversations are 1:1 text only in v1 (no MMS or group messaging).
 
 <Info>
-  Trust rides the **sender**, not the channel. SMS is a `medium`-trust channel *floor* — carrier From headers are spoofable and SMS is not end-to-end encrypted, so it must not match Signal's `high`. Once your principal's mobile is linked to their contact as a verified `sms` identity, their texts carry principal-tier trust. For approvals that need higher assurance, Signal or the console is the better channel.
+  Trust rides the **sender**, not the channel. SMS is a `medium`-trust channel *floor* — carrier From headers are spoofable and SMS is not end-to-end encrypted, so it must not match Signal's `high`. Once your principal's mobile is linked to their contact as a verified `sms` identity, Curia recognises their texts as theirs. They don't carry the principal's authority, though: SMS can't prove who sent it. A consequential request by text gets an approval on Signal, Slack or the Curia app, and approvals are never sent by SMS. See [Who counts as you](/core-concepts/autonomy#who-counts-as-you).
 </Info>
 
 ## Prerequisites

@@ -14,7 +14,7 @@ The **Email & calendar** step on the [Setup page](/get-started/check-your-setup)
 
 ## What you'll need
 
-- **Mailbox sign-in set up,** as in [Curia's own email](/get-started/curia-email): Nylas API key, region, callback and Google connector, with the **Nylas** section reading **Ready**. Saving the key the first time needs one **Apply & restart**. This step reuses the same Nylas application and Google client.
+- **Mailbox sign-in set up,** as in [Curia's own email](/get-started/curia-email): Nylas API key, region, callback and Google connector, with the **Nylas** section reading **Ready**. Your principal's sign-in needs Curia to have started with the key saved: connecting Curia's own mailbox with Google restarts Curia, which covers it; otherwise use **Apply & restart** once. This step reuses the same Nylas application and Google client.
 - **Your principal, or their Google sign-in,** for each account.
 
 **Time:** about 5 minutes per account.
@@ -25,9 +25,9 @@ The **Email & calendar** step on the [Setup page](/get-started/check-your-setup)
 
 <Steps>
   <Step title="Get Google sign-in ready">
-    Open the **Email & calendar** step. The **Nylas API key** field is shared with the **Email** step, so it may already read **Saved**. On its first check the **Nylas** section detects your region and registers Curia's sign-in callback. A sandbox application then reads **Ready**; a production application also needs its Google connector (see [Curia's own email](/get-started/curia-email), steps 5 to 7).
+    Open the **Email & calendar** step. The **Nylas API key** field is shared with the **Email** step, so it may already read **Saved**, and the **Nylas** section is folded away once it's ready. On its first check the **Nylas** section detects your region and registers Curia's sign-in callback. A sandbox application then reads **Ready**; a production application also needs its Google connector (see [Curia's own email](/get-started/curia-email), steps 5 to 7).
 
-    If it reads **Restart Curia to finish setting up sign-in.**, use **Apply & restart**. The step reads **Done.** once sign-in is ready. After Setup, this section is at the top of **Settings → Behaviour → Email & Calendar**.
+    If it reads **Restart Curia to finish setting up sign-in.**, use **Apply & restart**. The step is marked done (✓) once sign-in is ready. Its status line names any connected mailbox (**Connected:** and the address), or says none is connected yet, which Setup doesn't need. After Setup, this section is at the top of **Settings → Behaviour → Email & Calendar**.
   </Step>
 
   <Step title="Check the Google side is ready for this account">

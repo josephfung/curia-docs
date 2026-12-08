@@ -259,9 +259,9 @@ The health endpoint's `scheduler` check reports whether the scheduler is still t
 curl http://localhost:3000/api/health
 ```
 
-Jobs that fail 3 consecutive times are automatically **suspended**. When this happens, Curia sends you a direct email notification — it bypasses the LLM pipeline entirely so the alert is delivered even if the Anthropic API is unavailable (the most common cause of repeated job failures). The email identifies the job, the agent, the failure count, and the last error, and includes the job's objective and recurrence plus a deep link that opens that job directly in the console's Jobs view.
+Jobs that fail 3 consecutive times are automatically **suspended**. When this happens, Curia sends a direct email to the operator recorded in Setup (**Settings → System → Operator**), or to the principal when there's no operator — it bypasses the LLM pipeline entirely so the alert is delivered even if the Anthropic API is unavailable (the most common cause of repeated job failures). The email identifies the job, the agent, the failure count, and the last error, and includes the job's objective and recurrence plus a deep link that opens that job directly in the console's Jobs view.
 
-If the scheduler watchdog detects a job stuck in the `running` state (process crashed mid-execution) and resets it back to `pending`, you also receive a direct email — so you know the recovery happened automatically and can review whether the job needs attention.
+If the scheduler watchdog detects a job stuck in the `running` state (process crashed mid-execution) and resets it back to `pending`, the same person gets a direct email — so you know the recovery happened automatically and can review whether the job needs attention.
 
 To resume a suspended job, ask Curia ("resume the weekly expense summary"), or use the HTTP API:
 
