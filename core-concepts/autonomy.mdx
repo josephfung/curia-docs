@@ -63,9 +63,10 @@ A direct instruction counts as your approval only when Curia can tell it's reall
 - the web console, in chat and in voice calls, while you're signed in;
 - Signal, both messages and calls;
 - Slack;
-- email that passes the sender checks.
+- the local CLI;
+- email that passes the sender checks, including SPF aligned with the From domain.
 
-SMS, the local CLI and phone calls identified only by caller ID don't count as authenticated.
+SMS, email that fails those checks, and phone calls identified only by caller ID don't count as authenticated. A message there from your number or address is still recognised as yours, but it doesn't carry your authority. For anything that needs it, Curia files an approval and sends it only to Signal, Slack or the Curia app, at most three an hour; the rest wait for your digest. An email reply on such a turn goes to the sender only, never reply-all.
 
 ## Checking your current score
 

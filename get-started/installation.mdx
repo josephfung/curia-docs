@@ -18,7 +18,7 @@ description: "Run Curia from the published container image on a host with its ow
 - **A domain with a DNS A record pointing at the host,** and ports 80 and 443 open. If you already run HTTPS on the host (nginx, Traefik, Cloudflare Tunnel or similar), Curia can sit behind it.
 - **Ports `7881/tcp` and `7882/udp` open** for call audio, which can't go through a proxy. See [Ports to open](/get-started/deployment#ports-to-open).
 
-You don't need an embedding key: memory runs on a model bundled in the image. See [Embedding models](/integrations/embeddings-endpoint) to use another. (On v0.45.0, memory needs an OpenAI key or your own embedding server; see [Search and memory](/get-started/search-and-memory).)
+You don't need an embedding key: memory runs on a model bundled in the image. See [Embedding models](/integrations/embeddings-endpoint) to use another. (Before v0.46.0, memory needed an OpenAI key or your own embedding server; see [Search and memory](/get-started/search-and-memory).)
 
 **Time:** a few minutes once the host and DNS are ready; connecting everything else takes an hour or two. See [What to expect](/get-started/what-to-expect).
 
@@ -32,7 +32,7 @@ You pay the provider directly. The installer asks which one to use:
 | **OpenRouter** | An API key starting `sk-or-`, from [openrouter.ai/settings/keys](https://openrouter.ai/settings/keys). Reaches Claude, GPT, Gemini and DeepSeek models |
 | **Amazon Bedrock** | An IAM access key ID and secret allowed to call `bedrock:InvokeModel`, Claude model access turned on in the [Bedrock console](https://console.aws.amazon.com/bedrock/), and that region. Voice calls don't work with Bedrock yet |
 
-Not sure? Use Anthropic. (On v0.45.0, the installer asks for an Anthropic key only.)
+Not sure? Use Anthropic. (Before v0.46.0, the installer asked for an Anthropic key only.)
 
 ### Why HTTPS by default
 

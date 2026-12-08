@@ -16,6 +16,7 @@ On a new install, the console opens on the **Setup page** (`/setup`). It lists e
 
 - Each step shows done (✓), waiting for a restart, not done, or locked, and a status line: **Done.**, what's missing, or **Saved. Turns on when you apply and restart at the end.**
 - **Save and continue** saves and moves on. Key and number fields have their own **Save** button (or Enter); leaving a field doesn't save. Choices save when picked.
+- A key that's already saved shows as a finished row with **Replace**, so the fields still to fill are the ones left open.
 - Channels turn on once their keys are in, and start at **Apply & restart**.
 - Phone numbers are stored in E.164 (`+14165550100`); a number without a country code is refused.
 - Until Start onboarding, home and chat open the Setup page; **Settings** stays open.
@@ -28,7 +29,7 @@ On a new install, the console opens on the **Setup page** (`/setup`). It lists e
 | 2 | **Curia's name** | Yes | Curia's name, title and email signature | [Below](#curias-name) |
 | 3 | **Email** | Yes | The Nylas API key, then Curia's own mailbox | [Curia's own email](/get-started/curia-email) |
 | 4 | **Messaging** | Yes | The Curia app, Signal, text message or Slack, with that route's keys and the principal's number or ID | [Reach your principal](/get-started/reach-your-principal) |
-| 5 | **Voice** | Yes | The Curia app or a Signal call. Local speech speaks as Alba by default (change it here or under Behaviour → Personality). Optional cloud speech: a Deepgram key, a Cartesia key and a Cartesia voice ID | [Voice](/get-started/voice) |
+| 5 | **Voice** | Yes | The Curia app or a Signal call. Speech runs on your server and speaks as Alba by default (change it here or under **Behaviour → Spoken voice**). Cloud speech is set up under **Settings** instead | [Voice](/get-started/voice) |
 | 6 | **Email & calendar** | Yes | The Nylas sign-in checks, so the principal can connect Google accounts | [Your principal's email and calendar](/get-started/principal-email-calendar) |
 | 7 | **Google Workspace** | Yes | Curia's Google address and an OAuth client ID and secret, then **Sign in as Curia** | [Google Docs](/get-started/google-docs) |
 | 8 | **Apply & restart** | | Nothing. One restart turns on everything saved; channel steps pass only after it | [Below](#apply-and-restart) |
@@ -44,7 +45,7 @@ The setup guide also checks two optional items that aren't steps; ask it "what's
 - **Web browser,** the `browser` container. No key needed. See [Web browser](/integrations/web-browser).
 
 <Tip>
-  **Google sign-in needs a restart first.** **Connect with Google** works only after Curia restarts with the Nylas API key saved. On a new install: paste the key in **Email**, click **Apply & restart**, then open **Email & calendar** (it detects your Nylas region and registers the callback). Go back to **Email** and connect Curia's mailbox; Curia restarts itself after that sign-in. Apply and restart once more at the end to start the email channel. Pasting a grant ID instead skips the first restart.
+  **No restart before Curia's mailbox.** On a new install, paste the Nylas API key in **Email** and click **Connect with Google** straight away: the step detects your Nylas region and registers the sign-in callback itself. Curia restarts itself after that sign-in, which also turns the email channel on. A grant ID pasted instead of signing in still needs **Apply & restart** to start the channel.
 </Tip>
 
 ### Who it's for
@@ -58,7 +59,7 @@ Then add the principal's full name, email and timezone (required; timezone defau
 
 ### Curia's name
 
-The name, title and optional email signature Curia uses. A new install suggests a name and a title such as "Executive Assistant to Dana Okafor". Click **Save and continue**. Change them later under **Settings → Behaviour → Personality**.
+The name, title and optional email signature Curia uses. A new install suggests a first name and a title such as "Executive Assistant to Dana Okafor". If `.env` sets `CURIA_ASSISTANT_NAME` (one word, letters only), the step proposes that name instead. The suggested signature ends the assistant's name with 🤖, so people can tell they're writing to an assistant. Click **Save and continue**. Change them later under **Settings → Behaviour → Personality**.
 
 ### Apply and restart
 
@@ -240,7 +241,15 @@ If you entered yourself as operator in **Who it's for**, Curia emails you when o
 | Web search failed during Curia's homework | Nothing urgent. See [Tavily web search](/integrations/tavily) |
 | Curia couldn't finish reading the mailbox or deliver its drafts | Check `/api/health` |
 
-These emails never include your principal's messages, addresses or plans. Without an operator, they go to the principal. Change it under **Settings → System → Operator**.
+Technical alerts about running Curia come to you too, instead of to the principal:
+
+| You'll hear when | What to do |
+|---|---|
+| A scheduled job was suspended after repeated failures, or a stuck job was recovered | See [Scheduling](/core-concepts/scheduling#job-status-and-observability) |
+| One of your principal's mailboxes stopped working | Usually nothing: your principal gets their own email with a reconnect link, which only they can use. Yours names the mailbox's label, never its address or the link |
+| The database has been unreachable for more than five minutes | Check `docker compose ps` and `/api/health` |
+
+These emails never include your principal's messages, addresses or plans. Without an operator (a **Myself** install, or one set up before the Setup page), they go to the principal. **Settings → System → Operator** shows who gets them and the history of changes; you can change or clear the operator there.
 
 ### After hand-over, use Settings, not chat
 

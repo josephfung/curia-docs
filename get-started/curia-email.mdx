@@ -38,16 +38,14 @@ This is the **Email** step on the [Setup page](/get-started/check-your-setup). I
     In the **Email** step, paste the key into **Nylas API key** and click **Save** (or press Enter). It shows **Saved** here and in the **Email & calendar** step, and is stored as `channel.email.nylas_api_key`. To change it later, use **Settings → Channels → email**.
   </Step>
 
-  <Step title="Apply and restart, then check the Nylas section">
-    Google sign-in needs a restart with the key saved. Open **Apply & restart** and click **Apply and restart**.
-
-    Then open the **Email & calendar** step. Its **Nylas** section has three parts, each marked ✓ when done:
+  <Step title="Check the Nylas section">
+    No restart is needed first. Below the key, the **Email** step's **Nylas** section has three parts, each marked ✓ when done:
 
     1. **Region.** Curia detects US or EU and saves it as `channel.email.nylas_region`. Use **Change** to set it by hand.
     2. **Callback.** Curia registers `https://<your-domain>/api/mailbox-signin/callback` with Nylas. A **Register callback** button appears only if that fails.
     3. **Google connector.** Built in for a sandbox, so the section reads **Ready**: skip to **Connect Curia's mailbox**. A production application needs the next three steps.
 
-    If the region differs from the one Curia started with, or you change the key or region later, the section reads **Restart Curia to finish setting up sign-in.** Use **Apply & restart** again.
+    The **Email & calendar** step shows the same section, folded away once it's ready. If you change the key or region after Curia has started with one, the section reads **Restart Curia to finish setting up sign-in.** Use **Apply & restart**.
 
     After Setup, this section is under **Settings → Behaviour → Email & Calendar**.
   </Step>
@@ -110,15 +108,15 @@ This is the **Email** step on the [Setup page](/get-started/check-your-setup). I
   <Step title="Connect Curia's mailbox">
     In the **Email** step, under **Curia's mailbox**, click **Connect with Google**. If it's greyed out, the line under it says why. Sign in as **Curia's mailbox**, not your principal's, and leave the mail and calendar boxes ticked.
 
-    The page says **Connected**. Curia adds the account (named `curia` if free), saves its grant in the vault and **restarts itself a few seconds later**; the page says when it's back (about a minute).
+    The page says **Connected** and links back to the Setup page. Curia adds the account (named `curia` if free), saves its grant in the vault, turns the email channel on and **restarts itself a few seconds later**; the page says when it's back (about a minute). The step then reads **Done.**
 
     The link lasts 60 minutes and works once. If it expires, click **Connect with Google** again. To use a grant ID from the Nylas dashboard instead, open **Paste a grant ID instead**.
-  </Step>
-
-  <Step title="Apply and restart">
-    With the key and a mailbox saved, the step reads **Saved. Turns on when you apply and restart at the end.** The channel starts at the next **Apply & restart**, and the step then reads **Done.**
 
     After Setup, add mailboxes under **Settings → Channels → email**. See the [email channel reference](/channels/email-setup).
+  </Step>
+
+  <Step title="Pasted a grant ID? Apply and restart">
+    A mailbox added by grant ID doesn't restart Curia. The step reads **Saved. Turns on when you apply and restart at the end.** The channel starts at the next **Apply & restart**, and the step then reads **Done.**
   </Step>
 </Steps>
 

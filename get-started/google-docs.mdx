@@ -26,7 +26,7 @@ The required **Google Workspace** step on the [Setup page](/get-started/check-yo
     - Google Docs API
     - Google Sheets API
 
-    Calendar and Gmail APIs aren't needed (Curia uses Nylas for those); having them on is fine.
+    Calendar and Gmail APIs aren't needed (Curia uses Nylas for those); having them on is fine. The step's check makes a Drive call, so a Drive API left off shows as **The Google Drive API is not enabled for Curia's OAuth client.**
   </Step>
 
   <Step title="Set up the consent screen and publish it">
@@ -48,7 +48,7 @@ The required **Google Workspace** step on the [Setup page](/get-started/check-yo
   <Step title="Enter the details in the Google Workspace step">
     | Field | Value |
     |---|---|
-    | Curia's Google address | such as `curia@example.com` |
+    | Curia's Google address | such as `curia@example.com`. Pre-filled from Curia's mailbox when one is connected; it's saved only when you save |
     | OAuth client ID | from step 3 |
     | OAuth client secret | from step 3 |
 
@@ -96,5 +96,5 @@ A `403` means the file isn't shared with Curia's account. A `401` means the toke
 
 ## What your principal will notice
 
-- Links to files in Curia's Drive, shared from Curia's Google address with edit access.
+- Links to files in Curia's Drive, shared from Curia's Google address with edit access. Curia's own documents, such as its onboarding drafts, arrive as formatted Google Docs, never as raw Markdown.
 - Curia only sees their own files if they share them with Curia's address as an **Editor**.

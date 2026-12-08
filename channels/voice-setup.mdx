@@ -31,7 +31,7 @@ A call uses three services, wired together by Curia:
 
 - **LiveKit:** a self-hosted WebRTC server that carries the real-time audio between the caller's browser and the host. Curia mints a short-lived (1-hour) join token per call and never exposes admin credentials to the browser.
 - **Local speech:** the speech service on this host. It turns the caller's speech into transcripts and Curia's reply into audio. This is the default on a new install.
-- **Deepgram and Cartesia (optional):** cloud speech-to-text and text-to-speech, if you choose **Use cloud speech**.
+- **Deepgram and Cartesia (optional):** cloud speech-to-text and text-to-speech, set up under **Settings** rather than on the Setup page. See [Cloud speech instead](/get-started/voice#cloud-speech-instead).
 
 The reply is spoken from within the console session (like principal web chat), while any tools Curia calls still run through the normal execution layer and any external sends still go through the outbound gateway. Final transcripts are written to working memory, so the call shows up in the console chat history afterward.
 
@@ -125,7 +125,7 @@ Installs made before LiveKit came with Curia don't run it, and an update never t
   <Step title="Enter LiveKit's values for Curia">
     In **Settings → Channels → Voice**, enter the LiveKit signaling URL (`wss://<your-domain>`, or `ws://localhost:7880` on just this computer), and the same API key and secret you put in `LIVEKIT_KEYS`.
 
-    LiveKit alone doesn't make calls work: these steps start only the `voice` profile. Either [turn local speech on](#turn-local-speech-on-for-an-existing-install), or save a Deepgram key, a Cartesia key and a Cartesia voice ID (a UUID from [play.cartesia.ai](https://play.cartesia.ai)) as **Spoken voice**. Restart Curia after a provider change.
+    LiveKit alone doesn't make calls work: these steps start only the `voice` profile. Either [turn local speech on](#turn-local-speech-on-for-an-existing-install), or save a Deepgram key and a Cartesia key here and a Cartesia voice ID (a UUID from [play.cartesia.ai](https://play.cartesia.ai)) under **Settings → Behaviour → Spoken voice**. Restart Curia after a provider change.
   </Step>
 
   <Step title="Open the media ports">
@@ -145,7 +145,7 @@ The models download on first start. `/api/health` shows the progress in `details
 
 ## Credentials
 
-Voice's settings are stored in the [vault](/get-started/secrets-vault) and have **no environment-variable fallback**: voice credentials must live in the vault. The installer saves the three LiveKit values. It selects local speech only when the speech service will run: not on a small host installed with `--allow-small-host`, and not when a `COMPOSE_PROFILES` set in your shell leaves out `speech`. Deepgram and Cartesia are optional, on the Setup page's [Voice step](/get-started/voice). To change the provider or the cloud keys later, use **Settings → Channels → Voice**.
+Voice's settings are stored in the [vault](/get-started/secrets-vault) and have **no environment-variable fallback**: voice credentials must live in the vault. The installer saves the three LiveKit values. It selects local speech only when the speech service will run: not on a small host installed with `--allow-small-host`, and not when a `COMPOSE_PROFILES` set in your shell leaves out `speech`. Deepgram and Cartesia are optional, and the Setup page's [Voice step](/get-started/voice) doesn't offer them: set the providers and cloud keys under **Settings → Channels → Voice**, and the voice under **Settings → Behaviour → Spoken voice**.
 
 | Console field | Vault key |
 |---|---|
@@ -154,7 +154,7 @@ Voice's settings are stored in the [vault](/get-started/secrets-vault) and have 
 | LiveKit API secret | `channel.voice.livekit_api_secret` |
 | Speech-to-text provider | `channel.voice.stt_provider` (`local` or `deepgram`) |
 | Text-to-speech provider | `channel.voice.tts_provider` (`local` or `cartesia`) |
-| Spoken voice | `channel.voice.tts_voice`. With local speech, a voice name (Alba unless you pick another). With Cartesia, a voice ID (a UUID). The console accepts only a UUID here |
+| Spoken voice (on **Settings → Behaviour → Spoken voice**, not in this form) | `channel.voice.tts_voice`. With local speech, a voice name (Alba unless you pick another). With Cartesia, a voice ID (a UUID) |
 | Deepgram API key (optional) | `channel.voice.deepgram_api_key` |
 | Cartesia API key (optional) | `channel.voice.cartesia_api_key` |
 | Not shown | `channel.voice.cartesia_voice_id`: the Cartesia voice ID on older installs. Read only when **Spoken voice** holds no UUID |
@@ -163,7 +163,7 @@ Voice's settings are stored in the [vault](/get-started/secrets-vault) and have 
   The **LiveKit signaling URL** is the *browser-reachable* signaling base address, not LiveKit's internal one, and without `/rtc`: `wss://<your-domain>` on a server, or `ws://localhost:7880` on just this computer. See [LiveKit](#livekit) for what the installer saves. The key and secret must match `LIVEKIT_KEYS` in `.env` exactly (with `--dev`, that's `devkey` / `secret`).
 </Note>
 
-Where you choose the spoken voice depends on the provider. With local speech, pick a voice card under **Behaviour → Personality** or on the Setup page's Voice step. Alba is already selected, and **Hear this voice** plays a sample. With Cartesia, enter a voice ID as **Spoken voice** under **Settings → Channels → Voice**. Each provider ignores the other's kind of value: local speech never speaks a UUID, and Cartesia never reads a voice name. So after you switch to Cartesia, enter a voice ID. An older install whose Cartesia voice ID is in `cartesia_voice_id` keeps that voice until you save one as **Spoken voice**. A voice change applies to the next call.
+Choose the spoken voice under **Settings → Behaviour → Spoken voice** (or on the Setup page's Voice step). With local speech, pick a voice card: Alba is already selected, **▶ Play** plays a sample of any voice, and **Use a custom voice…** takes another catalog name or a wav in the models volume. With Cartesia, the page asks for a voice ID instead. Nothing changes until you click **Save voice**. Each provider ignores the other's kind of value: local speech never speaks a UUID, and Cartesia never reads a voice name. So after you switch to Cartesia, enter a voice ID. An older install whose Cartesia voice ID is in `cartesia_voice_id` keeps that voice until you save one as **Spoken voice**. A voice change applies to the next call.
 
 Curia reads these values at startup. After changing any of them, install and enable the Voice channel if you haven't, then restart (from the console's **Settings → System → About** page, or `docker compose restart curia`). A call already in progress keeps the old values.
 

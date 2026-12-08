@@ -102,11 +102,13 @@ Email is the highest-risk channel because From headers can be spoofed. Curia add
 Your email provider performs these checks at the server level. The email channel adapter reads the `Authentication-Results` headers on every inbound message and maps them to a `senderVerified` flag:
 
 - `senderVerified: true` — SPF, DKIM, and DMARC all pass
+
+For a message to count as authenticated, SPF must also align with the From domain. DMARC can pass on a DKIM signature alone, so without this a signed message replayed from someone else's server would count.
 - `senderVerified: false` — any check fails, or headers are absent (fails closed)
 
 Only the header your own provider adds on receipt counts. A sender can write their own `Authentication-Results` header into a message claiming everything passed; Curia ignores it. Curia also reads the provider's header strictly as results: text the sender controls inside it, such as an address in a comment, can't supply a pass.
 
-When a message arrives with `senderVerified: false`, the coordinator will not take consequential actions — financial, data, or access changes — without confirmation via a verified channel like Signal or CLI.
+When a message that isn't authenticated matches your address, Curia knows it's yours but doesn't give it your authority: consequential actions wait for an approval on Signal, Slack or the Curia app, and any reply goes to the sender only, never reply-all. See [Who counts as you](/core-concepts/autonomy#who-counts-as-you).
 
 ## Handling unknown senders
 

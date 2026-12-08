@@ -32,12 +32,14 @@ The Coordinator is Curia's primary agent. It receives every inbound message, mai
 - Contact briefings, deduplication, and relationship intelligence → Contact Specialist
 - Multi-source web research → Research Analyst
 - CEO inbox queries, triage, and rule management → CEO Inbox
-- First-conversation onboarding and "help me set up X" requests → Setup Wizard
+- "Help me set up X" requests → Setup Wizard
 - "What happened / why?" forensics about Curia's own behavior → Diagnostics (when enabled)
 
 **Key behaviors:**
 - Resolves possessive pronouns ("my calendar", "your schedule") to explicit entity identities before delegating to any specialist
 - Adapts its communication style based on who it's talking to — candid with the CEO, professional and opaque with external contacts
+- Runs [onboarding](/get-started/onboarding) with the principal, from the first conversation through the review of what it learned from their mailbox
+- Sends to the principal on behalf of specialists: a specialist on a scheduled run asks it on the Bullpen ("Please send this to the principal: …") rather than carrying send tools of its own
 - Never exposes internal system details, tool names, or agent architecture to non-CEO users
 - Enforces authorization decisions from the dispatch layer (unknown-tier contacts, blocked senders, permission denials)
 - Respects trust score thresholds before taking action on external requests
@@ -136,30 +138,28 @@ The CEO Inbox agent runs directly against the CEO's mailboxes via Nylas. Every r
 
 ## Setup Wizard
 
-A specialist agent that owns the first-conversation experience after a new install and stays available for "help me set up X" requests later. It depends on entity memory, which runs on the bundled [embedding model](/integrations/embeddings-endpoint) by default.
+The **setup guide**. On the console's [Setup page](/get-started/check-your-setup#the-setup-guide) it answers the operator directly; after Setup, the Coordinator delegates "help me set up X" or "add my Tavily key" to it. It explains and checks. It never records the principal's preferences, profile, routines or contacts: that's [onboarding](/get-started/onboarding), with the principal. It depends on entity memory, which runs on the bundled [embedding model](/integrations/embeddings-endpoint) by default.
 
 | Field | Value |
 |---|---|
 | **Role** | specialist |
 | **Model** | Standard tier (Claude Sonnet by default) |
-| **Tools** | setup-status, setup-defer, behavioral-preferences-update, scheduler-create, scheduler-list, scheduler-cancel, tool-registry, memory-store, system-secret-capture-request |
+| **Pinned skills** | setup (setup-status, setup-defer, system-secret-capture-request), tool-registry, mailbox-signin-link |
 | **Discovery** | Disabled |
 | **inject_specialists** | False |
 
 **When it runs:**
-- Auto-triggered on the first chat message after the form wizard at `/setup` completes. The chat view sends a one-shot kickoff message that the Coordinator routes here.
-- On demand when the principal asks "help me set up Nylas / Signal" or "add my Tavily key" or similar. For channel credentials (email, Signal) it hands off to the console (Settings → Channels) and confirms via `setup-status`; for one-key secrets (Tavily) it mints a one-time secure capture link via `system-secret-capture-request` so the key goes straight to the vault without the agent ever seeing it.
+- **On the Setup page.** The chat docked beside the steps reaches it, not the Coordinator, and each message names the open step. The Setup chat is kept out of the principal's memory, and Start onboarding gives the principal a fresh thread.
+- **After Setup,** when someone asks "help me set up Slack" or "add my Tavily key". It writes for the Coordinator to relay, and points to Settings pages rather than the Setup page.
 
-Web search works without a Tavily key, so the wizard doesn't ask for one during setup. `setup-status` shows web research as done and lists the key as an optional upgrade. The wizard offers it only when asked, or after search reports that it is limited.
-- On "what can you do?" — returns a plain-language capability summary grouped by category.
+**What it does:**
+- Calls `setup-status` every turn. It's the only source for what's done, what's pending and why, and whether Start onboarding is unlocked; it never says a step works unless that says so.
+- Explains what a step needs and where to get it, with a link to the step's docs page, and compares options when asked (for example the messaging routes).
+- Troubleshoots from the status detail, without guessing at causes it doesn't show.
+- Defers an optional extra with `setup-defer` when you want to leave it for later. Required steps can't be deferred.
+- After Setup, takes a one-key secret through a one-time link (`system-secret-capture-request`), so the key goes straight to the vault without the agent seeing it.
 
-**First-conversation flow:**
-1. Greet, then ask what takes up most of the principal's time (email, scheduling, research, news).
-2. Map the answer to concrete next steps (email-heavy → Nylas setup; research → web search is already wired) and append the preference to `OfficeIdentity.behavioralPreferences` via `behavioral-preferences-update`. Then ask about working hours and timezone.
-3. Acknowledge the hours and ask whether a regular debrief would be useful — daily summary or weekly digest.
-4. If yes, schedule the debrief via `scheduler-create`. Close with a brief summary of what got set up and what's next.
-
-The Setup Wizard never addresses the principal directly — like every other specialist, its output is paraphrased and relayed by the Coordinator. It has no persistent per-conversation state; each invocation is fresh, with the "this is a first conversation" signal coming from the kickoff message text itself rather than a stored flag.
+Web search works without a Tavily key, so the guide doesn't ask for one. `setup-status` shows web research as done and lists the key as an optional upgrade, offered only when asked.
 
 ## Meeting Debrief
 

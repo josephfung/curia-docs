@@ -495,7 +495,7 @@ Some things work differently from an Anthropic install:
 - **Voice.** Voice calls run on the fast tier unless `channels.voice.model` is set, and need a provider that streams. Bedrock doesn't, so a Bedrock install leaves voice off.
 - **Gemini on the fast tier.** `google/gemini-3.1-flash-lite` rejects one of Curia's tool schemas, which stalls the contacts agent's scheduled jobs. That's why GPT-4o is the recommended OpenRouter fast tier. Gemini works well as a judge.
 
-(Choosing a provider at install is newer than v0.45.0. On v0.45.0, an image install has no `config/local.yaml` mount.)
+(Choosing a provider at install arrived in v0.46.0. Before that, an image install had no `config/local.yaml` mount; see the [upgrade notes](/references/releases#upgrade-notes).)
 
 ### Reasoning watchdog
 

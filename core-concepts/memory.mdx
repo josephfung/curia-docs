@@ -196,6 +196,15 @@ Alongside the graph, Curia keeps longer working documents: research notes, draft
 
 Documents under `/shared/` hold standing rules that agents read on every turn, such as your email rules in `/shared/inbox/rules.md` and your scheduling rules in `/shared/calendar/rules.md`. Editing one in the console changes how those agents work from their next turn. See [Pinned context](/agents/how-agents-work#pinned-context).
 
+Two of them describe you, and start from what you confirm in [onboarding](/get-started/onboarding#reviewing-what-curia-learned):
+
+- `/shared/principal/writing-style.md`: how you write, which Curia follows when it drafts for you.
+- `/shared/principal/priorities.md`: what you're working on, which Curia weighs its work against and reads at the start of each call with you.
+
+A few documents can be changed only in the console, such as the onboarding playbook; Curia reads them but doesn't edit them. A document marks this with `editable_by: console` in its frontmatter.
+
+To share one of its documents with you as a Google Doc, Curia publishes it with formatting (headings, lists, links and tables), and publishing again updates the same Doc. If the Doc was edited or has new open comments since it was last published, Curia won't overwrite them.
+
 Scratch documents that Curia makes during a conversation are archived after 7 days without changes. Documents under `/projects/` are never archived automatically.
 
 ## What persists across restarts

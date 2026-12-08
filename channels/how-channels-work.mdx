@@ -35,7 +35,7 @@ Channels are how messages get in and out of Curia. Whether you send a Signal mes
   <Tab title="Signal">
     Signal provides end-to-end encrypted messaging with strong identity guarantees. Curia has its own Signal number and connects to a `signal-cli` daemon, which you run on the same host, over a JSON-RPC Unix socket.
 
-    Signal supports text messages, attachments, and reactions. Conversation IDs are derived from Signal group or 1:1 conversation identifiers, so Curia maintains persistent context within each thread.
+    Signal supports text messages, attachments, and reactions. Curia's messages go out as plain text, with no Markdown, link syntax or em dashes. Conversation IDs are derived from Signal group or 1:1 conversation identifiers, so Curia maintains persistent context within each thread.
 
     **Voice notes** sent by a known sender are transcribed into ordinary messages (5 MB cap), using the same speech-to-text as the Voice channel: on this server by default, or Deepgram if you chose cloud speech. Curia can also **answer Signal voice calls** for a live spoken conversation — off by default, and covered under [Signal calls](/channels/voice-setup#signal-calls).
 
@@ -55,11 +55,11 @@ Channels are how messages get in and out of Curia. Whether you send a Signal mes
   <Tab title="SMS">
     SMS gives the office a dedicated text number (a Telnyx DID) for reaching the principal and third parties and fielding their replies. Inbound texts arrive as a signature-verified Telnyx webhook; outbound sends route through the outbound gateway to the Telnyx Messages API. 1:1 text only in v1 — no MMS or group messaging.
 
-    SMS is non-threaded, so it uses context bridging. Carrier opt-out is enforced by Telnyx (a `STOP` suppresses the number), so Curia keeps no parallel opt-out list. See the [SMS setup guide](/channels/sms-setup) to connect it.
+    SMS is non-threaded, so it uses context bridging. Like Signal, texts go out as plain text. Carrier opt-out is enforced by Telnyx (a `STOP` suppresses the number), so Curia keeps no parallel opt-out list. See the [SMS setup guide](/channels/sms-setup) to connect it.
 
     **Required secrets (vault):** `channel.sms.api_key`, `channel.sms.from_number`, `channel.sms.webhook_public_key`
 
-    **Trust level:** Medium — the Telnyx office DID is not end-to-end encrypted and carrier From headers are spoofable. Trust rides the **sender**: a mobile number linked to a contact carries that person's tier.
+    **Trust level:** Medium — the Telnyx office DID is not end-to-end encrypted and carrier From headers are spoofable. Trust rides the **sender**: a mobile number linked to a contact carries that person's tier. A text from the principal's number is recognised as theirs but doesn't carry their authority; see [Who counts as you](/core-concepts/autonomy#who-counts-as-you).
   </Tab>
   <Tab title="Voice">
     Voice is a live, two-way spoken conversation. Curia turns your speech into text on this server, thinks and runs tools exactly as it does in chat, and speaks its reply back. Deepgram and Cartesia are optional. You can interrupt it mid-sentence (barge-in) and it stops to listen. Curia greets you first when a call connects, and hands genuinely long work off to the async coordinator rather than leaving dead air on the line.
