@@ -306,7 +306,7 @@ The judge asks for temperature 0. The Anthropic API rejects sampling parameters 
 
 ## Escalation policy judge
 
-A separate LLM judge classifies outbound disclosures and proposed actions, then maps trust tier × class to allow or escalate. It is fail-closed: on timeout or error the action escalates. As with the content filter, prefer a different model family than the coordinator.
+A separate LLM judge runs the [band review](/security/autonomy-engine#band-review): it reviews each send before it leaves, and each consequential action before it runs. As with the content filter, prefer a different model family than the coordinator.
 
 ```yaml
 # config/local.yaml
@@ -314,13 +314,12 @@ escalation:
   judge:
     enabled: true
     model: claude-haiku-5-5
-    timeout_ms: 5000
-    review_timeout_ms: 15000   # band review of a send reads the drafting turn's evidence, so it gets longer
+    review_timeout_ms: 15000   # the review reads the drafting turn's evidence
 ```
 
-The same judge powers **Stage 2.5** of the outbound content filter, a disclosure gate keyed on the recipient's trust tier. It stops Curia oversharing on its own initiative — your availability, or other contacts' details — with someone not trusted enough to receive it. Sends to you, sends to `trusted` contacts, and sends you directed (in a live conversation or by approving the exact action) skip it.
+The judge must stay enabled: startup fails with `escalation.judge.enabled: false`. What a judge failure does depends on the autonomy band; see [Band review](/security/autonomy-engine#band-review).
 
-Setting `escalation.judge.enabled: false` turns Stage 2.5 off, and it also means any send or action the judge would have classified escalates to you instead (fail-closed). Startup logs say whether the disclosure gate is active.
+Before v0.47 the judge also ran a disclosure gate keyed on the recipient's trust tier, timed by `escalation.judge.timeout_ms`. That gate is gone; a config that still sets `timeout_ms` starts with the value ignored.
 
 ## Contact creation limits
 
@@ -579,19 +578,13 @@ The autonomy score is stored in Postgres and controlled via natural-language com
 
 The score defaults to **75 (Approval Required)** on first deployment. Changes take effect immediately without a restart. See [Autonomy](/core-concepts/autonomy) for the full band reference and [Autonomy engine](/security/autonomy-engine) for the governance mechanics.
 
-### Gating
+### When Curia asks first
 
-Chooses what decides when Curia asks you first.
+The autonomy score decides when Curia asks you first. Before an outside send goes out, the escalation judge reviews it. It checks whether an outsider is steering Curia, whether the message speaks or commits for you, and whether its claims about you are backed by something Curia looked up. Unsupported claims go back for a rewrite. At 80 and above Curia acts and tells you in the digest. Below 80 it asks before speaking or committing for you.
 
-```yaml
-autonomy:
-  gating: band   # default; or tier
-```
+This needs the escalation judge (`escalation.judge.enabled: true`, the default); startup fails otherwise.
 
-- `band` (the default): the autonomy score decides. Before an outside send goes out, the escalation judge reviews it. It checks whether an outsider is steering Curia, whether the message speaks or commits for you, and whether its claims about you are backed by something Curia looked up. Unsupported claims go back for a rewrite. At 80 and above Curia acts and tells you in the digest. Below 80 it asks before speaking or committing for you.
-- `tier`: the older policy. A contact's tier decides which actions need approval and what a recipient may be told. Set it in `local.yaml` to keep the previous behavior. It will be removed in a later release.
-
-`band` needs the escalation judge (`escalation.judge.enabled: true`, the default); startup fails otherwise. Curia logs the gating in use at startup.
+Before v0.47, `autonomy.gating: tier` selected an older policy where a contact's tier decided which actions needed approval. That policy is gone. A config that still sets `autonomy.gating` starts with the value ignored; remove it when convenient.
 
 ### Approval expiry
 
