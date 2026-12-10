@@ -32,7 +32,7 @@ Curia defaults to **75 (Approval Required)** on first deployment. This is a cons
 </Note>
 
 <Note>
-Before v0.45, a contact's trust tier decided which actions needed approval. That policy is still available until a later release removes it: set `autonomy.gating: tier` in `config/local.yaml` to keep it. See [Configuration](/references/configuration#gating).
+Before v0.45, a contact's trust tier decided which actions needed approval. That policy was removed in v0.47, and a config that still sets `autonomy.gating` starts with the value ignored. See [Configuration](/references/configuration#when-curia-asks-first).
 </Note>
 
 ## What Curia checks before it sends

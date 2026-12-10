@@ -5,10 +5,7 @@ description: "How Curia detects sensitive data in outbound messages — built-in
 
 Curia's PII redactor sits between agent responses and channel delivery. Before any outbound message reaches a recipient, it scans for sensitive data. The redactor is channel-aware — different channels can allow different types of information through.
 
-What happens to a detected detail depends on `autonomy.gating`:
-
-- **`band` (the default):** nothing is cut out of the message. Each detected detail goes to the send review, which checks who authorized it and then sends the message, holds it for your yes, or sends it back to be rewritten without the detail. No `[REDACTED: …]` token is ever delivered. See [Personal details](/security/autonomy-engine#personal-details).
-- **`tier`:** detected details are replaced with labelled tokens like `[REDACTED: CREDIT_CARD]`, as described in the pipeline below.
+Nothing is cut out of the message. Each detected detail goes to the send review, which checks who authorized it and then sends the message, holds it for your yes, or sends it back to be rewritten without the detail. No `[REDACTED: …]` token is ever delivered. See [Personal details](/security/autonomy-engine#personal-details). The replacement tokens below are what the review and the audit log see in place of each detail.
 
 <Note>
   Redaction is one of two outbound safeguards and handles **pattern-based PII** (emails, phone numbers, card and SSN formats). It is distinct from the outbound content filter and its second-stage [LLM-as-judge](/security/overview), which catch *contextual* leaks — internal reasoning, system details, or principal-private content reaching the wrong audience — that no fixed pattern would match. Both run before a message is delivered.
@@ -33,7 +30,7 @@ You can add custom PII patterns for data types specific to your deployment (empl
 
 ## The redaction pipeline
 
-When an outbound message is ready for delivery, the redactor evaluates it in this order. Under `band` gating the first four steps still run, but the review decides what happens to each detail instead of the replacement step.
+When an outbound message is ready for delivery, the redactor evaluates it in this order. The first four steps run, and the send review then decides what happens to each detail instead of the replacement step.
 
 <Steps>
   <Step title="Kill switch check">

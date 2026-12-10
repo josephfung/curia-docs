@@ -49,12 +49,9 @@ The bypass is logged at every invocation — you can see principal-originated ga
 
 ## Band review
 
-The score gates above decide which tools can run at all. A second check decides when Curia asks you first. It is chosen by `autonomy.gating` (see [Configuration](/references/configuration#gating)):
+The score gates above decide which tools can run at all. A second check decides when Curia asks you first: the autonomy band. Contact tier matters only when an outsider seems to be steering Curia. (Before v0.47, `autonomy.gating: tier` could select an older policy where the contact's tier decided instead; it has been removed.)
 
-- `band` (the default since v0.45): the autonomy band decides. Contact tier matters only when an outsider seems to be steering Curia.
-- `tier`: the older policy, where the tier of the contact who started the work decides which actions need approval and what a recipient may be told. It will be removed in a later release.
-
-Under `band`, the escalation judge reviews every send to someone other than you before it leaves. It asks whether an outsider is steering Curia, whether the message speaks for you, what it commits you to, whether its claims about you are grounded, and whether it shares anything it doesn't need to. Claims count as grounded when they come from your own words or from what Curia looked up during that turn.
+The escalation judge reviews every send to someone other than you before it leaves. It asks whether an outsider is steering Curia, whether the message speaks for you, what it commits you to, whether its claims about you are grounded, and whether it shares anything it doesn't need to. Claims count as grounded when they come from your own words or from what Curia looked up during that turn.
 
 | Stakes | Examples | Goes out without asking at |
 |---|---|---|

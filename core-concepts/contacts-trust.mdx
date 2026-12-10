@@ -236,7 +236,7 @@ Authorization runs through a layered check on every request from a non-principal
 3. **Role defaults** — the default permissions and denials for the contact's role (CFO, board member, direct report, advisor, etc.).
 4. **Channel trust gate** — even if role and overrides permit an action, the channel must be trusted enough. Financial and data actions require a high-trust channel.
 
-Separately, Curia decides whether a consequential action needs your approval first. By default that's decided by its **autonomy score** and the action's stakes, not by the contact's tier: an escalation judge reviews sends for an outsider steering Curia, for claims made in your voice, and for whether the content is supported, and escalates rather than guesses. See [Autonomy](/core-concepts/autonomy). Installs that want the older tier-based gate, where a `known` contact gets a reply to themselves but anything third-party-facing escalates to you, can set `autonomy.gating: tier` in `config/local.yaml`; it will be removed in a later release.
+Separately, Curia decides whether a consequential action needs your approval first. That's decided by its **autonomy score** and the action's stakes, not by the contact's tier: an escalation judge reviews sends for an outsider steering Curia, for claims made in your voice, and for whether the content is supported, and escalates rather than guesses. See [Autonomy](/core-concepts/autonomy). Two tier checks remain: a knowledge-graph change requested by an `unknown` or `blocked` sender escalates to you, and so does any action started by an outside sender whose tier could not be resolved.
 
 The outcome is one of: `Allowed`, `Denied`, `Blocked by channel trust`, or `Needs CEO decision`.
 

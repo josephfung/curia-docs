@@ -83,7 +83,7 @@ The `action_risk` field sets the minimum autonomy score at which this tool may r
 | `high` | 80 | Calendar writes, commitments on behalf of the CEO |
 | `critical` | 90 | Financial, destructive, or irreversible actions |
 
-The floor applies the same way whichever `autonomy.gating` policy is set. A call in a task you started yourself skips it, and so does a send that goes only to you. Under `band` gating, the default, sends also pass the band review, and the contact's tier no longer decides what needs your approval. See [Hard execution gates](/security/autonomy-engine#hard-execution-gates) and [Band review](/security/autonomy-engine#band-review).
+A call in a task you started yourself skips the floor, and so does a send that goes only to you. Sends also pass the band review, and the contact's tier no longer decides what needs your approval. See [Hard execution gates](/security/autonomy-engine#hard-execution-gates) and [Band review](/security/autonomy-engine#band-review).
 
 ### The handler
 
