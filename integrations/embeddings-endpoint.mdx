@@ -51,7 +51,7 @@ Every switch has the same shape: change the variables in `.env` (and the key, if
 | Anything → the bundled model | Remove `EMBEDDING_BASE_URL`. Set `EMBEDDING_MODEL=all-MiniLM-L6-v2`: on a graph that holds another model's vectors, the explicit name is what tells Curia to switch. |
 | Anything → your own server | `EMBEDDING_BASE_URL` and `EMBEDDING_MODEL`, plus a [profile](#model-profiles) unless a built-in one fits. `embedding_api_key` in the vault if the server checks a key. |
 | Anything → OpenAI | `EMBEDDING_BASE_URL=https://api.openai.com/v1`, `EMBEDDING_MODEL=text-embedding-3-small`, and your OpenAI key in the vault as `embedding_api_key`. See [OpenAI embeddings](/integrations/openai-embeddings). |
-| Implicit OpenAI (deprecated) → explicit OpenAI | The OpenAI settings in the row above. **No re-embed:** the stored vectors already match, so restart Curia and the deprecation warning stops. |
+| Implicit OpenAI (before v0.47) → explicit OpenAI | The OpenAI settings in the row above. **No re-embed:** the stored vectors already match, so restart Curia and memory comes back on. |
 
 On a fresh install, or any install whose knowledge graph holds no vectors yet, setting the variables and restarting is enough: the first boot sizes the vector column to the new model. Otherwise, follow the steps below.
 
@@ -138,7 +138,7 @@ Curia never changes an install's model on its own, including at upgrade:
 
 - **A fresh install, or a knowledge graph with no vectors yet,** gets the bundled model.
 - **A graph that holds another model's vectors keeps that model** as long as its settings are in `.env`. If they're gone (for example `EMBEDDING_BASE_URL` was removed), Curia keeps the knowledge graph off rather than switch, with `stored_model_without_endpoint` in health. Restore the settings, or switch to the bundled model as above.
-- **A graph that holds OpenAI vectors from the old default** (no `EMBEDDING_BASE_URL`, an `openai_api_key` in the vault) keeps using OpenAI for now. This is deprecated: boot logs a warning, and health reports `implicit_openai_deprecated`. A later release removes it. Before then, configure OpenAI explicitly (no re-embed) or switch to the bundled model.
+- **A graph that holds OpenAI vectors from the old implicit default** (no `EMBEDDING_BASE_URL`, an `openai_api_key` in the vault) is the same case from v0.47: memory stays off with `stored_model_without_endpoint`. [Configure OpenAI explicitly](/integrations/openai-embeddings#older-installs-the-implicit-openai-default) (no re-embed) or switch to the bundled model.
 
 ## Model profiles
 

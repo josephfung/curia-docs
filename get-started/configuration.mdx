@@ -77,7 +77,7 @@ These secrets are stored in the encrypted vault, never in `.env`. The installer 
 | Vault key | Notes |
 |---|---|
 | `anthropic_api_key` | Powers all agents. Seeded automatically on first setup. |
-| `openai_api_key` | Used by `image-generate`. For embeddings, read only by the deprecated implicit OpenAI default; configure OpenAI as an [embedding server](/integrations/openai-embeddings) instead. |
+| `openai_api_key` | Used by `image-generate`. Not read for embeddings: configure OpenAI as an [embedding server](/integrations/openai-embeddings), with its key as `embedding_api_key`. |
 | `embedding_api_key` | Optional. Bearer token for the embedding server at `EMBEDDING_BASE_URL`, OpenAI included, when it checks one. |
 | `openrouter_api_key` | Optional. Enables multi-model routing via [OpenRouter](https://openrouter.ai). |
 | `api_token` | Bearer token for all HTTP API requests. Generated and seeded by the installer. |
