@@ -1,7 +1,7 @@
 ---
 title: "Use OpenAI embeddings"
 sidebarTitle: "OpenAI embeddings"
-description: "Run the knowledge graph on OpenAI's text-embedding-3-small instead of the bundled model, or move an older install off the deprecated implicit OpenAI default."
+description: "Run the knowledge graph on OpenAI's text-embedding-3-small instead of the bundled model, or move an older install off the removed implicit OpenAI default."
 ---
 
 Curia's knowledge graph runs on an embedding model [bundled in the image](/integrations/embeddings-endpoint), with no key needed. OpenAI's `text-embedding-3-small` is one alternative. Curia treats OpenAI like any other embedding server: you set its address and model in `.env`, and its key in the vault.
@@ -9,7 +9,7 @@ Curia's knowledge graph runs on an embedding model [bundled in the image](/integ
 Choose OpenAI if you'd rather use a hosted model than the bundled one. Every knowledge-graph label, sensitive facts included, is then sent to OpenAI, and each embedding is billed.
 
 <Note>
-  This page describes v0.46.0 and later. On v0.45.0 and earlier, `openai_api_key` alone is the normal way to use OpenAI, not a deprecated one; see [Search and memory](/get-started/search-and-memory).
+  This page describes v0.46.0 and later. On v0.45.0 and earlier, `openai_api_key` alone is the normal way to use OpenAI; see [Search and memory](/get-started/search-and-memory). v0.46 still accepts that setup with a deprecation warning, and v0.47 removes it.
 </Note>
 
 ## Get an OpenAI API key
@@ -62,14 +62,12 @@ The boot log line `Entity memory initialized with knowledge graph` then shows `"
 
 ## Older installs: the implicit OpenAI default
 
-Before the bundled model, an install with no `EMBEDDING_BASE_URL` and an `openai_api_key` in the vault used OpenAI automatically. Such an install keeps working after the upgrade, because its knowledge graph holds `text-embedding-3-small` vectors and Curia never switches an install's model on its own.
+Before the bundled model, an install with no `EMBEDDING_BASE_URL` and an `openai_api_key` in the vault used OpenAI automatically. v0.46 kept that working with a deprecation warning (`implicit_openai_deprecated` in health). **v0.47 removes it:** Curia no longer reads `openai_api_key` for embeddings, so such an install starts with memory off and `details.knowledge_graph: "stored_model_without_endpoint"` in `/api/health`. The boot log names both ways forward:
 
-That path is **deprecated** and a later release removes it. While it applies, Curia logs a deprecation warning at boot, and `/api/health` reports `knowledge_graph: ok` with `details.knowledge_graph: "implicit_openai_deprecated"`. Before the removal, pick one:
-
-- **Keep OpenAI.** Follow [Point Curia at OpenAI](#point-curia-at-openai) above, using the same OpenAI key. No re-embed is needed: the stored vectors already come from `text-embedding-3-small`. The warning stops after the restart.
+- **Keep OpenAI.** Follow [Point Curia at OpenAI](#point-curia-at-openai) above, using the same OpenAI key. No re-embed is needed: the stored vectors already come from `text-embedding-3-small`.
 - **Switch to the bundled model.** Set `EMBEDDING_MODEL=all-MiniLM-L6-v2` and re-embed. See [Switch models](/integrations/embeddings-endpoint#switch-models).
 
-`openai_api_key` stays in use for image generation either way.
+Doing either before you upgrade avoids the time with memory off. `openai_api_key` stays in use for image generation either way.
 
 ## What changes after connecting
 

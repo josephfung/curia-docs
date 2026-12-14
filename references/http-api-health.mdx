@@ -250,8 +250,7 @@ The rationale: a crashed Signal socket or a stale scheduler should raise a warni
 | `no_model` | `fail` | `EMBEDDING_BASE_URL` is set but `EMBEDDING_MODEL` is not. Set it. |
 | `no_profile` | `fail` | The model has no profile. Add one under `embedding.profiles`. |
 | `non_bundled_model_without_base_url` | `fail` | `EMBEDDING_MODEL` names a model other than the bundled one, and no `EMBEDDING_BASE_URL` is set. Set the base URL, or unset the model. |
-| `stored_model_without_endpoint` | `fail` | The knowledge graph holds another model's vectors, and no server is configured for it. Restore its settings, or [switch to the bundled model](/integrations/embeddings-endpoint#switch-models). |
-| `implicit_openai_without_key` | `fail` | The knowledge graph holds OpenAI vectors from the old implicit default, and the vault has no `openai_api_key`. [Configure OpenAI explicitly](/integrations/openai-embeddings), or switch to the bundled model. |
+| `stored_model_without_endpoint` | `fail` | The knowledge graph holds another model's vectors, and no server is configured for it. Restore its settings, or [switch to the bundled model](/integrations/embeddings-endpoint#switch-models). An install that ran OpenAI with only `openai_api_key` lands here from v0.47: [configure OpenAI explicitly](/integrations/openai-embeddings#older-installs-the-implicit-openai-default). |
 | `bundled_weights_missing` | `fail` | The bundled model's files are missing. In the image this means a broken build; from a source checkout, run `pnpm fetch:embedder`. |
 | `bundled_load_failed` | `fail` | The bundled model's files are there but would not load. |
 | `width_mismatch` | `fail` | The stored vectors' width doesn't match the model's profile. [Re-embed](/integrations/embeddings-endpoint#switch-models). |
@@ -259,7 +258,6 @@ The rationale: a crashed Signal socket or a stale scheduler should raise a warni
 | `reembed_in_progress` | `fail` | A re-embed is running, or one was interrupted. Let it finish (or run it again), then start Curia. |
 | `schema_check_failed` | `fail` | The boot check of the vector column failed. See the boot log. |
 | `weights_changed` | `fail` | The embedding server now serves different weights under the same model name. Re-embed with `--force`; see [Weight changes](/integrations/embeddings-endpoint#weight-changes-behind-a-model-name). |
-| `implicit_openai_deprecated` | `ok` | Memory runs on OpenAI through the deprecated implicit default. [Configure OpenAI explicitly](/integrations/openai-embeddings#older-installs-the-implicit-openai-default) or switch to the bundled model. |
 | `weights_shifted` | `ok` | The server's weights shifted under the same name, for example re-quantised. Re-embed with `--force` when convenient. |
 | `drift_unchecked` | `ok` | Curia couldn't reach the embedding server to check its weights. The daily canary retries. |
 
