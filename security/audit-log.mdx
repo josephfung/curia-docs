@@ -146,7 +146,7 @@ Every query starts from `timestamp` and `event_type` — add payload filters as 
 ## Retention
 
 - **Audit log rows are kept indefinitely.** They live in the Postgres volume (`pgdata`), so a backup of that volume includes them. Nothing in Curia archives or purges them.
-- **The LLM call archive is deleted after 90 days.** It holds the raw prompts and responses, with secrets and the PII patterns above redacted. A maintenance pass, run every 24 hours while Curia stays up, deletes rows older than `audit.llmCallArchive.hotRetentionDays` (default `90`), which you can change in `config/local.yaml`.
+- **The LLM call archive is deleted after 90 days.** It holds the raw prompts and responses, with secrets and the PII patterns above redacted. A maintenance pass, run every 24 hours, deletes rows older than `audit.llmCallArchive.hotRetentionDays` (default `90`), which you can change in `config/local.yaml`.
 
 The governance record outlives the raw LLM content. After a prompt and response are deleted, the audit log still shows that the call happened, with its model, token counts, cost and content fingerprints.
 
