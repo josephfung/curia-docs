@@ -7,7 +7,7 @@ Curia's code, sand for open-source software Curia ships.
 from kit import *  # noqa: F403
 
 OUT = "deployment-architecture.svg"
-W, H = 1180, 790
+W, H = 1180, 860
 HDR = 14  # extra container header height for the image-name line
 DESC = (
     'One server runs six containers: caddy (HTTPS), livekit (calls), curia (the runtime, console and '
@@ -15,7 +15,9 @@ DESC = (
     "browser. Only Caddy's ports 80 and 443 and LiveKit's media ports 7881 and 7882 are open to the "
     'internet. The console, the phone app and Telnyx SMS webhooks connect in; email, Slack and Signal'
     ' connect out. Curia calls an AI model provider, Nylas, Google Workspace, Slack, Tavily and Web '
-    'Push; the browser reaches the open web. Only the pgdata volume needs backing up. signal-cli, '
+    'Push; the browser reaches the open web. Only the pgdata volume needs backing up. The audit log '
+    'lives inside pgdata and is kept indefinitely; container logs sit on the server disk, rotated at 5 '
+    'files of 10 MB per service and reset when a container is recreated. signal-cli, '
     "custom agents and skills, a VPN or proxy for the browser's traffic and single sign-on are not "
     'deployed by the installer.'
 )
@@ -72,7 +74,7 @@ def build(square=False):
     text(lx + 36, ly + 12.5, "A person's device", size=12, anchor="start", fill=INK)
 
     # ---- Server region --------------------------------------------------------
-    SX, SY, SW, SH = 280, 96, 664, 584
+    SX, SY, SW, SH = 280, 96, 664, 654
     label(SX + 20, SY - 12, "YOUR SERVER", fill=TEAL, anchor="start")
     text(SX + SW - 16, SY - 12, "4 vCPU · 8 GB RAM · Docker Compose", size=11.5, fill=MUTE, anchor="end")
     rect(SX, SY, SW, SH, fill=SERVER, stroke=TEAL, sw=1.5, rx=14)
@@ -147,6 +149,15 @@ def build(square=False):
             text(vx + vw / 2, VY + 18.5, name, size=11, fill=INK)
         vx += vw + 10
     note(SX + SW / 2, VY + 52, "Only pgdata holds anything you can't recreate. The rest come back by re-downloading or signing in again.")
+
+    # Logs: the audit log is inside pgdata (same dark fill); container logs are on the host
+    GY = 686
+    label(LX, GY - 8, "LOGS", anchor="start")
+    rect(LX, GY, 270, 28, fill=DARK, stroke=DARK, rx=14)
+    text(LX + 135, GY + 18.5, "audit log · in pgdata, kept indefinitely", size=11, fill=LIGHT, weight="600")
+    rect(LX + 280, GY, 332, 28, fill=CARD, stroke=LINE, rx=14)
+    text(LX + 446, GY + 18.5, "container logs · on the server's disk, 5 × 10 MB each", size=11, fill=INK)
+    note(SX + SW / 2, GY + 48, "Container logs rotate, and reset when a container is recreated. The audit log is the history.")
 
     # ---- People (left) --------------------------------------------------------
     PX, PW = 24, 150
