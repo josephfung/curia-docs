@@ -59,6 +59,8 @@ The dream engine starts automatically with Curia and runs on configurable interv
 - **Decay pass**: defaults to every 24 hours (`dreaming.decay.intervalMs: 86400000`)
 - **Scoring pass**: runs on its own interval, independent of the decay cadence
 
+Restarting Curia doesn't reset either schedule. A pass that came due while Curia was down runs about a minute after startup. A pass that isn't due yet waits out the time left. If a decay pass fails, Curia tries again an hour later.
+
 Both passes log their results at startup and after each run, including counts of nodes/edges decayed and archived, and pass duration.
 
 ## Configuration
