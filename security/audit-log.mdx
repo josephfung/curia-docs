@@ -70,7 +70,7 @@ To reconstruct this chain for any event, start from the event ID and follow `par
 
 ## Append-only enforcement
 
-The audit log has no update or delete code paths anywhere in Curia. Retention policies can archive old records to cold storage, but no record is ever mutated or removed.
+No record is ever mutated or removed. The one thing Curia updates on a row is a flag that marks the event as delivered, and a database trigger rejects every other update or delete.
 
 Beyond convention, Curia maintains a cryptographic hash chain: each entry's hash is computed from its content plus the previous entry's hash. Any modification to a historical record invalidates every hash after it, making tampering detectable. This gives you a tamper-evident record that your compliance team or auditors can verify independently.
 
@@ -145,12 +145,9 @@ Every query starts from `timestamp` and `event_type` — add payload filters as 
 
 ## Retention
 
-Audit log rows are retained based on the event type:
+- **Audit log rows are kept indefinitely.** They live in the Postgres volume (`pgdata`), so a backup of that volume includes them. Nothing in Curia archives or purges them.
+- **The LLM call archive is deleted after 90 days.** It holds the raw prompts and responses, with secrets and the PII patterns above redacted. A maintenance pass, run every 24 hours while Curia stays up, deletes rows older than `audit.llmCallArchive.hotRetentionDays` (default `90`), which you can change in `config/local.yaml`.
 
-| Tier | What it covers | Hot storage | Warm storage | Cold storage |
-|---|---|---|---|---|
-| **Critical** | Approvals, denials, configuration changes, authentication | 12 months | 12–36 months | 3+ years |
-| **Standard** | All other audit events | 6 months | 6–18 months | 18 months – 3 years |
-| **Bulk** | Raw LLM prompt and response archive | 90 days | 90 days – 12 months | 12 months – 3 years |
+The governance record outlives the raw LLM content. After a prompt and response are deleted, the audit log still shows that the call happened, with its model, token counts, cost and content fingerprints.
 
-Cold storage archives to compressed files on the server's data volume. Audit log rows outlive the raw LLM content archive — you retain the governance record long after the full prompt and response data is rotated out.
+Container logs are separate, and short-lived. See [Logs](/get-started/deployment#logs).

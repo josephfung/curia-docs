@@ -13,7 +13,7 @@ Curia is single-tenant and self-hosted: one instance per principal, on a server 
 
 <img
   src="/assets/deployment-architecture.svg"
-  alt="Deployment diagram. One server runs six containers. caddy terminates HTTPS on ports 80 and 443 and forwards to curia and, for calls, to livekit. livekit also takes call audio on ports 7881 and 7882/udp. curia holds the runtime, the console and phone app, the workspace-mcp Google Workspace MCP server and the bundled embedding model, and connects to postgres, speech and browser. Only curia can read secrets. The console, the phone app and Telnyx SMS webhooks connect in; email, Slack and Signal connect out and need no open port. curia calls an AI model provider, Nylas, Google Workspace, Slack, Tavily and Web Push. The browser reaches the open web. Volumes: pgdata needs backing up; speech models, browser profile, Google tokens and Caddy certificates can be recreated. Not deployed by the installer: signal-cli, your own agents and skills, a VPN or proxy for the browser's traffic, single sign-on in front of the console, and pgdata backups."
+  alt="Deployment diagram. One server runs six containers. caddy terminates HTTPS on ports 80 and 443 and forwards to curia and, for calls, to livekit. livekit also takes call audio on ports 7881 and 7882/udp. curia holds the runtime, the console and phone app, the workspace-mcp Google Workspace MCP server and the bundled embedding model, and connects to postgres, speech and browser. Only curia can read secrets. The console, the phone app and Telnyx SMS webhooks connect in; email, Slack and Signal connect out and need no open port. curia calls an AI model provider, Nylas, Google Workspace, Slack, Tavily and Web Push. The browser reaches the open web. Volumes: pgdata needs backing up; speech models, browser profile, Google tokens and Caddy certificates can be recreated. Logs live in two places: the audit log inside pgdata, kept indefinitely, and container logs on the server's disk, rotated at 5 files of 10 MB per service and reset when a container is recreated. Not deployed by the installer: signal-cli, your own agents and skills, a VPN or proxy for the browser's traffic, single sign-on in front of the console, and pgdata backups."
   style={{ width: '100%', height: 'auto', borderRadius: '8px', marginTop: '8px', marginBottom: '8px' }}
 />
 
@@ -102,6 +102,23 @@ Most channels don't need an open port: Curia connects out to them. Turning one o
 | `caddy-data` | Caddy's certificates | Caddy requests new ones |
 
 Back up `pgdata` together with `.env`, and keep `.env` out of version control. `.env` holds only bootstrap values (`DB_USER`, `DB_PASSWORD`, `DATABASE_URL` and `SECRET_ENCRYPTION_KEY`) and LiveKit's own key pair (`LIVEKIT_KEYS`); every other credential is in the vault. Keep a separate copy of `SECRET_ENCRYPTION_KEY` somewhere off the server, such as a password manager. Without it the vault can't be decrypted, and every stored secret has to be entered again.
+
+## Logs
+
+Curia keeps two kinds of log, in two places.
+
+| Log | Where it lives | How long it lasts |
+|---|---|---|
+| **Audit log**: what Curia did, and why | Postgres, in the `pgdata` volume. Your backups include it | Indefinitely. See [Audit log](/security/audit-log#retention) |
+| **Container logs**: what each service printed | Docker's `json-file` store on the server, outside every volume | The latest 50 MB per service (5 files of 10 MB), until the container is recreated |
+
+For recent output, run `docker compose logs <service>`, for example `docker compose logs --tail 100 curia`. For history, use the audit log.
+
+**Container logs reset when a container is recreated, by design.** A restart or a crash keeps them. An update, or `docker compose up -d` after a config change, recreates the container and starts them empty. Curia doesn't add a log volume or a log collector: either would keep a second copy of personal data on your server, and the audit log already holds the history.
+
+Postgres also logs database writes through pgAudit. Those entries show the statement and its table, not the values written.
+
+Installs from before v0.47 have no rotation, and log the values Postgres writes, until you change the compose file. See the v0.47 [upgrade notes](/references/releases#upgrade-notes).
 
 ## Outside services
 

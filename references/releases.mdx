@@ -28,6 +28,27 @@ Updating Curia pulls new images and runs migrations on startup (see [Updating Cu
 ### Upgrading to v0.47
 
 1. **Move memory off the implicit OpenAI default, if you're on it.** An install with no `EMBEDDING_BASE_URL` whose memory ran on OpenAI through `openai_api_key` (v0.46 logged a deprecation warning and health showed `implicit_openai_deprecated`) starts v0.47 with memory off. Before you upgrade, either set `EMBEDDING_BASE_URL=https://api.openai.com/v1` and `EMBEDDING_MODEL=text-embedding-3-small` in `.env` and store your OpenAI key in the vault as `embedding_api_key` (no re-embed), or set `EMBEDDING_MODEL=all-MiniLM-L6-v2` and re-embed. See [OpenAI embeddings](/integrations/openai-embeddings#older-installs-the-implicit-openai-default).
+2. **Rotate container logs.** Compose files from before v0.47 set no limit, so Docker keeps each service's log until the disk fills. Add this block at the top of your `docker-compose.yml`, above `services:`:
+
+   ```yaml
+   x-logging: &default-logging
+     driver: json-file
+     options:
+       max-size: "10m"
+       max-file: "5"
+   ```
+
+   Then add this line to every service in the file, at the same indent as `image:`:
+
+   ```yaml
+       logging: *default-logging
+   ```
+
+   On an HTTPS install, do the same in `docker-compose.tls.yml`: add the block there too, and the line to `caddy`.
+
+   To set one limit for every container on the server instead, add `"log-driver": "json-file"` and `"log-opts": { "max-size": "10m", "max-file": "5" }` to `/etc/docker/daemon.json`, then restart Docker.
+3. **Stop Postgres logging the values it writes.** In the postgres `command:` in `docker-compose.yml`, change `-c pgaudit.log_parameter=on` to `-c pgaudit.log_parameter=off`. When it's on, prompts, mail and contact details are copied in plaintext into the container log.
+4. **Recreate the containers so both changes apply.** Run `docker compose up -d --force-recreate`. A restart isn't enough. Recreating a container also deletes its old log, so save anything you need first. See [Logs](/get-started/deployment#logs).
 
 ### Upgrading to v0.46
 
