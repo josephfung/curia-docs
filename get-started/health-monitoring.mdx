@@ -105,6 +105,18 @@ Use two monitors for complete coverage:
   </Step>
 </Steps>
 
+## Automatic restart after a hang
+
+If Curia's main thread hangs, `/api/health` stops answering. Docker marks the container `unhealthy` but doesn't restart it. So a separate thread watches the main one, and when it has stood still for 60 seconds, kills the process.
+
+<Warning>
+  Something has to start Curia again. The shipped `docker-compose.yml` does (`restart: unless-stopped`). If you run Curia another way, use a restart policy, systemd's `Restart=always`, or pm2. Without one, a hang leaves Curia stopped.
+</Warning>
+
+After the restart, the operator gets one email with the time, how long Curia was unresponsive, and its memory use. A normal restart or deploy sends none.
+
+A long `degraded` spell never triggers a restart: the watchdog looks only at whether the main thread is running. To change the 60 seconds or turn it off, see [Hang watchdog](/references/configuration#hang-watchdog).
+
 ## The daily canary job
 
 The uptime monitor tells you if something is broken right now. The canary job tells you if a credential has expired or an external dependency has drifted — before users hit it.

@@ -138,6 +138,23 @@ Both `ok` and `degraded` return `200`. Your uptime monitor should watch for `503
   </Expandable>
 </ResponseField>
 
+<ResponseField name="resources" type="object">
+  Figures only: they never change `status`. They cover Curia's own container, not the browser's.
+
+  <Expandable title="resources fields">
+    <ResponseField name="resources.memory" type="object">
+      - `source` (string): `"cgroup"` in a container, or `"process"` when there is none and the figure is the process's own memory.
+      - `used_bytes` (number): in a container this includes file cache the kernel can reclaim, so it can sit near the limit without trouble.
+      - `limit_bytes` (number or null): `null` when no limit is set.
+      - `oom_kills` (number or null): how many processes the kernel has killed for memory. Above zero means real pressure.
+    </ResponseField>
+
+    <ResponseField name="resources.event_loop_lag" type="object">
+      How late the main thread ran its timers over the last one to two minutes, as `p99_ms` and `max_ms`.
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
 ### Healthy response (200)
 
 ```json
@@ -160,6 +177,10 @@ Both `ok` and `degraded` return `200`. Your uptime monitor should watch for `503
     "principal_mailbox_triage": "ok",
     "knowledge_graph": "ok",
     "speech":         "ok"
+  },
+  "resources": {
+    "memory": { "source": "cgroup", "used_bytes": 796917760, "limit_bytes": 2147483648, "oom_kills": 0 },
+    "event_loop_lag": { "p99_ms": 2, "max_ms": 41 }
   }
 }
 ```

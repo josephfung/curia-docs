@@ -133,6 +133,7 @@ browser:
   sessionTtlMs: 1800000    # how long a session stays alive after its last action (30 min)
   sweepIntervalMs: 120000  # how often expired sessions are swept (2 min)
   settleCapMs: 35000       # longest wait for a page to finish redirecting before reading it (max 90000)
+  maxSessions: 3           # most browser sessions open at once
   # The rest apply only when Curia launches Chromium itself (running from source,
   # or an image without the browser container):
   profileDir: ""           # persistent profile dir; empty → ${HOME}/.curia/browser-profile
@@ -147,6 +148,8 @@ When Curia launches Chromium itself, mount `profileDir` on a volume so browser l
 Set `proxy` to route browser traffic through an egress proxy: a full URL or bare `host:port`, with optional credentials (e.g. `http://user:pass@browser-proxy:8888`). Empty means direct egress. Routing the browser through a residential exit avoids the datacenter-IP signal that trips bot detection on some sites; a WebRTC-leak guard keeps the real IP from leaking around the proxy. With the browser container, use `BROWSER_PROXY` instead: Curia refuses to start the browser when `proxy` is set, rather than let it connect directly.
 
 The session TTL defaults to 30 minutes so a long multi-page form isn't evicted mid-flow between agent turns.
+
+`maxSessions` keeps abandoned sessions from piling up. At the cap, a new session closes the least recently used idle one. Sessions a task asked to keep warm go last, and a session with a call in progress is never closed. If every session is busy, the tool returns an error.
 
 ## Security rules
 
@@ -513,6 +516,18 @@ scheduler:
 ```
 
 `delegate.defaultTimeoutMs` applies to specialists that don't declare their own expected duration. The 450 s default is sized to how long real delegations take, and it is also the recommended floor: a `local.yaml` value below 450000 brings back false timeouts on healthy runs, and Curia warns at startup when it sees one. Raise it if specialists still time out under slower models. A timed-out delegation doesn't stop the specialist — if it finishes late, its result is still delivered. `scheduler.defaultExpectedDurationSeconds` is what the watchdog uses to compute the recovery timeout for a job — increase it if you run long jobs without an explicit `expectedDurationSeconds` hint. Both values are validated at startup; non-numeric or non-positive values cause a hard startup failure.
+
+## Hang watchdog
+
+If Curia's main thread hangs, a separate thread kills the process so your restart policy starts it again. See [Automatic restart after a hang](/get-started/health-monitoring#automatic-restart-after-a-hang).
+
+```yaml
+watchdog:
+  enabled: true
+  hangThresholdMs: 60000   # how long the main thread may stand still first (at least 10000)
+```
+
+Set `enabled: false` when you debug with breakpoints or take a heap snapshot. An invalid value is a hard startup failure.
 
 ## Outbound context bridge
 
