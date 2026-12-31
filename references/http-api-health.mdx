@@ -111,6 +111,10 @@ Both `ok` and `degraded` return `200`. Your uptime monitor should watch for `503
     <ResponseField name="checks.speech" type="string" required>
       The local speech service, probed with `GET /health` (3-second budget). When speech-to-text or text-to-speech is set to local, `"fail"` while the models download, after they fail to load, or when the service is unreachable; `details.speech` carries the progress. With cloud speech, `"skipped"`, or `"ok"` if the speech container is still running. A fresh install reads `degraded` overall until the models finish downloading.
     </ResponseField>
+
+    <ResponseField name="checks.db_collation" type="string" required>
+      Whether the database's text indexes match the way the server's operating system sorts text. `"fail"` when an update changed the sort order and Curia couldn't finish rebuilding the indexes at startup: see [Repair text indexes by hand](/references/releases#repair-text-indexes-by-hand). `"skipped"` when the database can't be read, which `checks.db` reports.
+    </ResponseField>
   </Expandable>
 </ResponseField>
 
@@ -159,7 +163,8 @@ Both `ok` and `degraded` return `200`. Your uptime monitor should watch for `503
     "scheduler":      "ok",
     "principal_mailbox_triage": "ok",
     "knowledge_graph": "ok",
-    "speech":         "ok"
+    "speech":         "ok",
+    "db_collation":   "ok"
   }
 }
 ```
@@ -189,7 +194,8 @@ The example below is a real failure shape worth recognising: `signal` and `voice
     "scheduler":      "ok",
     "principal_mailbox_triage": "ok",
     "knowledge_graph": "ok",
-    "speech":         "ok"
+    "speech":         "ok",
+    "db_collation":   "ok"
   }
 }
 ```
@@ -217,7 +223,8 @@ A critical service (database or bus) is unreachable. Curia cannot process agent 
     "scheduler":      "fail",
     "principal_mailbox_triage": "skipped",
     "knowledge_graph": "ok",
-    "speech":         "ok"
+    "speech":         "ok",
+    "db_collation":   "skipped"
   }
 }
 ```

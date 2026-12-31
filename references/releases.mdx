@@ -49,6 +49,21 @@ Updating Curia pulls new images and runs migrations on startup (see [Updating Cu
    To set one limit for every container on the server instead, add `"log-driver": "json-file"` and `"log-opts": { "max-size": "10m", "max-file": "5" }` to `/etc/docker/daemon.json`, then restart Docker.
 3. **Stop Postgres logging the values it writes.** In the postgres `command:` in `docker-compose.yml`, change `-c pgaudit.log_parameter=on` to `-c pgaudit.log_parameter=off`. When it's on, prompts, mail and contact details are copied in plaintext into the container log.
 4. **Recreate the containers so both changes apply.** Run `docker compose up -d --force-recreate`. A restart isn't enough. Recreating a container also deletes its old log, so save anything you need first. See [Logs](/get-started/deployment#logs).
+5. **Allow a longer first start.** The Postgres image moves from Debian 12 to Debian 13, which changes how text is sorted. Curia rebuilds the affected database indexes once, before it starts, so back up first and let it finish. In one 10 GB database the rebuild took about 35 seconds. If `docker compose up -d` gives up waiting for Curia, run it again once `docker compose logs curia` shows `Text indexes rebuilt`.
+6. **Check that the rebuild finished.** `checks.db_collation` in [`/api/health`](/references/http-api-health) should read `"ok"`. If it reads `"fail"`, see [Repair text indexes by hand](#repair-text-indexes-by-hand).
+
+#### Repair text indexes by hand
+
+You need this only if `checks.db_collation` still reads `"fail"` after a restart. `docker compose logs curia` names the index that couldn't be rebuilt, and why. The usual reason is duplicate rows that a unique index should have refused. Remove the duplicates, then restart Curia, which tries again.
+
+To do the whole repair yourself, stop Curia with `docker compose stop curia` and open a database prompt with `docker compose exec postgres psql -U curia -d curia` (use your own `DB_USER` if you changed it). Then run:
+
+```sql
+REINDEX DATABASE curia;
+ALTER DATABASE curia REFRESH COLLATION VERSION;
+```
+
+Run the second command only if the first one finishes without an error. It marks the indexes as good, so running it early hides the problem. Then start Curia with `docker compose up -d`.
 
 ### Upgrading to v0.46
 
